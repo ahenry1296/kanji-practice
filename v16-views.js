@@ -935,25 +935,10 @@
       el.setAttribute('role', 'status');
       el.innerHTML = '<div class="v16p-text"></div><button type="button" class="v16p-replay" aria-label="Replay stroke"><span aria-hidden="true">▶</span><span class="v16p-rl"> Replay stroke</span></button>';
       el.querySelector('button').addEventListener('click', replayStroke);
-      // RC7 (research backlog #7 "plus audio"): hear the example word's reading. The reading is already printed in the
-      // bar, so this adds no answer the learner can't see; it never touches grading.
-      const say = doc.createElement('button');
-      say.type = 'button'; say.className = 'v16p-say'; say.hidden = true;
-      say.setAttribute('aria-label', 'Hear the example word');
-      say.innerHTML = '<span aria-hidden="true">🔊</span>';
-      say.addEventListener('click', () => { if (say.dataset.say) sayText(say.dataset.say); });
-      el.appendChild(say);
       // Inside #stage, absolutely placed: the bar takes no flow space, so layout() keeps v15f's pad size.
       (doc.getElementById('stage') || doc.body).appendChild(el);
     }
     return el;
-  }
-  function canSpeak() {
-    return 'speechSynthesis' in root && typeof root.SpeechSynthesisUtterance === 'function' && !(typeof CONFIG !== 'undefined' && CONFIG.SPEAK_WORD === false);
-  }
-  function sayText(text) {
-    if (typeof speak === 'function') { speak(text); return; }   // index.html's speak(): ja voice, rate, iOS audio session
-    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'ja-JP'; speechSynthesis.speak(u); } catch (e) { /* no audio */ }
   }
   function updatePrompt() {
     const c = activeBox();
@@ -965,13 +950,6 @@
     if (el.dataset.html !== text) { el.querySelector('.v16p-text').innerHTML = text; el.dataset.html = text; }
     const done = c.pad.strokes.length >= c.k.strokes;
     el.querySelector('button').hidden = done || isMemoryBox(c);   // memory boxes test recall: no replay there
-    const say = el.querySelector('.v16p-say');
-    if (say) {
-      const k = c.k.isPart ? c.k.src : c.k;
-      const cue = canSpeak() ? maskedWord(k.k) : null;
-      say.dataset.say = cue ? cue.r : '';
-      say.hidden = !cue || !el.querySelector('.v16p-word');
-    }
     placePrompt(el);
   }
   /** The bar is centred over the stage's bottom strip; narrow it so it never covers a control (#undo, #clear, hint,
@@ -1068,7 +1046,7 @@
   root.addEventListener('resize', () => placeRulesError(true));
 
   // Merge into any existing V16Views (R20 defines V16Views.load before this file runs); descriptors keep the `current` getter live.
-  const api = { canSpeak, say: sayText, rejectMessage, rejectText, REJECT_TEXT, updatePrompt, replayStroke, showTip, backupCheck, newLesson, familyLesson, explainPick, plannedKanji, open, close, get current() { return current; } };
+  const api = { rejectMessage, rejectText, REJECT_TEXT, updatePrompt, replayStroke, showTip, backupCheck, newLesson, familyLesson, explainPick, plannedKanji, open, close, get current() { return current; } };
   root.V16Views = Object.defineProperties(root.V16Views || {}, Object.getOwnPropertyDescriptors(api));
 })(window);
 
@@ -1702,10 +1680,10 @@
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /**
- * RC12-readable-sentences-ui: Market research backlog #10, "mini graded reading … only known kanji, with TTS".
+ * RC12-readable-sentences-ui: Market research backlog #10, "mini graded reading … only known kanji".
  * A "Sentences you can read" section in the Words view: R11's Tatoeba example sentences (the levels already loaded,
  * via the deferred 'sentences' group) in which EVERY kanji is known (rank > 0, V15.loadRanks, the same test as R28).
- * Shortest first, 5 at a time; each with Read aloud (ja voice, when speech is available), an English toggle and
+ * Shortest first, 5 at a time; each with an English toggle and
  * the Tatoeba attribution and license links that R11 requires. Display only: no grading, no scheduling, no storage.
  * All text goes in through textContent; links are kept only when they are https URLs.
  */
@@ -1749,9 +1727,6 @@
     }
     return out.sort((a, b) => a.ja.length - b.ja.length || a.id - b.id);
   }
-  // RC14b: one speech helper (first IIFE's canSpeak / sayText, exported on V16Views).
-  const canSpeak = () => root.V16Views.canSpeak();
-  const say = (text) => root.V16Views.say(text);
   function safeUrl(u) { try { const x = new URL(String(u)); return x.protocol === 'https:' ? x.href : null; } catch (e) { return null; } }
   let uid = 0;
   function item(x) {
@@ -1759,11 +1734,6 @@
     const t = el('p', 'v16rs-ja', x.ja); t.lang = 'ja';
     li.append(t);
     const row = el('div', 'v16rs-acts');
-    if (canSpeak()) {
-      const b = el('button', 'v16rs-say', 'Read aloud'); b.type = 'button';
-      b.addEventListener('click', () => say(x.ja));
-      row.append(b);
-    }
     const englishLine = el('p', 'v16rs-en', x.en); englishLine.hidden = true; englishLine.id = `v16rs-en-${++uid}`;
     if (x.en) {
       const b = el('button', 'v16rs-tr', 'English'); b.type = 'button';

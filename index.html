@@ -142,7 +142,6 @@ body{display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-
 .panel{position:relative}
 .ib.info{position:absolute;right:8px;top:8px;width:44px;height:44px;box-shadow:none;background:transparent;color:#b5ad9c}
 .ib.info svg{width:20px;height:20px}
-.tspk{position:absolute;right:-52px;top:50%;transform:translateY(-50%);width:44px;height:44px;color:var(--matcha,#5d7148);pointer-events:auto}
 .reading{position:relative}
 .ipop{position:absolute;right:14px;top:52px;width:min(520px,80vw);background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 14px 40px rgba(40,30,10,.18);font-size:13px;opacity:0;pointer-events:none;transform:translateY(-6px);transition:.25s;z-index:5}
 .ipop.show{opacity:1;pointer-events:auto;transform:none}
@@ -268,12 +267,11 @@ details summary::before{content:"ⓘ ";color:var(--indigo2)}
    back button; scale the reading line down a little there. */
 @media (max-width:900px){.kun{font-size:34px}.reading .sep{margin:0 2px}}
 @media (max-width:600px){.track.past{translate:0 -100vh}   /* phones: finished rows leave upward instead of hiding under the header */
-   /* phones: readings on one line, then the 訓/音 tag, keyword and speaker on the line below */
+   /* phones: readings on one line, then the 訓/音 tag and keyword on the line below */
  .reading{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:6px;max-width:calc(100vw - 150px);margin:0 auto}
  .kun{order:1;flex-basis:100%;font-size:clamp(18px,6vw,34px);white-space:nowrap}
  .rtag{order:2;position:static;transform:none;display:inline-flex;padding:2px 6px}
  .reading .on{order:3}
- .tspk{order:4;position:static;transform:none;display:inline-flex}
 }
 .ib.nb:disabled{opacity:.3;pointer-events:none} /* first/last word: prev/next stop instead of wrapping */
 /* HOTFIX-landscape-pad: phone landscape (short viewport). The panel moves to a right-hand column so the stage gets the
@@ -466,7 +464,7 @@ body:has(#v15ovr.v15-ovr-inrow:not([hidden])) .controls .prog { visibility: hidd
 
 /* ---- layout fixes at narrow widths (overlap / off-screen findings from the narrow-screen checks) ---- */
 
-/* A v15 screen or a v16 view (#v16v) covers the lesson: hide the lesson's buttons underneath (#undo, #clear, #kchip, #tspk, #next …) so
+/* A v15 screen or a v16 view (#v16v) covers the lesson: hide the lesson's buttons underneath (#undo, #clear, #kchip, #next …) so
    they are neither under the v15 chips and rows nor reachable by touch, Tab or a screen reader. The lesson's text
    stays as it is (it is covered anyway). */
 body:has(#v15.show, #v16v.show) > .top .knav > button,
@@ -536,8 +534,8 @@ body:has(#v15ovr:not([hidden])) #v15.lend { padding-bottom: calc(var(--v15-bar-h
 </style><link rel="stylesheet" href="v16-theme.css">
 </head><body>
 <div class="top">
- <div class="knav l"><button class="ib nb" id="prev" aria-label="Previous word"><span class="peek" id="peekp"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ib" id="kchip" aria-label="Kanji list" onclick="searching=false;closeEnd();renderPicker();document.getElementById('klist').classList.toggle('show')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button><div class="klist" id="klist"></div></div>
- <div class="reading"><span class="rtag" id="rtag"></span><div class="kun" id="kun"></div><div class="on" id="on"></div><button class="ib tspk" id="tspk" aria-label="Play word"></button></div>
+ <div class="knav l"><button class="ib nb" id="prev" aria-label="Previous word"><span class="peek" id="peekp"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ib" id="kchip" aria-label="Kanji list" onclick="searching=false;closeEnd();drawerPanel=undefined;renderPicker();document.getElementById('klist').classList.toggle('show')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button><div class="klist" id="klist"></div></div>
+ <div class="reading"><span class="rtag" id="rtag"></span><div class="kun" id="kun"></div><div class="on" id="on"></div></div>
  <div class="knav r"><button class="ib nb" id="next" aria-label="Next word"><span class="peek" id="peekn"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </div>
 <div class="stage" id="stage" role="main" tabindex="-1"><div class="sheet" id="sheet"><div class="rows" id="track"></div></div>
@@ -698,10 +696,6 @@ const CONFIG = {
   INK: '#1a1a1a', // accepted ink (dark sumi black, user request); rejected ink is red and fades
   WORD_BREAK_MS: 400,
   LABEL_FADE_MS: 260, // pause between words before the sheet drops to the next word's row
-  SPEAK_WORD: true,
-  SPEAK_RATE: 0.85,
-  SPEAK_PITCH: 1,
-  DUCK_AUDIO: true, // read the word aloud (ja-JP; Siri > O-ren > Kyoko > any ja)
   SCHEDULE_DAYS: [1, 3, 7, 14, 30],
   REVIEW_MAX: 12, // review queue size (short sessions)
   FLASH_MS: 250,
@@ -3126,100 +3120,7 @@ function focus(anim) {
   position(anim);
   upd();
   replayHandoffStrokes();
-  const box = boxes[cur];
-  if (box.k.isWord && !box.spoken) {
-    box.spoken = true;
-    later(() => {
-      if (boxes[cur] === box) speakWord(box.k);
-    }, CONFIG.SLIDE_MS);
-  }
 }
-/* ==================== AUDIO — word pronunciation ==================== */
-const I_SPK =
-  '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
-let jaVoice = null;
-/** Choose the Japanese voice: a Siri voice if exposed, else O-ren Enhanced/Premium, else Kyoko Enhanced/Premium,
- *  else any ja-JP. Never blocks: iOS often returns [] until 'voiceschanged'; with no voice we still set lang='ja-JP'. */
-function pickVoice() {
-  if (!('speechSynthesis' in window)) return;
-  const japaneseVoices = speechSynthesis.getVoices().filter((x) => /^ja([-_]|$)/i.test(x.lang));
-  const isHighQuality = (x) => /enhanced|premium|拡張|高品質/i.test(x.name) || /enhanced|premium/i.test(x.voiceURI || '');
-  jaVoice =
-    japaneseVoices.find((x) => /siri/i.test(x.name + (x.voiceURI || ''))) ||
-    japaneseVoices.find((x) => /o-?ren/i.test(x.name) && isHighQuality(x)) ||
-    japaneseVoices.find((x) => /kyoko/i.test(x.name) && isHighQuality(x)) ||
-    japaneseVoices.find((x) => x.lang === 'ja-JP' && x.localService) ||
-    japaneseVoices[0] ||
-    null;
-}
-if ('speechSynthesis' in window) {
-  pickVoice();
-  try {
-    speechSynthesis.addEventListener('voiceschanged', pickVoice);
-  } catch (_) {
-    speechSynthesis.onvoiceschanged = pickVoice;
-  }
-}
-/** iOS Safari audio session: 'transient' ducks background audio while speaking, back to 'auto' after.
- *  Wrapped in try; CONFIG.DUCK_AUDIO:false skips it entirely if it ever interferes with speech. */
-function audioSession(t) {
-  if (!CONFIG.DUCK_AUDIO) return;
-  try {
-    if (navigator.audioSession && 'type' in navigator.audioSession) navigator.audioSession.type = t;
-  } catch (_) {
-    /* audio-session hint only; unsupported or refused is fine */
-  }
-}
-/** Reading to speak for the current box: the word box's reading, or the lesson word the kanji drill belongs to. */
-function curReading() {
-  const box = boxes[cur];
-  if (!box) return '';
-  if (box.k.isWord) return box.k.reading || box.k.k;
-  const it = D[box.s.ki];
-  return it ? it.w.r || it.w.w : (box.k.kun[0] || box.k.on[0] || '').replace(/[.\-]/g, '');
-}
-/** Speak text synchronously (call directly from a tap handler on iOS: no await/timeout before speak).
- *  No cancel() unless something is actually speaking (cancel right before speak can swallow it on iOS). */
-function speak(text) {
-  if (!CONFIG.SPEAK_WORD || !('speechSynthesis' in window) || !text) return;
-  if (!jaVoice) pickVoice();
-  if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'ja-JP';
-  if (jaVoice) u.voice = jaVoice;
-  u.rate = CONFIG.SPEAK_RATE;
-  u.pitch = CONFIG.SPEAK_PITCH;
-  u.volume = 1;
-  audioSession('transient');
-  speak.last = u;
-  const done = () => {
-    if (speak.last === u) audioSession('auto');
-  };
-  u.onend = done;
-  u.onerror = done;
-  speechSynthesis.speak(u);
-  if (speechSynthesis.paused) speechSynthesis.resume();
-  setTimeout(done, 1500 + 500 * text.length);
-} // restore the audio session even if the engine never fires end/error
-/** Speak word object k (word box). */
-function speakWord(k) {
-  if (k) speak(k.reading || k.k);
-}
-/* iOS only allows speech after a user gesture: prime the engine (silent utterance) on the first pointer down */
-document.addEventListener(
-  'pointerdown',
-  function prime() {
-    if ('speechSynthesis' in window) {
-      const u = new SpeechSynthesisUtterance(' ');
-      u.lang = 'ja-JP';
-      u.volume = 0;
-      speechSynthesis.speak(u);
-    }
-    document.removeEventListener('pointerdown', prime, true);
-  },
-  true
-);
-
 /** Part-complete flash (ring + sparks); pi=null → whole box (after the combine animation). */
 function flash(box, pi) {
   const b = pi == null ? { x: 14, y: 14, w: 81, h: 81 } : bbox(box.k, pi),
@@ -4761,12 +4662,8 @@ async function setLv(level) {
   await ensureLevel(level);
   renderPicker();
 }
-/** Chevron icon on each lesson row. */
-const I_CHEVRON =
-  '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" ' +
-  'stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
-
-/** Picker popover: sticky level tabs → lessons (accordion) → word chips; or the search box and results. */
+/** Picker popover (v19): sticky dropdown tabs → the open tab's lessons (each showing its kanji) or the Review
+ *  panel → streak/due line and the study-mode menu. Search shows its box right under the tabs. */
 function renderPicker() {
   if (!curSet) {
     return;
@@ -4778,30 +4675,76 @@ function renderPicker() {
     renderResults();
     return;
   }
-  const lessons = SETS.filter((set) => set.level === level);
-  const empty = lessons.length ? '' : `<div class="soon">${level} lessons coming soon</div>`;
-  const wordIndex = steps[cur] ? steps[cur].ki : -1;
+  // undefined = just opened: show the current level. null = the user collapsed the open tab.
+  const shown = drawerPanel === undefined ? level : drawerPanel;
   const v15Menu = window.V15UI ? V15UI.menuHTML() : '';
-  $('klist').innerHTML = bar + v15Menu + empty + lessons.map((set) => lessonRowHTML(set, wordIndex)).join('');
+  let panel = '';
+  if (shown === 'review') {
+    panel = reviewPanelHTML();
+  } else if (shown) {
+    const lessons = SETS.filter((set) => set.level === shown);
+    const name = TAB_NAMES[shown] || shown;
+    const empty = lessons.length ? '' : `<div class="soon">${esc(name)} lessons coming soon</div>`;
+    panel = `<div class="v19-drop" id="v19drop" data-panel="${esc(shown)}">${empty}${lessons.map(lessonRowHTML).join('')}</div>`;
+  }
+  $('klist').innerHTML = bar + panel + v15Menu;
 }
 
-/** Level tabs (only levels with lessons or a data file), the review button when words are due, and search, on a 5-column grid. */
+/** English names for the kana and radical tabs (the level ids 'あ', 'ア' and '部首' stay as they are in the data). */
+const TAB_NAMES = { 'あ': 'Hiragana', 'ア': 'Katakana', '部首': 'Radicals' };
+/** Which dropdown is open: undefined (current level), null (none), 'review', or a level id. */
+let drawerPanel;
+
+/** Tab tap: open that tab's dropdown, or collapse it when it is already open. */
+async function toggleDrawerTab(tab) {
+  const shown = drawerPanel === undefined ? pickLv() : drawerPanel;
+  searching = false;
+  drawerPanel = shown === tab ? null : tab;
+  if (drawerPanel === tab && tab !== 'review') {
+    await setLv(tab); // loads the level, remembers it as "lv" and re-renders
+    return;
+  }
+  renderPicker();
+}
+
+const chevron = (open) => `<i class="v19-chev" aria-hidden="true">${open ? '▴' : '▾'}</i>`;
+
+/** Level tabs (only levels with lessons or a data file), the Review tab, and search, on a 5-column grid. */
 function levelBarHTML(level) {
   const isJlpt = (l) => /^N[1-5]$/.test(l);
   const available = LEVELS.filter((l) => SETS.some((set) => set.level === l) || levelFile(l));
-  // row 1: N5–N1; row 2: kana, 部首, then review and search (grid: LEVEL_BAR_COLUMNS equal columns)
+  const shown = searching ? null : drawerPanel === undefined ? level : drawerPanel;
+  // row 1: N5–N1; row 2: Hiragana, Katakana, Radicals, Review, Search
   const tabs = [...available.filter(isJlpt), ...available.filter((l) => !isJlpt(l))]
     .map((l) => {
-      const on = l === level && !searching ? 'on' : '';
-      return `<button class="${on}" onclick="searching=false;setLv('${l}')">${l}</button>`;
+      const open = l === shown;
+      const name = TAB_NAMES[l] || l;
+      return `<button class="${open ? 'on' : ''}" data-lv="${esc(l)}" aria-expanded="${open}" aria-controls="v19drop"` +
+        ` aria-label="${esc(name)} lessons" onclick="toggleDrawerTab('${l}')"><span>${esc(name)}</span>${chevron(open)}</button>`;
     })
     .join('');
   const due = dueWords().length;
-  const review = due
-    ? `<button class="revb" onclick="openReview()" aria-label="復習 Review, ${due} due"><span>復習</span><b>${due}</b></button>`
-    : '<button class="revb" disabled aria-label="復習 Review, nothing due"><span>復習</span></button>';
-  const search = `<button class="srchb ${searching ? 'on' : ''}" onclick="openSearch()" aria-label="Search">${I_SRCH}</button>`;
+  const reviewOpen = shown === 'review';
+  const review = `<button class="revb${reviewOpen ? ' on' : ''}" aria-expanded="${reviewOpen}" aria-controls="v19drop"` +
+    ` onclick="toggleDrawerTab('review')" aria-label="Review${due ? ', ' + due + ' due' : ', nothing due'}">` +
+    `<span>Review</span>${due ? `<b>${due}</b>` : ''}${chevron(reviewOpen)}</button>`;
+  const search = `<button class="srchb ${searching ? 'on' : ''}" onclick="openSearch()" aria-label="Search" aria-expanded="${searching}">${I_SRCH}</button>`;
   return `<div class="lvbar">${tabs}${review}${search}</div>`;
+}
+
+/** Review dropdown: what is due (or the empty-state note) and a button to start the review. */
+function reviewPanelHTML() {
+  const due = dueWords();
+  if (!due.length) {
+    const empty = window.V15UI && V15UI.reviewEmptyHTML ? V15UI.reviewEmptyHTML() : '<div class="v15-empty" role="status"><p>Nothing to review yet.</p></div>';
+    return `<div class="v19-drop v19-review" id="v19drop" data-panel="review">${empty}</div>`;
+  }
+  const list = due.map((w) => `<span class="nw">${esc(w.w)}</span>`).join(' ');
+  return (
+    `<div class="v19-drop v19-review" id="v19drop" data-panel="review"><p class="v19-revsum">${due.length} due for review</p>` +
+    `<p class="sk v19-due" lang="ja">${list}</p>` +
+    `<button class="v15-pill v19-revgo" onclick="closePicker();openReview()">Start review</button></div>`
+  );
 }
 
 /** Search input (kanji, kana or English) and the results container. */
@@ -4816,26 +4759,24 @@ function searchBoxHTML() {
   );
 }
 
-/** One lesson: its header row (number, title, words) and, when open, its word chips. */
-function lessonRowHTML(set, wordIndex) {
+/** One lesson in the dropdown: number, title, progress, and the kanji (or kana) it teaches. A tap opens the lesson. */
+function lessonRowHTML(set) {
   const isCurrent = set.id === curSet.id;
   const wordList = set.words.map((w) => `<span class="nw">${esc(w.w)}</span>`).join('<i>・</i>');
-  const chips = set.words
-    .map((w, wi) => {
-      const selected = isCurrent && wi === wordIndex ? 'sel' : '';
-      return (
-        `<button class="jp tier ${tier(w.w)} ${selected}" onclick="pickWord('${set.id}',${wi})">` +
-        `<span data-tier="${tier(w.w) || 'none'}">${esc(w.w)}</span><small>${esc(w.m.split(';')[0])}</small></button>`
-      );
-    })
-    .join('');
+  const done = set.words.filter((w) => tier(w.w)).length;
+  const progress = done === set.words.length ? 'Done' : done ? `${done}/${set.words.length}` : '';
   return (
-    `<div class="setw ${openSets.has(set.id) ? 'open' : ''}" data-id="${set.id}">` +
-    `<button class="setb ${isCurrent ? 'sel' : ''}" onclick="toggleSet('${set.id}')">` +
+    `<div class="setw" data-id="${set.id}">` +
+    `<button class="setb ${isCurrent ? 'sel' : ''}" onclick="openLessonFromDrawer('${set.id}')"${isCurrent ? ' aria-current="true"' : ''}>` +
     `<b class="tier ${setTier(set)}">${set.n}</b><span class="st">${esc(set.title)}</span>` +
-    `<span class="sk">${wordList}</span><span class="sd">${I_CHEVRON}</span></button>\n` +
-    `  <div class="sdrop"><div><div class="kchips">${chips}</div></div></div></div>`
+    `<span class="sk" lang="ja">${wordList}</span><span class="sd v19-prog">${progress}</span></button></div>`
   );
+}
+
+/** Open a lesson from the drawer and close the drawer. The lesson already open just closes the drawer. */
+function openLessonFromDrawer(id) {
+  $('klist').classList.remove('show');
+  if (!curSet || curSet.id !== id) loadSet(id);
 }
 /* ---- search: all bundled words + kanji by kanji, kana reading or English meaning ---- */
 const I_SRCH =
@@ -5406,12 +5347,6 @@ function practiceKanji(c) {
     { force: true, kanjiOnly: true }
   );
 }
-/** Expand/collapse one lesson in the picker (class toggle only, so the transition runs). */
-function toggleSet(id) {
-  const el = $('klist').querySelector(`.setw[data-id="${id}"]`);
-  openSets.has(id) ? openSets.delete(id) : openSets.add(id);
-  el.classList.toggle('open', openSets.has(id));
-}
 /** Jump to word wi of lesson id (loading that lesson first if needed). */
 function pickWord(id, wi) {
   $('klist').classList.remove('show');
@@ -5475,18 +5410,13 @@ document.addEventListener(
     if (e.pointerType === 'touch') button.classList.remove('peeking');
   });
 });
-/** Full reset of lesson state: bumps `gen` (cancels every pending timer/animation callback), stops speech, removes
+/** Full reset of lesson state: bumps `gen` (cancels every pending timer/animation callback), removes
  *  overlays/petals/seal, clears session tallies and locks. build() then makes brand-new boxes and canvases. */
 function resetLesson() {
   gen++;
   closeEnd();
   handoffStrokes.length = 0;
   sliding = flashing = false;
-  try {
-    speechSynthesis.cancel();
-  } catch (_) {
-    /* no speech engine */
-  }
   document.querySelectorAll('.combo,.petal,.ring,.spark').forEach((e) => e.remove());
   $('seal').classList.remove('show');
   boxes.forEach((x) => {
@@ -5543,11 +5473,6 @@ if (window.V15 && V15.setupDataSafety && window.DataSafety) V15.setupDataSafety(
   if (lv && levelFile(lv)) ensureLevel(lv).then(() => loadSet(id));
   else loadSet(id);
 } // saved lesson in a lazy level: load its file first
-$('tspk').innerHTML = I_SPK;
-$('tspk').addEventListener('click', (e) => {
-  e.stopPropagation();
-  speak(curReading());
-}); // direct gesture → speak
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js'); // offline cache (see sw.js)
 </script>
 <!-- v15 screens: injected after the load event so they do not delay it (every app hook checks window.V15UI) -->

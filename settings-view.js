@@ -163,12 +163,14 @@ ${ui.message ? `<p role="status" aria-live="polite">${esc(ui.message)}</p>` : ''
   const DATA_CREDITS = '<p class="st-note">Kanji readings, meanings and stroke counts: KANJIDIC2, Electronic Dictionary Research and Development Group (EDRDG), CC BY-SA 4.0. '
     + 'Stroke shapes, stroke order and components: KanjiVG by Ulrich Apel, CC BY-SA 3.0.</p>';
 
+  const APP_COPYRIGHT = '<p class="st-note">© 2026 Alexander Henry. All rights reserved.</p>';
+
   function aboutHtml(data, SM) {
-    if (!data || !data.meta || !Array.isArray(data.meta.sources)) return `<section aria-labelledby="st-h-about"><h3 id="st-h-about">About</h3>${DATA_CREDITS}<p class="st-note">Credits load with the example sentences.</p></section>`;
+    if (!data || !data.meta || !Array.isArray(data.meta.sources)) return `<section aria-labelledby="st-h-about"><h3 id="st-h-about">About</h3>${DATA_CREDITS}${APP_COPYRIGHT}<p class="st-note">Credits load with the example sentences.</p></section>`;
     const credits = SM && SM.credits ? SM.credits(data) : '';
     const links = data.meta.sources.map((s) => `<li>${esc(s.name)}: <a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.url)}</a> — license <a href="${esc(s.licenseUrl)}" rel="noopener license" target="_blank">${esc(s.license)}</a></li>`).join('');
     return `<section aria-labelledby="st-h-about"><h3 id="st-h-about">About</h3>
-${DATA_CREDITS}<p class="st-credits">${esc(credits)}</p><ul>${links}</ul></section>`;
+${DATA_CREDITS}${APP_COPYRIGHT}<p class="st-credits">${esc(credits)}</p><ul>${links}</ul></section>`;
   }
 
   // ---------- mount ----------

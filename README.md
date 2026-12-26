@@ -1,6 +1,6 @@
 # 漢字練習 Kanji Practice
 
-**Learn to write Japanese kanji by hand, one stroke at a time.**
+**Learn to write Japanese kanji by hand, stroke by stroke, radical by radical.**
 
 Live app: https://ahenry1296.github.io/kanji-practice/ (free, no account, works offline)
 
@@ -12,18 +12,27 @@ Kanji Practice is a web app for learning to *write* kanji, not just recognize th
 
 It covers **2,212 kanji from JLPT N5 to N1**, plus hiragana and katakana, taught through **more than 2,200 real words**.
 
+## How it differs from other kanji apps
+
+Most kanji apps train passive recognition. They use flashcards and multiple choice, or they ask you to memorize hundreds of characters as disconnected shapes. You can pass a recognition quiz without knowing how a character is built.
+
+Kanji Practice is built around two things that work together:
+
+1. **Writing every stroke by hand from day one.** You write each kanji yourself, and every stroke is checked as you draw it.
+2. **The radical learning system.** Radicals and component parts are taught first. Each new kanji is then broken into parts you already know. 見 (see) is 目 (eye) on 儿 (legs). Sound and phonetic families group kanji that share a part and a reading, such as 青, 清 and 晴. New kanji connect to what you already know instead of being memorized one shape at a time.
+
 ## Why I built this
 
 I studied Japanese while I was a student in Tokyo, at Temple University, Japan Campus. I am an economics student, not a software engineer.
 
-Most kanji apps train recognition. They use flashcards and multiple choice, and you can pass those without knowing how a character is built. I wanted an app built around writing by hand from the first lesson, with a finger or an Apple Pencil. Writing a kanji from memory forces you to know its structure: which parts it has, and where each stroke starts and ends.
+I found that most kanji apps stop at recognition. I wanted an app built around writing by hand from the first lesson, with a finger or an Apple Pencil, and around the parts that kanji are built from. Writing a kanji from memory forces you to know its structure: which parts it has, and where each stroke starts and ends.
 
 I set out to make the best kanji app I could, and I studied competing apps, app-store reviews and learner forums to see where they fell short.
 
 ## What sets it apart
 
 1. **Writing is the core.** Every stroke is checked as you draw it: start position, direction, length, shape and hooks. The checker compares your stroke with the stroke data from KanjiVG. It stays lenient on size and position, so a small or off-center kanji is still judged fairly. It is strict on shape.
-2. **New kanji are taught through parts.** A new kanji is introduced through components and radicals you already know. 見 (see) is 目 (eye) on 儿 (legs). Parts you already know skip their own practice boxes.
+2. **The radical learning system.** Radicals and components are taught first, and a new kanji is introduced through the parts you already know. 見 (see) is 目 (eye) on 儿 (legs). Parts you already know skip their own practice boxes. Sound and phonetic families show which kanji share a part and a reading.
 3. **Help fades as you improve.** Each kanji starts with guided strokes, moves to tracing, and ends with writing from memory. After a lapse, some support comes back.
 4. **Reviews are scheduled with FSRS-5.** The spaced-repetition scheduler uses the published FSRS-5 formulas and default weights. Default settings for new users, such as mixed reviews of look-alike kanji and sound-family hints, are tied to published learning research (see `RESEARCH.md`).
 5. **The content is checked against its sources.** Readings, meanings and stroke counts come from KANJIDIC2. Word readings come from JMdict. Stroke shapes and components come from KanjiVG. Example sentences come from Tatoeba. Radical names come from the Japanese Wikipedia article on radicals (部首). An automated check, `check_content.py`, runs before every release. I had 75 radical keywords that came from a site with no stated license rewritten in-house, so every shipped source is licensed and cited in `NOTICE` and on the About screen.
@@ -32,7 +41,8 @@ I set out to make the best kanji app I could, and I studied competing apps, app-
 ## Features
 
 - **Stroke-by-stroke checking.** Wrong strokes are caught right away. The start point and direction blink, and after the third miss a trace appears (and counts as a hint).
-- **Built from parts.** New kanji are introduced through components you already know (目 eye + 儿 legs = 見 see).
+- **Radical learning system.** Radicals and components come first, and new kanji are introduced through parts you already know (目 eye + 儿 legs = 見 see).
+- **Sound and phonetic families.** Kanji that share a part and a reading are grouped together.
 - **Support that fades.** Each kanji goes from guided strokes to tracing to writing from memory as you get it right.
 - **Spaced repetition.** Reviews are scheduled with FSRS-5, with load smoothing and a daily budget.
 - **Readings and context.** Reviews check readings and meanings, with example sentences.
@@ -91,7 +101,7 @@ I ran this project as its product owner. I set the requirements, made the produc
 
 ## License
 
-© 2026 Alexander Henry. All rights reserved. This covers the app's own code and original text. There is no LICENSE file.
+© 2026 Alexander Henry. All rights reserved. No permission is granted to copy, modify, redistribute, or use the application code or original text commercially without written consent from Alexander Henry. This covers the app's own code and original text. There is no LICENSE file.
 
 The data files derived from KanjiVG, KANJIDIC2, JMdict and Japanese Wikipedia are adapted material. They stay under the share-alike licenses of those sources, as listed in `NOTICE`.
 

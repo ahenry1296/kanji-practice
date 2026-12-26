@@ -718,20 +718,54 @@
 
   const firstRadicalSet = () => (typeof SETS !== 'undefined' ? SETS.find((set) => set.level === '部首' && set.words.length) : null);
 
-  /** First-run home: one clear start action; placement and other ways in are secondary links. */
-  function welcomeView() {
+  /** v19 Menu page, shown on every plain launch (new and returning users) and from the in-app Menu button.
+   *  New users get the old welcome actions unchanged (same data-v15 names). Returning users get
+   *  "Continue from here" plus Radicals, Lessons, Find my level, Known kanji, Stats and Settings. */
+  function menuView() {
+    const fresh = isFirstRun();
     const radicals = firstRadicalSet();
     const lesson = typeof curSet !== 'undefined' && curSet ? curSet.title : 'N5 lesson 1';
-    return card(`<h1 tabindex="-1"><span class="ja" lang="ja">ようこそ</span>Welcome</h1>
-      <p>Learn to write kanji stroke by stroke. Start with the first N5 lesson (${esc(lesson)}); the app schedules reviews for you as you go.</p>
-      <p class="v15-muted v15-welcome-more">Already know some kanji?</p>
-      <div class="v15-pills v15-welcome-alt">
-        <button class="v15-pill" data-v15="welcomePlacement"><span lang="ja">診断</span> Find my level</button>
-        ${radicals ? '<button class="v15-pill" data-v15="welcomeRadicals"><span lang="ja">部首</span> Start with radicals</button>' : ''}
-        <button class="v15-pill" data-v15="welcomePick">Choose a lesson</button>
-        ${root.V16Lazy ? '<button class="v15-pill" data-v15="welcomeKnown"><span lang="ja">既知</span> I already know some kanji</button>' : ''}
-      </div>`,
-    bottomBar([{ ja: '始める', en: 'Start first lesson', act: 'welcomeStart', pri: true }]));
+    const item = (label, sub, attrs) => '<button class="v15-pill v19-item" ' + attrs + '><span class="v19-label">' + label + '</span><small>' + sub + '</small></button>';
+    const known = root.V16Lazy ? item('Known kanji', 'Skip the ones you know', 'data-v15="welcomeKnown"') : '';
+    const options = (radicals ? item('Radicals', 'Start with the building blocks', 'data-v15="welcomeRadicals"') : '')
+      + item('Lessons', 'Browse every lesson', 'data-v15="welcomePick"')
+      + item('Find my level', 'Take a short placement test', 'data-v15="welcomePlacement"')
+      + known
+      + (root.V16Views ? item('Stats', 'See your progress', 'data-v16view="stats"') + item('Settings', 'Adjust how you study', 'data-v16view="settings"') : '');
+    const line = fresh
+      ? 'Learn to write Japanese kanji by hand, stroke by stroke.'
+      : 'Pick up where you left off, or choose where to go.';
+    const html = card('<header class="v19-hero v15-welcome-more">'
+      + '<p class="v19-brand"><span lang="ja">漢字練習</span><small>Kanji Practice</small></p>'
+      + '<h1 tabindex="-1">' + line + '</h1>'
+      + (fresh ? '<p class="v15-muted v19-lesson">Start with the first N5 lesson (' + esc(lesson) + ').</p>' : '')
+      + '</header>'
+      + '<div class="v19-menu">' + options + '</div>',
+    fresh
+      ? bottomBar([{ en: 'Start first lesson', act: 'welcomeStart', pri: true }])
+      : '<div class="v15-bar"><div class="lb"><button class="pri" data-v15="menuContinue" data-arg=""><span>Continue from here</span><small>' + esc(lesson) + '</small></button></div></div>');
+    return html.replace('class="lcard v15-card"', 'class="lcard v15-card v19-start' + (fresh ? '' : ' v19-returning') + '"');
+  }
+
+  /** Open the Menu page from inside the app. */
+  function openMenu() {
+    if (root.V16Views && root.V16Views.close) root.V16Views.close();
+    openView('welcome');
+    render();
+  }
+
+  /** Add the Menu button to the top bar once. It is positioned, so the writing pad does not move. */
+  function addMenuButton() {
+    const bar = document.querySelector('.top .knav.l');
+    if (!bar || document.getElementById('v19menu')) return;
+    const b = document.createElement('button');
+    b.id = 'v19menu';
+    b.className = 'ib';
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Menu');
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+    b.addEventListener('click', openMenu);
+    bar.appendChild(b);
   }
 
   // RC8-first-lesson-coach: after "Start first lesson" on the welcome screen, a small non-modal card explains how
@@ -814,7 +848,7 @@
         : `Nothing due — next review ${whenText(next)}.`;
     const action = next === null
       ? '<button class="v15-pill" data-v15="closePickerAction">Continue lesson</button>'
-      : '<button class="v15-pill" data-v15="openPractice"><span lang="ja">練習</span> Practise now</button>';
+      : '<button class="v15-pill" data-v15="openPractice">Practice now</button>';
     return `<div class="v15-empty" role="status"><p>${text}</p>${action}</div>`;
   }
 
@@ -934,12 +968,12 @@
     // Read only: invalid runs are deleted by pruneRuns before this renders. Until the pools load a run can't be
     // validated, so fall back to "a key exists".
     const resume = (root.PLACEMENT_POOLS ? isValidRun(KEYS.placement, readJson(KEYS.placement)) : store.getItem(KEYS.placement)) ? '<b>Resume</b>' : '';
-    const btn = (ja, en, act, extra = '') => `<button data-v15="${act}"><span lang="ja">${ja}</span><small>${en}</small><span class="v15-mbadge">${extra}</span></button>`;
+    const btn = (en, act, extra = '') => `<button data-v15="${act}"><span>${en}</span><span class="v15-mbadge">${extra}</span></button>`;
     // V16 views (v16-views.js opens them): stats, kanji families, settings and study cards
-    const view = (ja, en, name, extra = '') => `<button data-v16view="${name}"><span lang="ja">${ja}</span><small>${en}</small><span class="v15-mbadge">${extra}</span></button>`;
+    const view = (en, name, extra = '') => `<button data-v16view="${name}"><span>${en}</span><span class="v15-mbadge">${extra}</span></button>`;
     const leeches = typeof V15.leechList === 'function' ? V15.leechList(store).length : 0;
-    const views = root.V16Views ? `<div class="lb v15-menu v16-views"><button data-v16new><span lang="ja">新</span><small>New kanji</small><span class="v15-mbadge"></span></button>${view('学習', 'Study cards', 'study', leeches ? `<b>${leeches}</b>` : '')}${view('統計', 'Stats', 'stats')}${view('部品', 'Kanji families', 'parts')}${view('設定', 'Settings', 'settings')}${view('新機能', "What's new", 'whatsnew')}${view('読める', 'Words you can read', 'words', wordsBadge())}</div>` : '';
-    return `${comebackHTML()}${habitHTML()}${reviewStatusHTML()}<div class="lb v15-menu">${btn('診断', 'Placement', 'openPlacement', resume)}${btn('確認', 'Level check', 'openCheck', lcCount ? `<b>${lcCount}</b>` : '')}${btn('単元', 'Unit test', 'openUnits')}${btn('練習', 'Practice', 'openPractice')}</div>${views}`;
+    const views = root.V16Views ? `<div class="lb v15-menu v16-views"><button data-v16new><span>New kanji</span><span class="v15-mbadge"></span></button>${view('Study cards', 'study', leeches ? `<b>${leeches}</b>` : '')}${view('Stats', 'stats')}${view('Kanji families', 'parts')}${view('Settings', 'settings')}${view("What's new", 'whatsnew')}${view('Words you can read', 'words', wordsBadge())}</div>` : '';
+    return `${comebackHTML()}${habitHTML()}<div class="lb v15-menu">${btn('Placement', 'openPlacement', resume)}${btn('Level check', 'openCheck', lcCount ? `<b>${lcCount}</b>` : '')}${btn('Unit test', 'openUnits')}${btn('Practice', 'openPractice')}</div>${views}`;
   }
 
   /**
@@ -1744,6 +1778,12 @@
     quit: closeView,
     undoDrop(k) { undoDrop(k); },
     welcomeStart() { markWelcomed(); closeView(); setTimeout(showCoach, 450); },
+    menuContinue() {
+      markWelcomed();
+      closeView();
+      const due = typeof dueWords === 'function' ? dueWords().length : 0;
+      if (due && typeof openReview === 'function') openReview();
+    },
     welcomePlacement() { markWelcomed(); ACTIONS.openPlacement(); },
     welcomeKnown() { if (root.V16KnownUI) root.V16KnownUI.open(); },   // RC9-known-import-ui (R26): the import dialog; the welcome stays behind it
     welcomeRadicals() { markWelcomed(); closeView(); loadSet(firstRadicalSet().id); },
@@ -1944,7 +1984,7 @@
       loadWords().then(render);
       return;
     }
-    const views = { welcome: welcomeView, placement: placementView, unit: unitView, check: checkView, practice: practiceView };
+    const views = { welcome: menuView, placement: placementView, unit: unitView, check: checkView, practice: practiceView };
     const was = document.activeElement;
     const hadFocus = host().contains(was);
     const wasKey = !hadFocus ? '' : was.dataset.v15 ? `[data-v15="${was.dataset.v15}"][data-arg="${CSS.escape(was.dataset.arg || '')}"]` : (was.id ? `#${was.id}` : '*');
@@ -2095,7 +2135,9 @@
     prefetchWords();
     // Welcome shows on a first run; a test that needs the old start-in-writing sets sessionStorage 'v16:welcome-test' = '0'.
     const autoWelcome = sessionStorage.getItem('v16:welcome-test') !== '0';
-    if (autoWelcome && isFirstRun()) { openView('welcome'); render(); }
+    addMenuButton();
+    // v19: the Menu page opens on every plain launch. Deep links (?query or #hash) go straight to the lesson.
+    if (autoWelcome && !root.location.search && !root.location.hash) { openView('welcome'); render(); }
     root.addEventListener('v16:contrast', (e) => toast(`Mixed up with ${e.detail.lookalike} — a look-alike drill comes next.`));
     root.addEventListener('v16:leech', (e) => toast(`${e.detail.kanji} needs a fresh look — see the home screen.`));
     root.addEventListener('v16:vacation-off', () => toast('Vacation mode is off. Welcome back!'));
@@ -2116,7 +2158,7 @@
     Element.prototype.animate = fast;
   })();
 
-  root.V15UI = { dataReady, loadWords, menuHTML, pruneRuns, kanjiTier, onReject, onWrongKanji, onCelebrate, onStrokeStart, onBoxChange, onLessonEnd, state: S, actions: ACTIONS, render, toast, startKanjiLesson,
+  root.V15UI = { openMenu, reviewEmptyHTML: reviewStatusHTML, dataReady, loadWords, menuHTML, pruneRuns, kanjiTier, onReject, onWrongKanji, onCelebrate, onStrokeStart, onBoxChange, onLessonEnd, state: S, actions: ACTIONS, render, toast, startKanjiLesson,
     beforeLesson };   // P-R36b
   // Before-lesson hooks queued by scripts that ran before V15UI existed (v16-views.js) are added now, synchronously,
   // so the first lesson start after boot already runs them.

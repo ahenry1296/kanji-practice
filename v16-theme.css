@@ -114,10 +114,6 @@ body:has(#stage > #v16prompt:not([hidden])) .controls .prog { visibility: hidden
 /* Phone landscape: the stage is too short for a strip under the pad (v15f squeezes the pad already), so the bar stays out. */
 @media (max-height: 500px) { #stage > #v16prompt { display: none; } }
 #v16prompt .v16p-meta { font-size: 12px; color: #4a4a40; }
-#v16prompt .v16p-say { min-height: 44px; min-width: 44px; padding: 0; border-radius: 10px; border: 1px solid #5d7148;
-  background: transparent; color: inherit; font-size: 18px; cursor: pointer; flex: none;
-  margin-block: -5px; /* 44px hit area that overhangs into the bar's padding, so the bar keeps its height */ }
-#v16prompt .v16p-say[hidden] { display: none; }
 #v16prompt .v16p-replay { min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 10px; border: 0;
   background: #5d7148; color: #fff; font: inherit; font-size: 14px; cursor: pointer; flex: none; }
 .v16p-anim { fill: none; stroke: #b03a2e; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
@@ -143,7 +139,6 @@ body:has(#stage > #v16prompt:not([hidden])) .controls .prog { visibility: hidden
   #v16bk button:first-child, #v16prompt .v16p-replay { background: var(--matcha-deep) !important; color: var(--v16-on-accent) !important; }
   .v15-empty-hint, .v16v-new { color: var(--ink) !important; }
   #v16prompt { background: var(--v16-panel) !important; color: var(--ink) !important; }
-  #v16prompt .v16p-say { border-color: var(--matcha-deep); }
   #v16prompt .v16p-meta { color: var(--muted) !important; }
   .v16p-anim { stroke: #ff8a70; }
   /* index.html: hard-coded paper/ink pairs in the lesson chrome and the picker */
@@ -406,11 +401,11 @@ html[data-kfont="gothic"]{--mincho:"Cambria Latin",Cambria,Georgia,"Hiragino Kak
 .v16rs-ja{margin:0 0 6px;font:20px/1.5 var(--mincho)}
 .v16rs-en{margin:6px 0 0;font-size:15px;color:#3c3f35}
 .v16rs-acts{display:flex;flex-wrap:wrap;gap:8px}
-.v16rs-say,.v16rs-tr,.v16rs-more{min-height:44px;min-width:88px;padding:0 16px;border-radius:12px;border:1px solid #6b6f60;background:transparent;color:#23261f;font:inherit;font-size:15px;cursor:pointer}
+.v16rs-tr,.v16rs-more{min-height:44px;min-width:88px;padding:0 16px;border-radius:12px;border:1px solid #6b6f60;background:transparent;color:#23261f;font:inherit;font-size:15px;cursor:pointer}
 .v16rs-more{margin-top:8px}
 .v16rs-at{margin:6px 0 0;font-size:12px;color:#3c3f35}
 .v16rs-at a{color:inherit;text-decoration:underline}
-@media (prefers-color-scheme: dark){.v16rs-i{border-color:#4a4d42}.v16rs-say,.v16rs-tr,.v16rs-more{color:#ecebe4;border-color:#9a9e8e}.v16rs-en,.v16rs-at{color:#cfcdc4}}
+@media (prefers-color-scheme: dark){.v16rs-i{border-color:#4a4d42}.v16rs-tr,.v16rs-more{color:#ecebe4;border-color:#9a9e8e}.v16rs-en,.v16rs-at{color:#cfcdc4}}
 
 /* RC13-lookalike-pairs-ui */
 .v16lp{margin:16px 0 0}
@@ -447,7 +442,7 @@ html[data-kfont="gothic"]{--mincho:"Cambria Latin",Cambria,Georgia,"Hiragino Kak
 .v16-rc button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 
 /* Pad header at iPhone widths: readings get their own row; 訓 sits with the meaning; prev/next stay in the
-   side columns, out of the text; grid + speaker are a light 44px cluster on the meaning row. Default on, no flag. */
+   side columns, out of the text; the grid button is a light 44px button on the meaning row. Default on, no flag. */
 @media (max-width: 600px) {
   .top { position: relative; grid-template-columns: 44px minmax(0, 1fr) 44px; padding: 0 8px; column-gap: 8px; }
   .reading { display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
@@ -457,12 +452,11 @@ html[data-kfont="gothic"]{--mincho:"Cambria Latin",Cambria,Georgia,"Hiragino Kak
     min-height: 44px; padding: 0; background: none !important; box-shadow: none !important; border-radius: 0; }
   .rtag b { font: 600 12px var(--ui); }
   .rtag small { display: none; }
-  .reading .on { display: inline-flex; align-items: center; min-height: 44px; margin: 0 96px 0 0; letter-spacing: .06em; }
-  #kchip { position: absolute; right: 104px; bottom: 0; }
-  #tspk { position: absolute; right: 60px; bottom: 0; top: auto; transform: none; }
-  #prev, #next, #kchip, #tspk { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
-  #kchip, #tspk { box-shadow: none; background: transparent; }
-  #kchip svg, #tspk svg { width: 18px; height: 18px; }
+  .reading .on { display: inline-flex; align-items: center; min-height: 44px; margin: 0 52px 0 0; letter-spacing: .06em; }
+  #kchip { position: absolute; right: 60px; bottom: 0; }
+  #prev, #next, #kchip { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  #kchip { box-shadow: none; background: transparent; }
+  #kchip svg { width: 18px; height: 18px; }
 }
 
 /* Subtle washi fibers on the outermost page background only (not cards, header, or pad). */
@@ -477,4 +471,65 @@ body {
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .4' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .64  0 0 0 0 .66  0 0 0 0 .56  0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23w)'/%3E%3C/svg%3E"),
       var(--paper);
   }
+}
+
+/* ---- v19: Menu page for new and returning users (markup from menuView in v15-ui.js). Display only. ---- */
+#v15 .lcard.v15-card.v19-start { width: min(94vw, 560px); text-align: center; padding: 36px 32px 30px; }
+.v19-brand { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 0 0 18px !important; }
+.v19-brand [lang=ja] { font: 400 40px/1.2 var(--mincho); letter-spacing: .12em; text-indent: .12em; }
+.v19-brand small { font: 400 17px/1.3 var(--ui); letter-spacing: .08em; color: var(--ink); }
+.v19-brand + h1 { font: 400 20px/1.45 var(--ui); margin: 0 0 6px; text-wrap: balance; }
+.v19-lesson { font-size: 15px !important; margin: 0 0 4px !important; }
+.v19-returning .v19-brand + h1 { margin-bottom: 4px; }
+.v19-start .v15-welcome-more { margin: 18px 0 10px; font-size: 14px; }
+@media (max-width: 419px) {
+  #v15 .lcard.v15-card.v19-start { padding: 28px 18px 24px; }
+  .v19-brand [lang=ja] { font-size: 34px; }
+  .v19-brand + h1 { font-size: 18px; }
+}
+
+/* Menu options: two calm columns of equal tiles */
+.v19-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 20px 0 0; }
+#v15 .v19-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 60px; padding: 6px 8px; border-radius: 16px; }
+#v15 .v19-item .v19-label { font: 600 16px/1.3 var(--ui); color: var(--ink); }
+#v15 .v19-item small { font: 400 12px/1.3 var(--ui); color: var(--muted); }
+#v15 .v19-item[data-v15="welcomeRadicals"] { box-shadow: inset 0 0 0 1.5px var(--matcha-deep); }
+/* In-app Menu button: sits in the left nav after the kanji-list button, same 46px round style; the pad does not move */
+#v19menu { flex: none; }
+#v19menu svg { width: 22px; height: 22px; }
+@media (max-width: 419px) { .top .knav.l { gap: 6px; } }
+/* Phone header: the left column grows to fit Previous + Menu, so the Menu button no longer sits under the reading area */
+@media (max-width: 600px) {
+  .top { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .top .knav.l { gap: 6px; align-items: center; }
+  #v19menu { width: 44px; height: 44px; position: relative; z-index: 2; }
+  /* the reading block ends before the kanji-list chip (44px chip + 8px gap), so their boxes do not overlap */
+  .reading { width: calc(100% - 52px); justify-self: start; }
+  .reading .on { margin-right: 0; }
+}
+
+/* ---- v19: drawer dropdown tabs. The open tab's lessons show right under the tab strip, above the streak line and study modes. ---- */
+.klist .lvbar button { display: inline-flex; align-items: center; justify-content: center; gap: 3px; line-height: 1.1; letter-spacing: 0; padding: 0 2px; }
+.klist .lvbar button span { font-size: 12px; }
+.klist .lvbar button[data-lv="あ"], .klist .lvbar button[data-lv="ア"] { gap: 1px; }
+.klist .lvbar button[data-lv="あ"] span, .klist .lvbar button[data-lv="ア"] span { font-size: 10.5px; }
+.klist .lvbar .v19-chev { font-style: normal; font-size: 10px; opacity: .8; }
+.klist .lvbar .revb { background: #fdf0f2; }
+.klist .lvbar .revb.on { background: var(--matcha); }
+/* due badge sits in the corner so Review, its count and the chevron all fit in one tab */
+.klist .lvbar .revb { position: relative; }
+.klist .lvbar .revb b { position: absolute; top: -4px; right: -3px; padding: 0 4px; }
+.v19-drop { margin: 2px 0 8px; padding: 4px 2px; border-radius: 14px; background: rgba(93, 113, 72, .06); }
+.v19-drop .setb { grid-template-columns: 26px 1fr auto; }
+.klist .v19-prog { font: 600 11px var(--ui); color: var(--matcha-deep); letter-spacing: .02em; }
+.v19-review { padding: 10px 12px; text-align: center; }
+.v19-review .v15-empty { margin: 0; }
+.v19-revsum { margin: 0 0 6px; font: 600 14px var(--ui); color: var(--ink); }
+.v19-due { display: block; font-size: 20px !important; line-height: 1.6; margin: 0 0 8px; }
+.klist .v19-revgo { margin: 4px auto 0; }
+.klist .v15-menu button { display: flex; flex-direction: column; align-items: center; justify-content: center; font: 600 15px var(--ui); min-height: 46px; }
+@media (prefers-color-scheme: dark) {
+  .v19-drop { background: rgba(255, 255, 255, .04); }
+  .klist .lvbar .revb { background: var(--v16-raised) !important; }
+  .klist .lvbar .revb.on { background: var(--matcha) !important; }
 }
