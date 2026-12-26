@@ -4,7 +4,7 @@
 // the fetch handler below caches them when a page first asks for one.
 importScripts('levels.js');
 
-const VERSION = 'kanji-v17';
+const VERSION = 'kanji-v18';
 
 const FILES = [
   './', 'index.html', 'favicon.ico', 'fonts/Caladea-Regular.ttf', 'fonts/Caladea-Bold.ttf', 'fonts/Caladea-Italic.ttf', 'data.js', 'links.js', 'kana.js', 'kana-links.js', 'confusables.js', 'proportion_metrics.js', 'levels.js',

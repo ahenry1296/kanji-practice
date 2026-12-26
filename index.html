@@ -39,6 +39,8 @@ body{display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-
 .knav{display:flex;gap:10px}.knav.r{justify-content:flex-end}
 .reading{text-align:center}
 .kun{font-size:38px;letter-spacing:.08em;line-height:1.15;font-weight:500;color:var(--ink)}
+/* An empty reading keeps its one-line height until the lesson fills it, so the header does not grow (layout shift) on first paint. */
+.kun:empty::before,.on:empty::before{content:"\200b"}
 .kunr .kstem{font-weight:700;color:var(--ink)}.kunr .okuri{font-weight:400;color:#b5ad9c}   /* kanji part bold, okurigana faded */
 .kun .sep{color:#cfc8b8;margin:0 .4em;font-size:.6em;vertical-align:.25em}
 .on{font-size:16px;color:var(--muted);letter-spacing:.14em;margin-top:3px}
@@ -289,7 +291,7 @@ details summary::before{content:"ⓘ ";color:var(--indigo2)}
 <style id="v15-ui-css">
 /*
  * v15 screens (Placement, Level check, Unit test, Practice) — styles for v15-ui.js.
- * Ported from kanji-data/prototype/proto.css. Uses the app's own tokens (--ui, --mincho, --matcha, --ink …) and
+ * Ported from proto.css. Uses the app's own tokens (--ui, --mincho, --matcha, --ink …) and
  * classes (.lend, .lcard, .lb, .ib.wide, .tier.*, .segs/.seg). New classes are prefixed v15- to avoid collisions.
  */
 
@@ -566,7 +568,7 @@ body:has(#v15ovr:not([hidden])) #v15.lend { padding-bottom: calc(var(--v15-bar-h
 <script src="prefix-lookalikes.js"></script>
 <script src="levels.js"></script>
 <script src="sentences-N5.js"></script>
-<!-- v15: hook layer, models and glue (kanji-data V15_INTEGRATION.md load order); the data files load after
+<!-- v15: hook layer, models and glue (V15_INTEGRATION.md load order); the data files load after
      the page (v15-ui.js, window.V15_DATA_SCRIPTS) -->
 <script src="hook-categories.js"></script>
 <script src="hook_rules.js"></script>
@@ -594,12 +596,6 @@ body:has(#v15ovr:not([hidden])) #v15.lend { padding-bottom: calc(var(--v15-bar-h
 <script src="v16-loader.js"></script>
 <script src="v16-flags.js"></script>
 <script src="v15-integration.js"></script>
-<script src="stats-view.js"></script>
-<script src="components-view.js"></script>
-<script src="settings-view.js"></script>
-<script src="study-cards-view.js"></script>
-<script src="tips-data.js"></script>
-<script src="tips-model.js"></script>
 <script src="phonetic-families.js"></script>
 <script src="sound-family.js"></script>
 <script src="mixed-review.js"></script>
@@ -2676,14 +2672,14 @@ function lookalikeHTML(k) {
 }
 /** Top line (reading + meaning, always visible), progress segments, L3 pips, picker and peek pills. */
 function setInfo() {
-  const bk = boxes[cur] && boxes[cur].k,
-    k = bk && (bk.src || bk);
+  const currentKanji = boxes[cur] && boxes[cur].k,
+    k = currentKanji && (currentKanji.src || currentKanji);
   if (!k) return;
   let tg = null;
-  if (bk.isWord) {
-    $('kun').textContent = bk.reading;
-    $('on').textContent = bk.keyword;
-    tg = readingTag(bk.k, bk.reading);
+  if (currentKanji.isWord) {
+    $('kun').textContent = currentKanji.reading;
+    $('on').textContent = currentKanji.keyword;
+    tg = readingTag(currentKanji.k, currentKanji.reading);
   } else {
     $('kun').innerHTML = k.kun.length ? kunReadingsHTML(k, 3).join('<span class="sep">・</span>') : k.on.join('・');
     $('on').textContent = k.keyword;
@@ -2709,16 +2705,16 @@ function setInfo() {
 }
 /** SVG layer of a box: part-region boxes (showParts), highlight rect, guide strokes ("step" one at a time, "faint" all, "blank" none); word cells. */
 function guide(k, mode, showParts) {
-  const s = document.createElementNS(NS, 'svg');
+  const svg = document.createElementNS(NS, 'svg');
   const n = k.cells || 1;
-  s.setAttribute('viewBox', `0 0 ${109 * n} 109`);
+  svg.setAttribute('viewBox', `0 0 ${109 * n} 109`);
   if (k.isWord) {
     let h = '';
     for (let c = 0; c < n; c++) {
       h += `<line class="cx" x1="${109 * c + 54.5}" y1="0" x2="${109 * c + 54.5}" y2="109"/><line class="cx" x1="${109 * c}" y1="54.5" x2="${109 * c + 109}" y2="54.5"/>`;
       if (c) h += `<line class="cl" x1="${109 * c}" y1="0" x2="${109 * c}" y2="109"/>`;
     }
-    s.innerHTML = h;
+    svg.innerHTML = h;
   }
   if (showParts && !k.isWord && k.parts.length > 1)
     k.parts.forEach((p, pi) => {
@@ -2730,14 +2726,14 @@ function guide(k, mode, showParts) {
       r.setAttribute('width', b.w + 8);
       r.setAttribute('height', b.h + 8);
       r.setAttribute('rx', 3);
-      s.appendChild(r);
+      svg.appendChild(r);
     });
-  const hl = document.createElementNS(NS, 'rect');
-  hl.setAttribute('class', 'hl');
-  hl.style.display = 'none';
-  s.appendChild(hl);
+  const highlight = document.createElementNS(NS, 'rect');
+  highlight.setAttribute('class', 'hl');
+  highlight.style.display = 'none';
+  svg.appendChild(highlight);
   const col = { faint: '#cfcfd2', step: '#c4c4c8' }[mode];
-  if (!col) return s;
+  if (!col) return svg;
   k.paths.forEach((d, i) => {
     const p = document.createElementNS(NS, 'path');
     p.setAttribute('d', d);
@@ -2748,9 +2744,9 @@ function guide(k, mode, showParts) {
     p.setAttribute('stroke-linejoin', 'round');
     p.dataset.i = i;
     if (mode === 'step') p.style.visibility = i === 0 ? 'visible' : 'hidden';
-    s.appendChild(p);
+    svg.appendChild(p);
   });
-  return s;
+  return svg;
 }
 /** Step-by-step boxes: start dot + direction arrow for the next stroke. */
 function marks(c, n) {
@@ -2781,61 +2777,61 @@ function marks(c, n) {
 }
 /** Refresh guides, part highlight, floating labels and the top line after any change. */
 function upd() {
-  const c = boxes[cur],
-    n = c.pad.strokes.length;
-  c.b.querySelectorAll('.trace').forEach((t) => {
+  const box = boxes[cur],
+    n = box.pad.strokes.length;
+  box.b.querySelectorAll('.trace').forEach((t) => {
     if (n > +t.dataset.n || n < +t.dataset.n) t.remove();
   });
-  if (isStep(c.s)) {
-    c.b
+  if (isStep(box.s)) {
+    box.b
       .querySelectorAll(':scope>svg path[data-i]')
       .forEach((p) => (p.style.visibility = +p.dataset.i === n ? 'visible' : 'hidden'));
-    marks(c, n);
+    marks(box, n);
   }
   // highlight the current part's region: part-box stages, word boxes (current character), or after a hint
-  const hl = c.b.querySelector('rect.hl');
-  if (hl) {
-    if ((c.s.parts || c.s.t === 'W' || ((c.hints || {})[partOf(c.k, n)] || 0) > 0) && !c.k.isPart && n < c.k.strokes) {
-      const b = bbox(c.k, partOf(c.k, n));
-      hl.setAttribute('x', b.x - 5);
-      hl.setAttribute('y', b.y - 5);
-      hl.setAttribute('width', b.w + 10);
-      hl.setAttribute('height', b.h + 10);
-      hl.style.display = '';
-    } else hl.style.display = 'none';
+  const highlight = box.b.querySelector('rect.hl');
+  if (highlight) {
+    if ((box.s.parts || box.s.t === 'W' || ((box.hints || {})[partOf(box.k, n)] || 0) > 0) && !box.k.isPart && n < box.k.strokes) {
+      const b = bbox(box.k, partOf(box.k, n));
+      highlight.setAttribute('x', b.x - 5);
+      highlight.setAttribute('y', b.y - 5);
+      highlight.setAttribute('width', b.w + 10);
+      highlight.setAttribute('height', b.h + 10);
+      highlight.style.display = '';
+    } else highlight.style.display = 'none';
   }
-  labels(c);
+  labels(box);
   setInfo();
 }
 /** Floating part labels on the writing box. Current part: glyph + keyword + hiragana name in Level 1, otherwise only
  *  what hints revealed. Finished parts keep a small faded keyword. Placed above the part's KanjiVG bbox (else below),
  *  clamped inside the box. */
-function labels(c) {
-  const k = c.k,
-    st = c.s;
+function labels(box) {
+  const k = box.k,
+    st = box.s;
   // only the CURRENT part is labelled; the previous label fades out as soon as its part is done
-  const old = [...c.b.querySelectorAll('.plab:not(.out)')];
-  if (k.isWord || c.combining) {
+  const old = [...box.b.querySelectorAll('.plab:not(.out)')];
+  if (k.isWord || box.combining) {
     old.forEach((e) => e.remove());
     return;
   }
-  const n = c.pad.strokes.length,
+  const n = box.pad.strokes.length,
     N = k.parts.length,
     cp = n >= k.strokes ? N : partOf(k, n),
     L = ladder(k, st),
-    H = c.b.clientHeight,
-    W = c.b.clientWidth;
+    H = box.b.clientHeight,
+    W = box.b.clientWidth;
   const fade = (e) => {
     e.classList.add('out');
     setTimeout(() => e.remove(), CONFIG.LABEL_FADE_MS);
   };
-  const keep = old.find((e) => +e.dataset.pi === cp && e.dataset.h === String((c.hints || {})[cp] || 0));
+  const keep = old.find((e) => +e.dataset.pi === cp && e.dataset.h === String((box.hints || {})[cp] || 0));
   old.forEach((e) => {
     if (e !== keep) fade(e);
   });
   if (keep || cp >= N) return;
   const p = k.parts[cp],
-    h = (c.hints || {})[cp] || 0,
+    h = (box.hints || {})[cp] || 0,
     has = (t) => L.indexOf(t) > -1 && L.indexOf(t) < h;
   const v = isStep(st) ? { kw: 1, name: 1, glyph: 1 } : { kw: has('kw'), name: has('name'), glyph: 0 };
   if (!(v.kw && p.kw) && !(v.name && p.name)) return;
@@ -2844,8 +2840,8 @@ function labels(c) {
   e.dataset.pi = cp;
   e.dataset.h = h;
   e.innerHTML = `${v.glyph ? '<span class="pg">' + partSVG(k, cp, '#5d7148') + '</span>' : ''}<span class="pt">${v.name && p.name ? '<b>' + esc(p.name) + '</b>' : ''}${v.kw && p.kw ? '<small>' + esc(p.kw) + '</small>' : ''}</span>`;
-  c.b.appendChild(e);
-  const ink = c.pad.strokes.flatMap((s) => s.pts.map((q) => ({ x: q.x * H, y: q.y * H })));
+  box.b.appendChild(e);
+  const ink = box.pad.strokes.flatMap((s) => s.pts.map((q) => ({ x: q.x * H, y: q.y * H })));
   const r = labelPos(k, cp, e.offsetWidth, e.offsetHeight, W, H, ink);
   e.style.left = r.x + 'px';
   e.style.top = r.y + 'px';
@@ -2893,35 +2889,35 @@ function labelPos(k, pi, lw, lh, W, H, ink) {
 /** Hint button (Levels 2–3, word box). Each tap reveals the next rung of ladder(): keyword → name → outline
  *  (word box: character → outline). Any hint marks the box as hinted → a repeat box of the same level is added on completion. */
 function useHint() {
-  const c = boxes[cur];
-  if (isStep(c.s)) return;
-  const pi = partOf(c.k, Math.min(c.pad.strokes.length, c.k.strokes - 1));
-  c.hints = c.hints || {};
-  const L = ladder(c.k, c.s),
-    h = c.hints[pi] || 0;
-  c.hints[pi] = h + 1;
+  const box = boxes[cur];
+  if (isStep(box.s)) return;
+  const pi = partOf(box.k, Math.min(box.pad.strokes.length, box.k.strokes - 1));
+  box.hints = box.hints || {};
+  const L = ladder(box.k, box.s),
+    h = box.hints[pi] || 0;
+  box.hints[pi] = h + 1;
   if (h >= L.length) {
-    c.b.querySelectorAll('.mk-h path,path.mk-h').forEach((q) => {
+    box.b.querySelectorAll('.mk-h path,path.mk-h').forEach((q) => {
       q.classList.remove('gpulse');
       void q.getBBox();
       q.classList.add('gpulse');
     });
   }
-  prefSet(hintKey(c.k.k), hintCount(c.k.k) + 1);
+  prefSet(hintKey(box.k.k), hintCount(box.k.k) + 1);
   if (L[h] === 'outline') {
-    const svg = c.b.querySelector(':scope>svg'),
+    const svg = box.b.querySelector(':scope>svg'),
       g = document.createElementNS(NS, 'g');
     g.setAttribute('class', 'mk-h');
-    const p = c.k.parts[pi];
+    const p = box.k.parts[pi];
     for (let i = p.from; i <= p.to; i++) {
       const q = document.createElementNS(NS, 'path');
-      q.setAttribute('d', c.k.paths[i]);
+      q.setAttribute('d', box.k.paths[i]);
       q.setAttribute('class', 'houtline');
       g.appendChild(q);
     }
     svg.appendChild(g);
   }
-  c.anim = {};
+  box.anim = {};
   renderPanel();
   upd();
 }
@@ -2992,35 +2988,35 @@ function partKnown(g) {
   return ProgressModel.partKnown(g, Object.values(DATA.kanji), (k) => V15.progressOf(localStorage, k, now));
 }
 /** Create one writing box (guide SVG + canvas Pad) for step s. */
-function makeBox(s) {
-  const K = DATA.kanji[s.kc],
-    k = s.t === 'W' ? wordObj(s.w) : s.t === 'P' ? partObj(K, s.pi) : K,
-    b = document.createElement('div');
-  b.className = 'box' + (k.isWord ? ' wbox' : '') + (s.lines === false ? ' nolines' : '');
-  b.dataset.kanji = k.k;
-  b.dataset.retry = '0';
+function makeBox(step) {
+  const K = DATA.kanji[step.kc],
+    k = step.t === 'W' ? wordObj(step.w) : step.t === 'P' ? partObj(K, step.pi) : K,
+    element = document.createElement('div');
+  element.className = 'box' + (k.isWord ? ' wbox' : '') + (step.lines === false ? ' nolines' : '');
+  element.dataset.kanji = k.k;
+  element.dataset.retry = '0';
   if (k.isWord) {
-    b.style.setProperty('--n', k.cells);
-    b.style.setProperty('--C', `min(var(--B), calc(var(--SW, 100vw) * ${(0.9 / k.cells).toFixed(4)}))`);
+    element.style.setProperty('--n', k.cells);
+    element.style.setProperty('--C', `min(var(--B), calc(var(--SW, 100vw) * ${(0.9 / k.cells).toFixed(4)}))`);
   }
-  b.appendChild(guide(k, { step: 'step', trace: 'faint', free: 'blank' }[s.g], s.parts));
-  const cv = document.createElement('canvas');
-  b.appendChild(cv);
-  const pad = new Pad(cv);
+  element.appendChild(guide(k, { step: 'step', trace: 'faint', free: 'blank' }[step.g], step.parts));
+  const canvas = document.createElement('canvas');
+  element.appendChild(canvas);
+  const pad = new Pad(canvas);
   pad.locked = true;
-  const o = { b, pad, k, s };
+  const o = { b: element, pad, k, s: step };
   pad.onStroke = (p) => onStroke(boxes.indexOf(o), p);
   return o;
 }
 /** Build the practice sheet: one row (.track) per word, boxes appended to their word's row. */
 let rowEls = [];
 function build() {
-  const tr = $('track');
-  tr.innerHTML = '';
+  const track = $('track');
+  track.innerHTML = '';
   rowEls = D.map(() => {
     const r = document.createElement('div');
     r.className = 'track';
-    tr.appendChild(r);
+    track.appendChild(r);
     return r;
   });
   boxes = steps.map((s) => {
@@ -3082,18 +3078,18 @@ function sizePads() {
 }
 /** Centre the current box horizontally in its row, and the current row vertically in the sheet. */
 function position(anim) {
-  const b = boxes[cur] && boxes[cur].b;
-  if (!b) return;
-  const row = b.parentElement,
+  const element = boxes[cur] && boxes[cur].b;
+  if (!element) return;
+  const row = element.parentElement,
     ki = steps[cur].ki;
   row.classList.toggle('anim', anim);
   row.style.transition = anim ? `transform ${CONFIG.SLIDE_MS}ms var(--ease-spring),opacity .4s` : 'opacity .4s';
   const cx = innerWidth > innerHeight && innerHeight <= 500 ? $('stage').clientWidth / 2 : innerWidth / 2; // HOTFIX-landscape-pad: centre in the stage column
-  let tx = cx - b.offsetLeft - b.offsetWidth / 2;
+  let tx = cx - element.offsetLeft - element.offsetWidth / 2;
   if (cx !== innerWidth / 2) {
     const sw = $('stage').clientWidth,
       m = 8;
-    tx = Math.min(Math.max(tx, m - b.offsetLeft), sw - m - b.offsetLeft - b.offsetWidth);
+    tx = Math.min(Math.max(tx, m - element.offsetLeft), sw - m - element.offsetLeft - element.offsetWidth);
   } // keep the current box fully inside the stage column
   row.style.transform = `translateX(${tx}px)`;
   rowEls.forEach((r, i) => {
@@ -3130,11 +3126,11 @@ function focus(anim) {
   position(anim);
   upd();
   replayHandoffStrokes();
-  const c = boxes[cur];
-  if (c.k.isWord && !c.spoken) {
-    c.spoken = true;
+  const box = boxes[cur];
+  if (box.k.isWord && !box.spoken) {
+    box.spoken = true;
     later(() => {
-      if (boxes[cur] === c) speakWord(c.k);
+      if (boxes[cur] === box) speakWord(box.k);
     }, CONFIG.SLIDE_MS);
   }
 }
@@ -3146,14 +3142,14 @@ let jaVoice = null;
  *  else any ja-JP. Never blocks: iOS often returns [] until 'voiceschanged'; with no voice we still set lang='ja-JP'. */
 function pickVoice() {
   if (!('speechSynthesis' in window)) return;
-  const ja = speechSynthesis.getVoices().filter((x) => /^ja([-_]|$)/i.test(x.lang));
-  const hq = (x) => /enhanced|premium|拡張|高品質/i.test(x.name) || /enhanced|premium/i.test(x.voiceURI || '');
+  const japaneseVoices = speechSynthesis.getVoices().filter((x) => /^ja([-_]|$)/i.test(x.lang));
+  const isHighQuality = (x) => /enhanced|premium|拡張|高品質/i.test(x.name) || /enhanced|premium/i.test(x.voiceURI || '');
   jaVoice =
-    ja.find((x) => /siri/i.test(x.name + (x.voiceURI || ''))) ||
-    ja.find((x) => /o-?ren/i.test(x.name) && hq(x)) ||
-    ja.find((x) => /kyoko/i.test(x.name) && hq(x)) ||
-    ja.find((x) => x.lang === 'ja-JP' && x.localService) ||
-    ja[0] ||
+    japaneseVoices.find((x) => /siri/i.test(x.name + (x.voiceURI || ''))) ||
+    japaneseVoices.find((x) => /o-?ren/i.test(x.name) && isHighQuality(x)) ||
+    japaneseVoices.find((x) => /kyoko/i.test(x.name) && isHighQuality(x)) ||
+    japaneseVoices.find((x) => x.lang === 'ja-JP' && x.localService) ||
+    japaneseVoices[0] ||
     null;
 }
 if ('speechSynthesis' in window) {
@@ -3176,11 +3172,11 @@ function audioSession(t) {
 }
 /** Reading to speak for the current box: the word box's reading, or the lesson word the kanji drill belongs to. */
 function curReading() {
-  const c = boxes[cur];
-  if (!c) return '';
-  if (c.k.isWord) return c.k.reading || c.k.k;
-  const it = D[c.s.ki];
-  return it ? it.w.r || it.w.w : (c.k.kun[0] || c.k.on[0] || '').replace(/[.\-]/g, '');
+  const box = boxes[cur];
+  if (!box) return '';
+  if (box.k.isWord) return box.k.reading || box.k.k;
+  const it = D[box.s.ki];
+  return it ? it.w.r || it.w.w : (box.k.kun[0] || box.k.on[0] || '').replace(/[.\-]/g, '');
 }
 /** Speak text synchronously (call directly from a tap handler on iOS: no await/timeout before speak).
  *  No cancel() unless something is actually speaking (cancel right before speak can swallow it on iOS). */
@@ -3225,9 +3221,9 @@ document.addEventListener(
 );
 
 /** Part-complete flash (ring + sparks); pi=null → whole box (after the combine animation). */
-function flash(c, pi) {
-  const b = pi == null ? { x: 14, y: 14, w: 81, h: 81 } : bbox(c.k, pi),
-    W = c.b.clientHeight,
+function flash(box, pi) {
+  const b = pi == null ? { x: 14, y: 14, w: 81, h: 81 } : bbox(box.k, pi),
+    W = box.b.clientHeight,
     s = W / 109,
     cx = (b.x + b.w / 2) * s,
     cy = (b.y + b.h / 2) * s,
@@ -3235,19 +3231,19 @@ function flash(c, pi) {
   const ring = document.createElement('div');
   ring.className = 'ring';
   ring.style.cssText = `left:${cx - r}px;top:${cy - r}px;width:${2 * r}px;height:${2 * r}px`;
-  c.b.appendChild(ring);
+  box.b.appendChild(ring);
   for (let j = 0; j < 8; j++) {
     const a = (j * Math.PI) / 4,
-      sp = document.createElement('div');
-    sp.className = 'spark';
-    sp.textContent = j % 2 ? '✦' : '✧';
-    sp.style.cssText = `left:${cx + Math.cos(a) * r * 0.8 - 10}px;top:${cy + Math.sin(a) * r * 0.8 - 12}px;--dx:${Math.cos(a) * r * 0.5}px;--dy:${Math.sin(a) * r * 0.5}px`;
-    c.b.appendChild(sp);
+      spark = document.createElement('div');
+    spark.className = 'spark';
+    spark.textContent = j % 2 ? '✦' : '✧';
+    spark.style.cssText = `left:${cx + Math.cos(a) * r * 0.8 - 10}px;top:${cy + Math.sin(a) * r * 0.8 - 12}px;--dx:${Math.cos(a) * r * 0.5}px;--dy:${Math.sin(a) * r * 0.5}px`;
+    box.b.appendChild(spark);
   }
-  c.b.classList.add('flash');
+  box.b.classList.add('flash');
   setTimeout(() => {
-    c.b.classList.remove('flash');
-    c.b.querySelectorAll('.ring,.spark').forEach((e) => e.remove());
+    box.b.classList.remove('flash');
+    box.b.querySelectorAll('.ring,.spark').forEach((e) => e.remove());
   }, FLASH_MS + 40);
 }
 /** Rejected stroke: red ink fades out (no message). Memory boxes are marked failed (→ repeat).
@@ -3276,11 +3272,11 @@ function markVerdict(box, verdict) {
   }
 }
 
-function reject(c, p, n) {
-  markVerdict(c, 'rejected');
+function reject(box, p, n) {
+  markVerdict(box, 'rejected');
   const s = p.strokes.pop();
   p.fade = { s, t0: performance.now() };
-  showRawInk(c, p, s);
+  showRawInk(box, p, s);
   const tick = () => {
     p.redraw();
     if (p.fade && performance.now() - p.fade.t0 < 360) requestAnimationFrame(tick);
@@ -3290,14 +3286,14 @@ function reject(c, p, n) {
     }
   };
   tick();
-  c.miss = c.miss || {};
-  c.miss[n] = (c.miss[n] || 0) + 1;
-  if (isMem(c.s)) c.failed = true;
-  if (c.miss[n] === CONFIG.CHECK.MISSES_FOR_HINT && c.k.paths[n]) {
-    traceGuide(c, n);
-    if (!isStep(c.s)) {
-      c.autoHints = (c.autoHints || 0) + 1;
-      prefSet(hintKey(c.k.k), hintCount(c.k.k) + 1);
+  box.miss = box.miss || {};
+  box.miss[n] = (box.miss[n] || 0) + 1;
+  if (isMem(box.s)) box.failed = true;
+  if (box.miss[n] === CONFIG.CHECK.MISSES_FOR_HINT && box.k.paths[n]) {
+    traceGuide(box, n);
+    if (!isStep(box.s)) {
+      box.autoHints = (box.autoHints || 0) + 1;
+      prefSet(hintKey(box.k.k), hintCount(box.k.k) + 1);
     }
   }
 }
@@ -3321,15 +3317,15 @@ function clearRawInk(pad) {
 /** Tracing guide for stroke n after MISSES_FOR_HINT failed attempts (every level, word boxes too): solid outline of the
  *  stroke + start dot + direction arrow, drawn from k.paths so it renders even when the box has no guide strokes.
  *  Removed by upd() once stroke n is accepted. Outside step-by-step boxes it counts as a hint (→ repeat box). */
-function traceGuide(c, n) {
-  if (!c.k.paths[n]) return;
-  const svg = c.b.querySelector(':scope>svg');
+function traceGuide(box, n) {
+  if (!box.k.paths[n]) return;
+  const svg = box.b.querySelector(':scope>svg');
   svg.querySelectorAll('.trace').forEach((e) => e.remove());
   const g = document.createElementNS(NS, 'g');
   g.setAttribute('class', 'trace');
   g.dataset.n = n;
   const q = document.createElementNS(NS, 'path');
-  q.setAttribute('d', c.k.paths[n]);
+  q.setAttribute('d', box.k.paths[n]);
   q.setAttribute('class', 'tline');
   g.appendChild(q);
   svg.appendChild(g);
@@ -3803,12 +3799,12 @@ function celebrate(k) {
     S = sess[key] || { clean: 0, hints: 0 },
     r = recFinish(key, S.clean, S.hints),
     d = r.intervalDays;
-  const s = $('seal');
-  s.dataset.verdict = 'correct';
-  s.dataset.kanji = k.k;
-  s.innerHTML = `${k.k}<small>完了</small><i>done</i><em>Next review: ${d === 0 ? 'in ' + (r.dueAt < 36e5 ? Math.round(r.dueAt / 6e4) + ' min' : Math.round(r.dueAt / 36e5) + ' h') : d === 1 ? 'tomorrow' : 'in ' + d + ' days'}</em>`;
-  s.classList.add('show');
-  setTimeout(() => s.classList.remove('show'), 1600);
+  const seal = $('seal');
+  seal.dataset.verdict = 'correct';
+  seal.dataset.kanji = k.k;
+  seal.innerHTML = `${k.k}<small>完了</small><i>done</i><em>Next review: ${d === 0 ? 'in ' + (r.dueAt < 36e5 ? Math.round(r.dueAt / 6e4) + ' min' : Math.round(r.dueAt / 36e5) + ' h') : d === 1 ? 'tomorrow' : 'in ' + d + ' days'}</em>`;
+  seal.classList.add('show');
+  setTimeout(() => seal.classList.remove('show'), 1600);
   const cols = ['#c7798a', '#b5c99a', '#8a9e6e', '#f4d6dc'];
   for (let i = 0; i < 26; i++) {
     const e = document.createElement('div');
@@ -3859,27 +3855,27 @@ function replayHandoffStrokes() {
 /** Drawing surface for one box. Pointer Events; points are normalised by box HEIGHT (so wide word boxes share units).
  *  Palm rejection: once a pen has been seen, touch input is ignored. Brush taper + quadratic smoothing. */
 class Pad {
-  constructor(cv) {
-    this.cv = cv;
-    this.ctx = cv.getContext('2d');
+  constructor(canvas) {
+    this.cv = canvas;
+    this.ctx = canvas.getContext('2d');
     this.strokes = [];
     this.cur = null;
     this.t = 0;
-    cv.addEventListener('pointerdown', (e) => this.down(e));
-    cv.addEventListener('pointermove', (e) => this.move(e));
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach((n) => cv.addEventListener(n, (e) => this.up(e)));
-    cv.addEventListener(
+    canvas.addEventListener('pointerdown', (e) => this.down(e));
+    canvas.addEventListener('pointermove', (e) => this.move(e));
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((eventName) => canvas.addEventListener(eventName, (e) => this.up(e)));
+    canvas.addEventListener(
       'touchstart',
       (e) => {
-        if (penSeen && [...e.touches].every((t) => t.touchType !== 'stylus')) return;
+        if (penSeen && [...e.touches].every((touch) => touch.touchType !== 'stylus')) return;
         e.preventDefault();
       },
       { passive: false }
     );
     // iPad Safari can lose a finger's pointerup (capture lost, gesture cancelled). Without this the stroke stays open,
     // every later touch is ignored as a "second finger", and the stroke is judged only when a stray up finally arrives.
-    cv.addEventListener('lostpointercapture', (e) => this.up(e));
-    ['touchend', 'touchcancel'].forEach((n) => cv.addEventListener(n, (e) => this.endIfNoFingerLeft(e)));
+    canvas.addEventListener('lostpointercapture', (e) => this.up(e));
+    ['touchend', 'touchcancel'].forEach((eventName) => canvas.addEventListener(eventName, (e) => this.endIfNoFingerLeft(e)));
   }
   /** The last finger left the screen: end an open touch stroke even if its pointerup never came. */
   endIfNoFingerLeft(e) {
@@ -3887,23 +3883,23 @@ class Pad {
   }
   /** Size the backing store to CSS size × devicePixelRatio (w,h optional: pre-measured by sizePads to avoid layout
    *  thrash). on=false releases the bitmap (0×0) — used for boxes that are empty and not near the current one. */
-  resize(w = this.cv.offsetWidth, h = this.cv.offsetHeight, on = true) {
-    const r = window.devicePixelRatio || 1;
-    this.w = h;
-    const W = on ? Math.round(w * r) : 0,
-      H = on ? Math.round(h * r) : 0;
+  resize(width = this.cv.offsetWidth, height = this.cv.offsetHeight, on = true) {
+    const pixelRatio = window.devicePixelRatio || 1;
+    this.w = height;
+    const pixelWidth = on ? Math.round(width * pixelRatio) : 0,
+      pixelHeight = on ? Math.round(height * pixelRatio) : 0;
     this.sized = on;
-    if (this.cv.width !== W || this.cv.height !== H) {
-      this.cv.width = W;
-      this.cv.height = H;
+    if (this.cv.width !== pixelWidth || this.cv.height !== pixelHeight) {
+      this.cv.width = pixelWidth;
+      this.cv.height = pixelHeight;
     }
-    this.ctx.setTransform(r, 0, 0, r, 0, 0);
+    this.ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     if (on) this.redraw();
   }
   pt(e) {
-    const b = this.cv.getBoundingClientRect();
-    let p = e.pointerType === 'pen' ? e.pressure || 0.5 : 0.5;
-    return { x: (e.clientX - b.left) / b.height, y: (e.clientY - b.top) / b.height, p };
+    const bounds = this.cv.getBoundingClientRect();
+    let pressure = e.pointerType === 'pen' ? e.pressure || 0.5 : 0.5;
+    return { x: (e.clientX - bounds.left) / bounds.height, y: (e.clientY - bounds.top) / bounds.height, p: pressure };
   }
   ok(e) {
     if (e.pointerType === 'pen') penSeen = true;
@@ -3941,9 +3937,9 @@ class Pad {
   move(e) {
     if (!this.cur || e.pointerId !== this.cur.id) return;
     e.preventDefault();
-    let evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
-    if (!evs.length) evs = [e];
-    evs.forEach((ev) => this.cur.pts.push(this.pt(ev)));
+    let coalescedEvents = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    if (!coalescedEvents.length) coalescedEvents = [e];
+    coalescedEvents.forEach((coalescedEvent) => this.cur.pts.push(this.pt(coalescedEvent)));
     if (!this.raf)
       this.raf = requestAnimationFrame(() => {
         this.raf = 0;
@@ -3952,14 +3948,14 @@ class Pad {
   } // ≤1 redraw per frame (Pencil sends 240 Hz)
   up(e) {
     if (!this.cur || e.pointerId !== this.cur.id) return;
-    const s = this.cur;
+    const stroke = this.cur;
     this.cur = null;
-    if (s.handoff) {
+    if (stroke.handoff) {
       this.redraw();
-      bufferHandoffStroke(s);
+      bufferHandoffStroke(stroke);
       return;
     }
-    if (s.pts.length) this.strokes.push(s);
+    if (stroke.pts.length) this.strokes.push(stroke);
     this.t = performance.now();
     this.redraw();
     this.onStroke && this.onStroke(this);
@@ -3974,62 +3970,62 @@ class Pad {
     this.strokes = [];
     this.redraw();
   }
-  width(s, p) {
+  width(stroke, pressure) {
     const base = this.w * 0.034;
-    return s.pen ? base * (0.3 + 1.35 * p) : base;
+    return stroke.pen ? base * (0.3 + 1.35 * pressure) : base;
   }
-  drawStroke(s) {
-    const c = this.ctx,
-      W = this.w,
-      P = s.pts.map((q) => ({ x: q.x * W, y: q.y * W, p: q.p }));
-    c.strokeStyle = c.fillStyle = this.red ? '#d9412b' : CONFIG.INK;
-    c.lineCap = 'round';
-    c.lineJoin = 'round';
-    if (P.length < 3) {
-      c.beginPath();
-      c.arc(P[0].x, P[0].y, this.width(s, P[0].p) / 2, 0, 7);
-      c.fill();
-      if (P.length < 2) return;
+  drawStroke(stroke) {
+    const ctx = this.ctx,
+      size = this.w,
+      points = stroke.pts.map((point) => ({ x: point.x * size, y: point.y * size, p: point.p }));
+    ctx.strokeStyle = ctx.fillStyle = this.red ? '#d9412b' : CONFIG.INK;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (points.length < 3) {
+      ctx.beginPath();
+      ctx.arc(points[0].x, points[0].y, this.width(stroke, points[0].p) / 2, 0, 7);
+      ctx.fill();
+      if (points.length < 2) return;
     }
     // brush-pen taper: cumulative length → soft entry, tapered exit (only once stroke is finished)
-    const acc = [0];
-    for (let i = 1; i < P.length; i++) acc[i] = acc[i - 1] + Math.hypot(P[i].x - P[i - 1].x, P[i].y - P[i - 1].y);
-    const T = acc[acc.length - 1] || 1,
-      bw = this.w * 0.032,
-      fin = s !== this.cur;
-    const tw = (i) => {
-      const st = 0.8 + 0.2 * Math.min(1, acc[i] / (bw * 1.2)),
-        en = fin ? Math.max(0.42, Math.min(1, (T - acc[i]) / (bw * 2.6)) ** 0.6) : 1;
-      return st * en;
+    const cumulativeLength = [0];
+    for (let i = 1; i < points.length; i++) cumulativeLength[i] = cumulativeLength[i - 1] + Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
+    const totalLength = cumulativeLength[cumulativeLength.length - 1] || 1,
+      brushWidth = this.w * 0.032,
+      finished = stroke !== this.cur;
+    const taper = (i) => {
+      const startTaper = 0.8 + 0.2 * Math.min(1, cumulativeLength[i] / (brushWidth * 1.2)),
+        endTaper = finished ? Math.max(0.42, Math.min(1, (totalLength - cumulativeLength[i]) / (brushWidth * 2.6)) ** 0.6) : 1;
+      return startTaper * endTaper;
     };
-    let px = P[0].x,
-      py = P[0].y;
-    for (let i = 1; i < P.length - 1; i++) {
-      const mx = (P[i].x + P[i + 1].x) / 2,
-        my = (P[i].y + P[i + 1].y) / 2;
-      c.lineWidth = this.width(s, P[i].p) * tw(i);
-      c.beginPath();
-      c.moveTo(px, py);
-      c.quadraticCurveTo(P[i].x, P[i].y, mx, my);
-      c.stroke();
-      px = mx;
-      py = my;
+    let previousX = points[0].x,
+      previousY = points[0].y;
+    for (let i = 1; i < points.length - 1; i++) {
+      const midX = (points[i].x + points[i + 1].x) / 2,
+        midY = (points[i].y + points[i + 1].y) / 2;
+      ctx.lineWidth = this.width(stroke, points[i].p) * taper(i);
+      ctx.beginPath();
+      ctx.moveTo(previousX, previousY);
+      ctx.quadraticCurveTo(points[i].x, points[i].y, midX, midY);
+      ctx.stroke();
+      previousX = midX;
+      previousY = midY;
     }
-    const L = P[P.length - 1];
-    c.lineWidth = this.width(s, L.p) * tw(P.length - 1);
-    c.beginPath();
-    c.moveTo(px, py);
-    c.lineTo(L.x, L.y);
-    c.stroke();
+    const lastPoint = points[points.length - 1];
+    ctx.lineWidth = this.width(stroke, lastPoint.p) * taper(points.length - 1);
+    ctx.beginPath();
+    ctx.moveTo(previousX, previousY);
+    ctx.lineTo(lastPoint.x, lastPoint.y);
+    ctx.stroke();
   }
   redraw() {
     this.ctx.clearRect(0, 0, this.cv.width, this.cv.height);
-    this.strokes.forEach((s) => this.drawStroke(s));
+    this.strokes.forEach((stroke) => this.drawStroke(stroke));
     if (this.cur && this.cur.pts.length) this.drawStroke(this.cur);
     if (this.fade) {
-      const a = 1 - Math.min(1, (performance.now() - this.fade.t0) / 360);
+      const fadeAlpha = 1 - Math.min(1, (performance.now() - this.fade.t0) / 360);
       this.ctx.save();
-      this.ctx.globalAlpha = a;
+      this.ctx.globalAlpha = fadeAlpha;
       this.red = true;
       this.drawStroke(this.fade.s);
       this.red = false;
@@ -4039,27 +4035,27 @@ class Pad {
   }
   /** The rejected stroke exactly as sampled: straight segments between raw points, a dot per point, a ring at the start. */
   drawRawInk(points) {
-    const ctx = this.ctx,
+    const context = this.ctx,
       size = this.w;
-    const P = points.map(({ x, y }) => ({ x: x * size, y: y * size }));
-    ctx.save();
-    ctx.strokeStyle = ctx.fillStyle = RAW_INK_COLOR;
-    ctx.lineWidth = Math.max(1.5, size * 0.006);
-    ctx.lineJoin = ctx.lineCap = 'round';
-    ctx.beginPath();
-    P.forEach(({ x, y }, i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-    ctx.stroke();
+    const scaledPoints = points.map(({ x, y }) => ({ x: x * size, y: y * size }));
+    context.save();
+    context.strokeStyle = context.fillStyle = RAW_INK_COLOR;
+    context.lineWidth = Math.max(1.5, size * 0.006);
+    context.lineJoin = context.lineCap = 'round';
+    context.beginPath();
+    scaledPoints.forEach(({ x, y }, i) => (i ? context.lineTo(x, y) : context.moveTo(x, y)));
+    context.stroke();
     const dot = Math.max(1.5, size * 0.005);
-    P.forEach(({ x, y }) => {
-      ctx.beginPath();
-      ctx.arc(x, y, dot, 0, 2 * Math.PI);
-      ctx.fill();
+    scaledPoints.forEach(({ x, y }) => {
+      context.beginPath();
+      context.arc(x, y, dot, 0, 2 * Math.PI);
+      context.fill();
     });
-    ctx.lineWidth = Math.max(2, size * 0.008);
-    ctx.beginPath();
-    ctx.arc(P[0].x, P[0].y, size * 0.022, 0, 2 * Math.PI);
-    ctx.stroke();
-    ctx.restore();
+    context.lineWidth = Math.max(2, size * 0.008);
+    context.beginPath();
+    context.arc(scaledPoints[0].x, scaledPoints[0].y, size * 0.022, 0, 2 * Math.PI);
+    context.stroke();
+    context.restore();
   }
 }
 /** Raw-ink overlay colour: dark red, 6.5:1 on the paper background. */
@@ -4860,7 +4856,7 @@ const ALLWORDS = (() => {
     });
   return [...byText.values()];
 })();
-/* ---- search index (kanji-data/SEARCH_INDEX.md; ranking mirrors kanji-data/search_reference.py) ---- */
+/* ---- search index (SEARCH_INDEX.md; ranking mirrors search_reference.py) ---- */
 
 /** Prefix matches count only for queries at least this long, and only when nothing matches exactly. */
 const SEARCH_MIN_PREFIX = 3;
@@ -4941,7 +4937,7 @@ const MEANING_STEP = 0.3;
 const MEANING_MAX = 2.5;
 /** Extra cost of a sense-restricted KANJIDIC2 meaning, e.g. 'issue (offspring)'. */
 const QUALIFIED_PENALTY = 1;
-/** Reviewed top results for polysemous English queries: SEARCH_INDEX.preferredTops (kanji-data/search_overrides.py). */
+/** Reviewed top results for polysemous English queries: SEARCH_INDEX.preferredTops (search_overrides.py). */
 const PREFERRED_TOPS = {};
 /** Bonus per extra okurigana word giving the same first gloss (閉める, 閉じる), capped. */
 const SUPPORT_BONUS = 0.25;
@@ -5463,20 +5459,20 @@ addEventListener('resize', () => {
 document.addEventListener(
   'pointerdown',
   (e) => {
-    const k = $('klist');
-    if (k.classList.contains('show') && !k.contains(e.target) && !e.target.closest('#kchip')) closePicker();
+    const pickerList = $('klist');
+    if (pickerList.classList.contains('show') && !pickerList.contains(e.target) && !e.target.closest('#kchip')) closePicker();
   },
   true
 );
 /* hover (mouse or Apple Pencil hover) expands the prev/next pill; touch has no hover → plain tap */
 ['prev', 'next'].forEach((id) => {
-  const b = $(id);
-  b.addEventListener('pointerenter', (e) => {
-    if (e.pointerType !== 'touch') b.classList.add('peeking');
+  const button = $(id);
+  button.addEventListener('pointerenter', (e) => {
+    if (e.pointerType !== 'touch') button.classList.add('peeking');
   });
-  b.addEventListener('pointerleave', () => b.classList.remove('peeking'));
-  b.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'touch') b.classList.remove('peeking');
+  button.addEventListener('pointerleave', () => button.classList.remove('peeking'));
+  button.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'touch') button.classList.remove('peeking');
   });
 });
 /** Full reset of lesson state: bumps `gen` (cancels every pending timer/animation callback), stops speech, removes

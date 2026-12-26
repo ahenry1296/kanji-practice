@@ -1,6 +1,6 @@
 /**
  * v15 screens for the app: Placement, Level check, Unit test and Practice (V15_UI_SPEC.md), ported from
- * kanji-data/prototype/app.js, plus the lesson-side rank hooks (V15_INTEGRATION.md).
+ * the earlier prototype app.js, plus the lesson-side rank hooks (V15_INTEGRATION.md).
  *
  * Loaded after the app's main script, so it can use the app's globals (boxes, cur, gen, loadLesson, loadSet,
  * resetLesson, closePicker, SETS, DATA, $). The app calls in through window.V15UI:
@@ -19,7 +19,7 @@
   'use strict';
 
   const V15 = root.V15;
-  const RM = root.RankModel;
+  const rankModel = root.RankModel;
   // Deferred models: loaded after the page with the data files (window.V15_DATA_SCRIPTS); bound in coreReady.
   let RA = null;
   let PM = null;
@@ -168,12 +168,12 @@
    */
   let tintCache = { raw: undefined, state: null };
   const tintRanks = () => {
-    const raw = store.getItem(RM.STORAGE_KEY);
+    const raw = store.getItem(rankModel.STORAGE_KEY);
     if (raw !== tintCache.raw || !tintCache.state) tintCache = { raw, state: V15.loadRanks(store) };
     return tintCache.state;
   };
-  const tierOf = (kanji) => RM.tierOf(tintRanks(), kanji);
-  const tierName = (rank) => RM.TIERS[rank];
+  const tierOf = (kanji) => rankModel.tierOf(tintRanks(), kanji);
+  const tierName = (rank) => rankModel.TIERS[rank];
   const studied = () => LC.selectKanji(ranks(), { size: Infinity });
 
   function readJson(key) {
@@ -334,7 +334,7 @@
       .map((it) => ({ kanji: it.kanji, kind: 'reading', drillWith: it.pair, note: it.note, scored: it.scored !== false }))
       .filter((it) => it.word || (it.word = RA.drillWord(WORDS[it.kanji] || [])));
     pr.queue.splice(pr.index + 1, 0, ...drills);
-    for (const it of drills) if (!(it.kanji in pr.before)) pr.before[it.kanji] = RM.getKanji(ranks(), it.kanji).rank;
+    for (const it of drills) if (!(it.kanji in pr.before)) pr.before[it.kanji] = rankModel.getKanji(ranks(), it.kanji).rank;
   }
 
   /** R8: re-study = a recall lesson of the parts (deepest first), then the kanji itself (scored). */
@@ -519,8 +519,8 @@
    * to count, or already at the writing floor). Asks the rank model, never guesses.
    */
   function nextMissDropsTo(kanji) {
-    const record = RM.getKanji(ranks(), kanji);
-    const after = RM.applyEvent(record, { type: 'writingClearFail' }).rank;
+    const record = rankModel.getKanji(ranks(), kanji);
+    const after = rankModel.applyEvent(record, { type: 'writingClearFail' }).rank;
     return after < record.rank ? after : null;
   }
 
@@ -1012,7 +1012,7 @@
     const pl = S.pl;
     pl.result = PM.result(pl.state);
     pl.before = {};
-    for (const k of pl.result.known) pl.before[k] = RM.getKanji(ranks(), k).rank;
+    for (const k of pl.result.known) pl.before[k] = rankModel.getKanji(ranks(), k).rank;
     V15.applyPlacement(store, pl.result);
     pl.saved = {
       raised: pl.result.known.filter((k) => pl.before[k] === 0).length,
@@ -1290,7 +1290,7 @@
     const state = ranks();
     const groups = { up: [], down: [], pending: [], same: [] };
     for (const c of per.values()) {
-      const rec = RM.getKanji(state, c.kanji);
+      const rec = rankModel.getKanji(state, c.kanji);
       if (c.to > c.from) groups.up.push(c);
       else if (c.to < c.from) groups.down.push(c);
       else if (rec.clearFails > 0 || rec.retry || c.capped) groups.pending.push({ ...c, rec });
@@ -1306,10 +1306,10 @@
    * @returns {string} HTML: the tier badge plus a plain-words reason
    */
   function pendingHTML(rec, capped = false) {
-    const left = RM.CLEAR_FAILS_TO_DEMOTE - rec.clearFails;
+    const left = rankModel.CLEAR_FAILS_TO_DEMOTE - rec.clearFails;
     let why;
-    if (rec.clearFails > 0 && rec.rank > RM.WRITING_FLOOR) why = left === 1 ? 'one more miss drops it' : `${left} more misses drop it`;
-    else if (rec.clearFails > 0) why = `can't drop below ${TIER_LABEL[tierName(RM.WRITING_FLOOR)]}`;
+    if (rec.clearFails > 0 && rec.rank > rankModel.WRITING_FLOOR) why = left === 1 ? 'one more miss drops it' : `${left} more misses drop it`;
+    else if (rec.clearFails > 0) why = `can't drop below ${TIER_LABEL[tierName(rankModel.WRITING_FLOOR)]}`;
     else if (!capped) why = 'near miss; write it cleanly to clear';
     // Capped: give the cap reason, and keep any miss warning beside it (review E4).
     if (capped) why = why ? `a check raises a kanji one tier per 12 hours; ${why}` : 'a check raises a kanji one tier per 12 hours';
@@ -1336,17 +1336,17 @@
 
   function dropWhyHTML(c) {
     const why = dropWhy(c.kanji);
-    const rec = RM.getKanji(ranks(), c.kanji);
+    const rec = rankModel.getKanji(ranks(), c.kanji);
     const canUndo = Boolean(rec.undo) && rec.rank === c.to;
     return `${why ? `<span class="v16-why">: ${esc(why)}</span>` : ''}${canUndo ? ` <button class="v16-undo" data-v15="undoDrop" data-arg="${esc(c.kanji)}" aria-label="Undo the drop of ${esc(c.kanji)}">Undo</button>` : ''}`;
   }
 
   function undoDrop(kanji) {
-    const before = RM.getKanji(ranks(), kanji);
+    const before = rankModel.getKanji(ranks(), kanji);
     if (!before.undo) return;
     if (S.view === 'check' && S.lc) checkRecord(kanji, 'override');
     else V15.onOverride(store, kanji);
-    const after = RM.getKanji(ranks(), kanji);
+    const after = rankModel.getKanji(ranks(), kanji);
     toast(`Undone: ${kanji} is back to ${TIER_LABEL[tierName(after.rank)]}.`);
   }
 
@@ -1401,17 +1401,17 @@
     if (!pop.classList.contains('show')) return;
     if (panel) panel.style.zIndex = '40';   // open: above the stage rows, controls (31) and prompt bar (32) it can overlap
     // Narrow it to the panel when it would stick out to the left: the panel scrolls (overflow auto) and clips it (844x390).
-    const pr = panel ? panel.getBoundingClientRect() : null;
-    if (pr && pop.getBoundingClientRect().left < pr.left + 4) pop.style.width = `${Math.max(160, Math.floor(pop.getBoundingClientRect().right - pr.left - 8))}px`;
-    const vh = root.visualViewport ? root.visualViewport.height : root.innerHeight;
+    const panelRect = panel ? panel.getBoundingClientRect() : null;
+    if (panelRect && pop.getBoundingClientRect().left < panelRect.left + 4) pop.style.width = `${Math.max(160, Math.floor(pop.getBoundingClientRect().right - panelRect.left - 8))}px`;
+    const viewportHeight = root.visualViewport ? root.visualViewport.height : root.innerHeight;
     const r = pop.getBoundingClientRect();
-    if (r.bottom <= vh - 8) return;
-    const ib = document.querySelector('#panel .ib.info');
-    const floor = Math.max(8, ib ? ib.getBoundingClientRect().bottom + 4 : 8);
-    const want = Math.max(floor, Math.floor(vh - 8 - pop.scrollHeight));
+    if (r.bottom <= viewportHeight - 8) return;
+    const infoButton = document.querySelector('#panel .ib.info');
+    const floor = Math.max(8, infoButton ? infoButton.getBoundingClientRect().bottom + 4 : 8);
+    const want = Math.max(floor, Math.floor(viewportHeight - 8 - pop.scrollHeight));
     const lift = Math.max(0, r.top - want);
     if (lift) pop.style.top = `${parseFloat(getComputedStyle(pop).top) - lift}px`;
-    const h = Math.floor(vh - 8 - (r.top - lift));
+    const h = Math.floor(viewportHeight - 8 - (r.top - lift));
     if (pop.scrollHeight > h) { pop.style.maxHeight = `${Math.max(96, h)}px`; pop.style.overflowY = 'auto'; pop.style.overscrollBehavior = 'contain'; }
   }
   document.addEventListener('click', () => root.requestAnimationFrame(() => root.requestAnimationFrame(fitInfoPop)));
@@ -1569,7 +1569,7 @@
 
   /** Tier of a kanji or component glyph (part-only glyphs like 亻 have no rank: 'none'). */
   function tierOfGlyph(glyph) {
-    return typeof V15.progressOf === 'function' ? V15.progressOf(store, glyph).tier : tierName(RM.getKanji(ranks(), glyph).rank);
+    return typeof V15.progressOf === 'function' ? V15.progressOf(store, glyph).tier : tierName(rankModel.getKanji(ranks(), glyph).rank);
   }
 
   /**
@@ -1656,7 +1656,7 @@
       const writing = scoredResults.filter((r) => r.kind === 'writing');
       const reasked = pr.results.filter((r) => r.retry && r.kind !== 'component').length;
       const ok = (list) => list.filter((r) => r.ok).length;
-      const moved = Object.keys(pr.before).map((k) => ({ kanji: k, from: pr.before[k], to: RM.getKanji(ranks(), k).rank })).filter((c) => c.to !== c.from);
+      const moved = Object.keys(pr.before).map((k) => ({ kanji: k, from: pr.before[k], to: rankModel.getKanji(ranks(), k).rank })).filter((c) => c.to !== c.from);
       // a miss on the last item keeps its banner (and its pill) on the result screen
       return card(`${missBanner(pr.banner)}<p class="v15-headline" tabindex="-1" data-announce>Practice done</p>
         <p class="v15-score" data-announce>Reading ${ok(reading)} / ${reading.length} · Writing ${ok(writing)} / ${writing.length}</p>
@@ -1691,7 +1691,7 @@
   function practiceStartQueue(queue) {
     const pr = S.pr;
     Object.assign(pr, { queue, index: 0, results: [], before: {}, retried: 0, banner: null, step: 'items', cur: { typed: '', feedback: null } });
-    for (const it of queue) pr.before[it.kanji] = RM.getKanji(ranks(), it.kanji).rank;
+    for (const it of queue) pr.before[it.kanji] = rankModel.getKanji(ranks(), it.kanji).rank;
     saveKey(KEYS.practice, { queue, index: 0, results: [], seed: pr.seed, before: pr.before, retried: 0 });
     practiceShowItem();
   }
@@ -2103,11 +2103,11 @@
 
   // #14 reduced motion: Web Animations (e.g. the component combine in index.html) finish instantly too.
   (function () {
-    const mq = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)');
+    const reducedMotionQuery = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)');
     const orig = Element.prototype.animate;
-    if (!mq || !orig || orig.__v16rm) return;
+    if (!reducedMotionQuery || !orig || orig.__v16rm) return;
     const fast = function (kf, opt) {
-      if (mq.matches) {
+      if (reducedMotionQuery.matches) {
         opt = typeof opt === 'number' ? { duration: 0 } : Object.assign({}, opt || {}, { duration: 0, delay: 0, endDelay: 0, iterations: 1 });
       }
       return orig.call(this, kf, opt);
@@ -2118,5 +2118,12 @@
 
   root.V15UI = { dataReady, loadWords, menuHTML, pruneRuns, kanjiTier, onReject, onWrongKanji, onCelebrate, onStrokeStart, onBoxChange, onLessonEnd, state: S, actions: ACTIONS, render, toast, startKanjiLesson,
     beforeLesson };   // P-R36b
+  // Before-lesson hooks queued by scripts that ran before V15UI existed (v16-views.js) are added now, synchronously,
+  // so the first lesson start after boot already runs them.
+  const queuedBeforeLesson = root.V15_BEFORE_LESSON_QUEUE;
+  if (Array.isArray(queuedBeforeLesson)) {
+    root.V15_BEFORE_LESSON_QUEUE = [];
+    for (const fn of queuedBeforeLesson.splice(0)) beforeLesson.add(fn);
+  }
   init();
 })(window);

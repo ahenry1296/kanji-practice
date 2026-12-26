@@ -2,14 +2,14 @@
  * v16-views.js — mounts prebuilt views (stats, components, settings, study cards) in one
  * overlay (#v16v), opened from the picker menu (V15UI.menuHTML adds the buttons, data-v16view="<name>").
  * The views read storage themselves; the only writes here are the ones the study cards ask for through their
- * events (the cards never write storage). Load after study-cards-view.js and v15-ui.js.
+ * events (the cards never write storage). View files load on first open (V16Lazy.loadView); load after v15-ui.js.
  */
 (function (root) {
   'use strict';
   const doc = root.document;
   const store = root.localStorage;
   /** createElement + property assignment, e.g. mk('button', { textContent: 'Go', className: 'x' }). */
-  const mk = (tag, props) => Object.assign(doc.createElement(tag), props || {});
+  const makeElement = (tag, props) => Object.assign(doc.createElement(tag), props || {});
 
   const TITLES = {
     stats: ['統計', 'Stats'],
@@ -85,10 +85,10 @@
       if (e) span.innerHTML = glyphSvg(e);
     });
     const h = el.querySelector('#cv-h-fam:not([data-v16g])');
-    const sel = el.querySelector('.cv-comp[aria-pressed="true"]');
-    if (h && sel) {
+    const selectedComponent = el.querySelector('.cv-comp[aria-pressed="true"]');
+    if (h && selectedComponent) {
       h.dataset.v16g = '';
-      const e = glyphEntry(sel.dataset.comp);
+      const e = glyphEntry(selectedComponent.dataset.comp);
       if (e) h.insertAdjacentHTML('beforebegin', `<div class="v16g-fig">${glyphSvg(e)}${fromNote(e)}</div>`);
     }
   }
@@ -122,7 +122,7 @@
       doc.body.appendChild(el);
       el.addEventListener('click', (e) => { if (e.target.closest('[data-v16v="close"]')) close(); });
       el.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
-      wireCardEvents(el);
+      wireCardEvents(el);   // no-op until StudyCards has loaded (see wireCardEvents)
     }
     return el;
   }
@@ -154,39 +154,39 @@
     if (!V || !V.setReadingFont || !V.readingFontSetting || !V.READING_FACES) return null;
     const el = doc.createElement('fieldset');
     el.className = 'v16-font v16-rfont';   // same look as the Kanji font box
-    const legend = mk('legend', { textContent: 'Reading font' });
-    const note = mk('p', { textContent: 'The font of the kanji in reading questions. Vary rotates fonts on review kanji so you learn the shapes, not one font. Answers and reviews stay the same.' });
-    const mLab = mk('label', { htmlFor: 'v16-rf-mode', textContent: 'Reading font ' });
-    const mode = mk('select', { id: 'v16-rf-mode' });
+    const legend = makeElement('legend', { textContent: 'Reading font' });
+    const note = makeElement('p', { textContent: 'The font of the kanji in reading questions. Vary rotates fonts on review kanji so you learn the shapes, not one font. Answers and reviews stay the same.' });
+    const mLab = makeElement('label', { htmlFor: 'v16-rf-mode', textContent: 'Reading font ' });
+    const mode = makeElement('select', { id: 'v16-rf-mode' });
     mode.style.minHeight = '44px';
-    for (const [v, t] of [['off', 'Off'], ['fixed', 'Fixed'], ['vary', 'Vary']]) mode.append(mk('option', { value: v, textContent: t }));
+    for (const [v, t] of [['off', 'Off'], ['fixed', 'Fixed'], ['vary', 'Vary']]) mode.append(makeElement('option', { value: v, textContent: t }));
     mLab.append(mode);
-    const fLab = mk('label', { htmlFor: 'v16-rf-face', textContent: 'Font ' });
-    const face = mk('select', { id: 'v16-rf-face' });
+    const fLab = makeElement('label', { htmlFor: 'v16-rf-face', textContent: 'Font ' });
+    const face = makeElement('select', { id: 'v16-rf-face' });
     face.style.minHeight = '44px';
     fLab.append(face);
-    const none = mk('p', { className: 'v16-rf-none', textContent: 'This device has none of the extra fonts, so the app font is used.' });
+    const none = makeElement('p', { className: 'v16-rf-none', textContent: 'This device has none of the extra fonts, so the app font is used.' });
     el.append(legend, note, mLab, fLab, none);
     let needPick = false;   // RC16b: saved face missing on this device; cleared by a pick
     const avail = () => Object.keys(V.READING_FACES).filter((f) => V.readingFontAvailable && V.readingFontAvailable(f, doc));
     function update() {
-      const st = V.readingFontSetting(store);
+      const fontSetting = V.readingFontSetting(store);
       const a = avail();
-      mode.value = st.mode;
-      face.replaceChildren(...a.map((f) => mk('option', { value: f, textContent: V.READING_FACES[f].label })));
+      mode.value = fontSetting.mode;
+      face.replaceChildren(...a.map((f) => makeElement('option', { value: f, textContent: V.READING_FACES[f].label })));
       // RC16b: the saved face as stored (a legacy value like 'kaisho' sanitizes to 'textbook', so read the raw key).
       // Not on this device -> a selected, disabled placeholder; nothing is written until the user picks a face.
       let raw = null;
       try { raw = (JSON.parse(store.getItem(V.READING_FONT_KEY)) || {}).face; } catch (e) { /* malformed: treat as missing */ }
       if (raw != null && !a.includes(raw)) needPick = true;   // sticky until a pick: a mode change may rewrite the face
-      if (!needPick && a.includes(st.face)) face.value = st.face;
+      if (!needPick && a.includes(fontSetting.face)) face.value = fontSetting.face;
       else if (a.length) {
         needPick = true;
-        face.prepend(mk('option', { value: '', textContent: 'Saved font not on this device', disabled: true, selected: true }));
+        face.prepend(makeElement('option', { value: '', textContent: 'Saved font not on this device', disabled: true, selected: true }));
         face.value = '';
       }
-      fLab.style.display = st.mode !== 'fixed' || !a.length ? 'none' : '';   // CSS display beats [hidden]
-      none.style.display = st.mode !== 'fixed' || a.length > 0 ? 'none' : '';
+      fLab.style.display = fontSetting.mode !== 'fixed' || !a.length ? 'none' : '';   // CSS display beats [hidden]
+      none.style.display = fontSetting.mode !== 'fixed' || a.length > 0 ? 'none' : '';
     }
     el.addEventListener('change', (e) => {
       if (e.target === mode) {
@@ -205,7 +205,7 @@
     if (!V || !V.meaningPretestSetting || !V.setMeaningPretest) return null;
     return toggleSection('pt', 'Meaning guess', 'Before a new kanji\'s first lesson, guess its meaning from its parts. Just for fun: it is not graded and does not change reviews.',
       'Guess the meaning before new kanji', () => V.meaningPretestSetting(store).on, (on) => V.setMeaningPretest(store, on),
-      () => { const st = V.pretestStats ? V.pretestStats(store) : null; return st && st.shown ? `Guesses: ${st.right} right of ${st.shown} (${st.skipped} skipped)` : ''; });
+      () => { const pretestStats = V.pretestStats ? V.pretestStats(store) : null; return pretestStats && pretestStats.shown ? `Guesses: ${pretestStats.right} right of ${pretestStats.shown} (${pretestStats.skipped} skipped)` : ''; });
   }
   /** RC17 (R33 hooks 2-4): before a lesson introduces `k`, show the guess card when V15.meaningPretest has one, then
    *  `go`. Off, no pretest, or any failure -> `go` right away (never blocks the lesson). Nothing written while off. */
@@ -220,16 +220,16 @@
     try { on = !!(V && V.meaningPretest && V.meaningPretestSetting && V.meaningPretestSetting(store).on); } catch (e) { on = false; }
     try { if (!on) on = previewOn(); } catch (e) { /* stays off */ }   // RC18 (R36 hook 1): the parts preview uses the same queue
     if (!on) { ptQueue = ptQueue.then(() => { try { go(); } catch (e) { /* app error, as before */ } }); return; }
-    const ks = [].concat(picks).filter((k) => typeof k === 'string' && k);
+    const kanjiList = [].concat(picks).filter((k) => typeof k === 'string' && k);
     const run = () => new Promise((resolve) => {
       let done = false;
       let guesses = 0;   // RC20b: guess cards shown in this lesson start
       const finish = () => { if (done) return; done = true; const o = doc.getElementById('v16pt'); if (o) o.remove(); try { go(); } catch (e) { /* app error */ } resolve(); };
       const step = (i) => {   // RC17b F4: one card per new kanji (meaningPretest is null for seen ones), then the lesson
-        if (i >= ks.length) return finish();
-        const after = () => previewThen(ks[i], () => step(i + 1), finish);   // RC18 (R36): parts preview after the guess card
+        if (i >= kanjiList.length) return finish();
+        const after = () => previewThen(kanjiList[i], () => step(i + 1), finish);   // RC18 (R36): parts preview after the guess card
         let pt = null;
-        try { pt = guesses < PRETEST_MAX_PER_LESSON && V.meaningPretest && V.meaningPretestSetting(store).on ? V.meaningPretest(store, ks[i]) : null; } catch (e) { pt = null; }
+        try { pt = guesses < PRETEST_MAX_PER_LESSON && V.meaningPretest && V.meaningPretestSetting(store).on ? V.meaningPretest(store, kanjiList[i]) : null; } catch (e) { pt = null; }
         if (!pt) return after();
         guesses += 1;
         try { pretestCard(pt, after); } catch (e) { finish(); }
@@ -255,11 +255,15 @@
     if (!cardsOn() || !ctx || !ctx.kanji || !ctx.kanji.length) { next(); return; }
     pretestThen(ctx.kanji, next);
   }
-  (function hookUp(tries) {
+  (function hookUp() {
     const U = root.V15UI;
     if (U && U.beforeLesson && typeof U.beforeLesson.add === 'function') { U.beforeLesson.add(beforeLessonCards); return; }
-    if (tries < 300) setTimeout(() => hookUp(tries + 1), 200);   // v15-ui.js loads after this file
-  }(0));
+    // v15-ui.js is injected after the load event, so it is not here yet. Queue the hook; v15-ui.js adds every queued
+    // hook in the same step that creates V15UI, before any lesson can start. (Polling every 200 ms left a gap in which
+    // a lesson started right after boot skipped the guess / parts cards.)
+    const queued = root.V15_BEFORE_LESSON_QUEUE || (root.V15_BEFORE_LESSON_QUEUE = []);
+    if (!queued.includes(beforeLessonCards)) queued.push(beforeLessonCards);
+  }());
   /** RC18-parts-preview-ui (R36 hooks 1-2): one card per lesson kanji listing its parts, their meaning and up to 3 kanji
    *  the learner already studies with that part ("you know 休, 体 +2 more"). Read-only; default off; textContent only.
    *  Continue (or Esc, or a tap outside the card) goes on to the next card / the lesson. */
@@ -276,61 +280,61 @@
   }
   function previewCard(pv, next) {
     const old = doc.getElementById('v16pt'); if (old) old.remove();
-    const ov = mk('div', { id: 'v16pt', className: 'v16-pt v16-pv' });
+    const ov = makeElement('div', { id: 'v16pt', className: 'v16-pt v16-pv' });
     ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'v16pv-h');
     Object.assign(ov.style, { position: 'fixed', inset: '0', zIndex: '9000', display: 'flex', alignItems: 'center', justifyContent: 'center',
       background: 'rgba(0,0,0,.45)', padding: '12px', boxSizing: 'border-box' });
-    const card = mk('div');
+    const card = makeElement('div');
     Object.assign(card.style, { background: 'var(--paper, #faf8f2)', color: 'var(--ink, #23261f)', borderRadius: '14px', padding: '16px',
       width: 'min(420px, 100%)', maxHeight: '100%', overflow: 'auto', boxSizing: 'border-box', textAlign: 'left', font: '16px var(--ui, sans-serif)' });
-    const h = mk('h2', { id: 'v16pv-h', textContent: 'Parts of this kanji' });
+    const h = makeElement('h2', { id: 'v16pv-h', textContent: 'Parts of this kanji' });
     Object.assign(h.style, { font: '600 18px var(--ui, sans-serif)', margin: '0 0 4px', color: 'inherit', textAlign: 'center' });
-    const big = mk('div', { textContent: pv.kanji, lang: 'ja' });
+    const big = makeElement('div', { textContent: pv.kanji, lang: 'ja' });
     Object.assign(big.style, { fontSize: '56px', lineHeight: '1.1', margin: '4px 0 8px', fontFamily: 'var(--mincho)', textAlign: 'center' });
-    const list = mk('ul', { className: 'v16-pv-parts' });
+    const list = makeElement('ul', { className: 'v16-pv-parts' });
     Object.assign(list.style, { listStyle: 'none', margin: '0', padding: '0' });
     for (const x of pv.parts) {
-      const li = mk('li', { className: 'v16-pv-part' });
-      Object.assign(li.style, { padding: '6px 0', borderTop: '1px solid currentColor' });
-      const g = mk('span', { textContent: x.component, lang: 'ja' });
+      const partItem = makeElement('li', { className: 'v16-pv-part' });
+      Object.assign(partItem.style, { padding: '6px 0', borderTop: '1px solid currentColor' });
+      const g = makeElement('span', { textContent: x.component, lang: 'ja' });
       Object.assign(g.style, { fontSize: '26px', fontFamily: 'var(--mincho)', marginRight: '8px', verticalAlign: 'middle' });
-      li.append(g, mk('span', { textContent: x.meaning || '' }));
+      partItem.append(g, makeElement('span', { textContent: x.meaning || '' }));
       if (x.known && x.known.length) {
         const more = x.knownCount > x.known.length ? ` +${x.knownCount - x.known.length} more` : '';
-        const kn = mk('div', { className: 'v16-pv-known' });
-        kn.append(doc.createTextNode('You know '), mk('span', { textContent: x.known.join(', '), lang: 'ja' }), doc.createTextNode(more));
-        li.append(kn);
+        const knownParts = makeElement('div', { className: 'v16-pv-known' });
+        knownParts.append(doc.createTextNode('You know '), makeElement('span', { textContent: x.known.join(', '), lang: 'ja' }), doc.createTextNode(more));
+        partItem.append(knownParts);
       }
-      list.append(li);
+      list.append(partItem);
     }
-    const go = mk('button', { type: 'button', textContent: 'Continue', className: 'v16-pv-next' });
-    Object.assign(go.style, { minHeight: '44px', minWidth: '44px', padding: '6px 16px', borderRadius: '10px', border: '2px solid currentColor',
+    const continueButton = makeElement('button', { type: 'button', textContent: 'Continue', className: 'v16-pv-next' });
+    Object.assign(continueButton.style, { minHeight: '44px', minWidth: '44px', padding: '6px 16px', borderRadius: '10px', border: '2px solid currentColor',
       background: 'transparent', color: 'inherit', font: 'inherit', cursor: 'pointer', display: 'block', margin: '12px auto 0' });
     const snd = root.SoundFamily && root.SoundFamily.line(doc, store, pv.kanji);   // sound families (ACQ #1)
-    card.append(h, big, list, ...(snd ? [snd] : []), go);
+    card.append(h, big, list, ...(snd ? [snd] : []), continueButton);
     ov.append(card);
     doc.body.append(ov);
     const back = doc.activeElement;
     let closed = false;
     const close = () => { if (closed) return; closed = true; ov.remove(); if (!doc.getElementById('v16pt') && back && back.isConnected && back.focus) try { back.focus(); } catch (e) { /* gone */ } next(); };
-    go.addEventListener('click', close);
+    continueButton.addEventListener('click', close);
     ov.addEventListener('click', (e) => { if (e.target === ov) close(); });
     ov.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); return; }
-      if (e.key === 'Tab') { e.preventDefault(); go.focus(); }
+      if (e.key === 'Tab') { e.preventDefault(); continueButton.focus(); }
     });
-    go.focus();
+    continueButton.focus();
   }
   /** Settings checkbox (default off): legend, help text, label; get() -> bool, set(bool); optional note() -> stats line. */
   function toggleSection(id, legend, help, label, get, set, note) {
-    const el = mk('fieldset', { className: `v16-font v16-${id}set` });
-    const box = mk('input', { type: 'checkbox', id: `v16-${id}-on` });
+    const el = makeElement('fieldset', { className: `v16-font v16-${id}set` });
+    const box = makeElement('input', { type: 'checkbox', id: `v16-${id}-on` });
     box.style.minWidth = box.style.minHeight = '24px';
-    const lab = mk('label', { htmlFor: box.id });
+    const lab = makeElement('label', { htmlFor: box.id });
     lab.style.minHeight = '44px';
-    lab.append(box, mk('span', { textContent: ` ${label}` }));
-    el.append(mk('legend', { textContent: legend }), mk('p', { textContent: help }), lab);
-    const stats = note && el.appendChild(mk('p', { className: `v16-${id}-stats` }));
+    lab.append(box, makeElement('span', { textContent: ` ${label}` }));
+    el.append(makeElement('legend', { textContent: legend }), makeElement('p', { textContent: help }), lab);
+    const stats = note && el.appendChild(makeElement('p', { className: `v16-${id}-stats` }));
     const update = () => {
       box.checked = get();
       if (stats) { stats.textContent = note(); stats.style.display = stats.textContent ? '' : 'none'; }
@@ -355,33 +359,33 @@
     toggleSection(id, ...text, () => root.V16Flags.on(store, root[m].KEY), (on) => root.V16Flags.set(store, root[m].KEY, on)));
   function pretestCard(pt, next) {
     const old = doc.getElementById('v16pt'); if (old) old.remove();
-    const ov = mk('div', { id: 'v16pt', className: 'v16-pt' });
+    const ov = makeElement('div', { id: 'v16pt', className: 'v16-pt' });
     ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'v16pt-h');
     Object.assign(ov.style, { position: 'fixed', inset: '0', zIndex: '9000', display: 'flex', alignItems: 'center', justifyContent: 'center',
       background: 'rgba(0,0,0,.45)', padding: '12px', boxSizing: 'border-box' });
-    const card = mk('div');
+    const card = makeElement('div');
     Object.assign(card.style, { background: 'var(--paper, #faf8f2)', color: 'var(--ink, #23261f)', borderRadius: '14px', padding: '16px',
       width: 'min(420px, 100%)', maxHeight: '100%', overflow: 'auto', boxSizing: 'border-box', textAlign: 'center', font: '16px var(--ui, sans-serif)' });
-    const h = mk('h2', { id: 'v16pt-h', textContent: 'What might this mean?' });
+    const h = makeElement('h2', { id: 'v16pt-h', textContent: 'What might this mean?' });
     Object.assign(h.style, { font: '600 18px var(--ui, sans-serif)', margin: '0 0 4px', color: 'inherit' });
-    const big = mk('div', { textContent: pt.kanji, lang: 'ja' });
+    const big = makeElement('div', { textContent: pt.kanji, lang: 'ja' });
     Object.assign(big.style, { fontSize: '64px', lineHeight: '1.1', margin: '4px 0', fontFamily: 'var(--mincho)' });   // RC17b F6: the Kanji font, as in the lesson
-    const parts = mk('p', { className: 'v16-pt-parts' });
+    const parts = makeElement('p', { className: 'v16-pt-parts' });
     parts.style.margin = '0 0 10px';
     pt.components.forEach((x, i) => {
       if (i) parts.append(doc.createTextNode(' · '));
-      parts.append(mk('span', { textContent: x.c, lang: 'ja' }), doc.createTextNode(' ' + x.meaning));
+      parts.append(makeElement('span', { textContent: x.c, lang: 'ja' }), doc.createTextNode(' ' + x.meaning));
     });
-    const grid = mk('div');
+    const grid = makeElement('div');
     Object.assign(grid.style, { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' });
     const btnStyle = (b) => Object.assign(b.style, { minHeight: '44px', padding: '6px 8px', borderRadius: '10px', border: '2px solid currentColor',
       background: 'transparent', color: 'inherit', font: 'inherit', cursor: 'pointer' });
-    const choices = pt.choices.map((c) => { const b = mk('button', { type: 'button', textContent: c, className: 'v16-pt-choice' }); b.dataset.choice = c; btnStyle(b); return b; });
+    const choices = pt.choices.map((c) => { const b = makeElement('button', { type: 'button', textContent: c, className: 'v16-pt-choice' }); b.dataset.choice = c; btnStyle(b); return b; });
     grid.append(...choices);
-    const msg = mk('p', { className: 'v16-pt-msg' });
+    const msg = makeElement('p', { className: 'v16-pt-msg' });
     msg.setAttribute('aria-live', 'polite'); msg.style.margin = '10px 0 0'; msg.style.fontWeight = '600';
-    const row = mk('div'); row.style.marginTop = '10px';
-    const skip = mk('button', { type: 'button', textContent: 'Skip', className: 'v16-pt-skip' }); btnStyle(skip);
+    const row = makeElement('div'); row.style.marginTop = '10px';
+    const skip = makeElement('button', { type: 'button', textContent: 'Skip', className: 'v16-pt-skip' }); btnStyle(skip);
     skip.style.minWidth = '44px';
     row.append(skip);
     card.append(h, big, parts, grid, msg, row);
@@ -422,15 +426,15 @@
     const inner = doc.createElement('div');
     const fs = doc.createElement('fieldset');
     fs.className = 'v16-font';
-    const cur = fontPref();
+    const currentFont = fontPref();
     fs.innerHTML = `<legend>Kanji font</legend><p>Changes how kanji are shown. Stroke order, tracing and grading stay the same.</p>${
-      FONTS.map(([id, ja, en]) => `<label><input type="radio" name="v16font" value="${id}"${id === cur ? ' checked' : ''}><span lang="ja" data-kf="${id}">${ja}</span> ${en}</label>`).join('')}`;
+      FONTS.map(([id, ja, en]) => `<label><input type="radio" name="v16font" value="${id}"${id === currentFont ? ' checked' : ''}><span lang="ja" data-kf="${id}">${ja}</span> ${en}</label>`).join('')}`;
     fs.addEventListener('change', (e) => { if (e.target.name === 'v16font') setFont(e.target.value); });
     el.append(inner, fs);
-    const kn = root.V16KnownUI ? root.V16KnownUI.settingsSection() : null;   // RC9-known-import-ui (R26)
-    const so = root.V16OrderUI ? root.V16OrderUI.settingsSection() : null;   // RC10-study-order-ui (R27)
-    const rf = readingFontSection();   // RC16-reading-font-ui (R31)
-    const pts = pretestSection();   // RC17-meaning-pretest-ui (R33)
+    const knownSection = root.V16KnownUI ? root.V16KnownUI.settingsSection() : null;   // RC9-known-import-ui (R26)
+    const studyOrderSection = root.V16OrderUI ? root.V16OrderUI.settingsSection() : null;   // RC10-study-order-ui (R27)
+    const readingFontSectionEl = readingFontSection();   // RC16-reading-font-ui (R31)
+    const pretestSectionEl = pretestSection();   // RC17-meaning-pretest-ui (R33)
     const pvs = previewSection();   // RC18-parts-preview-ui (R36)
     const rcs = recapSection();   // RC19-lesson-recap-ui (R35)
     const flags = flagSections();
@@ -442,13 +446,13 @@
       if (about && fs.nextElementSibling !== about) about.before(fs);
       else if (!about && fs.parentNode !== el) el.append(fs);
       // The learning settings, in this order, right above the font choice (parts preview and flags on top).
-      [pvs, ...flags, kn, so, rf, pts, rcs].filter(Boolean).reduceRight((next, x) => { if (x.el.nextElementSibling !== next) next.before(x.el); return x.el; }, fs);
+      [pvs, ...flags, knownSection, studyOrderSection, readingFontSectionEl, pretestSectionEl, rcs].filter(Boolean).reduceRight((next, x) => { if (x.el.nextElementSibling !== next) next.before(x.el); return x.el; }, fs);
     };
     place();
-    const mo = root.MutationObserver ? new root.MutationObserver(place) : null;
-    if (mo) mo.observe(inner, { childList: true });
-    return { update() { const v = fontPref(); for (const r of fs.querySelectorAll('input')) r.checked = r.value === v; if (h && h.update) h.update(); if (kn) kn.update(); if (so) so.update(); if (rf) rf.update(); if (pts) pts.update(); if (rcs) rcs.update(); flags.forEach((f) => f.update()); place(); },
-             unmount() { if (mo) mo.disconnect(); if (kn) kn.unmount(); if (so) so.unmount(); if (rf) rf.unmount(); if (pts) pts.unmount(); if (rcs) rcs.unmount(); flags.forEach((f) => f.unmount()); if (fs.parentNode) fs.remove(); if (h && h.unmount) h.unmount(); } };
+    const observer = root.MutationObserver ? new root.MutationObserver(place) : null;
+    if (observer) observer.observe(inner, { childList: true });
+    return { update() { const v = fontPref(); for (const r of fs.querySelectorAll('input')) r.checked = r.value === v; if (h && h.update) h.update(); if (knownSection) knownSection.update(); if (studyOrderSection) studyOrderSection.update(); if (readingFontSectionEl) readingFontSectionEl.update(); if (pretestSectionEl) pretestSectionEl.update(); if (rcs) rcs.update(); flags.forEach((f) => f.update()); place(); },
+             unmount() { if (observer) observer.disconnect(); if (knownSection) knownSection.unmount(); if (studyOrderSection) studyOrderSection.unmount(); if (readingFontSectionEl) readingFontSectionEl.unmount(); if (pretestSectionEl) pretestSectionEl.unmount(); if (rcs) rcs.unmount(); flags.forEach((f) => f.unmount()); if (fs.parentNode) fs.remove(); if (h && h.unmount) h.unmount(); } };
   }
 
   /** One container per view, kept mounted between visits (update() refreshes it). */
@@ -469,29 +473,50 @@
     return mounted[name];
   }
 
+  /** View → the V16Lazy view whose files it needs. Tips load alongside so view tips still work before idle. */
+  const VIEW_FILES = { stats: 'stats', parts: 'components', settings: 'settings', study: 'study-cards', whatsnew: 'tips' };
+  let openSeq = 0;
+
+  /** Loads the files a view needs (none for views defined in this file), then shows it. */
   function open(name) {
-    if (!TITLES[name]) return;
+    if (!TITLES[name]) return Promise.resolve();
+    const seq = ++openSeq;
+    const lazy = root.V16Lazy;
+    const view = VIEW_FILES[name];
+    if (!view || !lazy) { show(name); return Promise.resolve(); }
+    const jobs = [lazy.loadView(view)];
+    if (view !== 'tips') jobs.push(lazy.load('tips'));
+    return Promise.all(jobs).then(() => {
+      wireCardEvents(overlay());   // study-cards-view.js may have just loaded, after the overlay was created
+      if (seq === openSeq) show(name);
+    }, () => {
+      if (seq === openSeq && root.V15UI) root.V15UI.toast("Couldn't load this screen. Check your connection and try again.");
+    });
+  }
+
+  function show(name) {
     if (typeof closePicker === 'function') closePicker();   // index.html global (lexical, not on window)
     returnFocus = doc.activeElement;
-    const ov = overlay();
+    const overlayEl = overlay();
     const [ja, en] = TITLES[name];
-    ov.setAttribute('aria-label', en);
-    ov.querySelector('h1').innerHTML = `<span class="ja" lang="ja">${ja}</span>${en}`;
+    overlayEl.setAttribute('aria-label', en);
+    overlayEl.querySelector('h1').innerHTML = `<span class="ja" lang="ja">${ja}</span>${en}`;
     for (const m of Object.values(mounted)) m.el.hidden = true;
     const p = pane(name);
     p.el.hidden = false;
     if (p.handle && typeof p.handle.update === 'function') p.handle.update();
     current = name;
-    ov.classList.add('show');
-    ov.querySelector('h1').focus();
+    overlayEl.classList.add('show');
+    overlayEl.querySelector('h1').focus();
     if (TIP_EVENT[name] && !(name === 'study' && !(p.el.v16data() || {}).leechNotice)) showTip(TIP_EVENT[name]);
     if (name === 'study' && (p.el.v16data() || {}).contextSentence) showTip('sentence');
   }
 
   function close() {
-    const ov = doc.getElementById('v16v');
-    if (!ov) return;
-    ov.classList.remove('show');
+    openSeq++;
+    const overlayEl = doc.getElementById('v16v');
+    if (!overlayEl) return;
+    overlayEl.classList.remove('show');
     current = null;
     if (returnFocus && returnFocus.isConnected) returnFocus.focus();
   }
@@ -528,10 +553,13 @@
     return { update, unmount: unmountAll };
   }
 
-  /** The app's writes for the card events (bubbling from the cards). */
+  /** The app's writes for the card events (bubbling from the cards). Study cards load lazily, so the overlay can be
+   *  created before StudyCards exists: wire only once StudyCards is there, and only once (cardEventsWired). */
+  let cardEventsWired = false;
   function wireCardEvents(ov) {
     const E = root.StudyCards ? root.StudyCards.EVENTS : null;
-    if (!E) return;
+    if (!E || cardEventsWired) return;
+    cardEventsWired = true;
     const studyData = () => (mounted.study ? mounted.study.el.v16data() : null) || {};
     ov.addEventListener(E.sentence, (e) => {
       const prompt = studyData().contextSentence;
@@ -570,11 +598,11 @@
   function recapRun(items) {
     const old = doc.getElementById('v16rc'); if (old) old.remove();
     const back = doc.activeElement;
-    const ov = mk('div', { id: 'v16rc', className: 'v16-rc' });
+    const ov = makeElement('div', { id: 'v16rc', className: 'v16-rc' });
     ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'v16rc-h');
     Object.assign(ov.style, { position: 'fixed', inset: '0', zIndex: '9000', display: 'flex', alignItems: 'center', justifyContent: 'center',
       background: 'rgba(0,0,0,.45)', padding: '12px', boxSizing: 'border-box' });
-    const card = mk('div');
+    const card = makeElement('div');
     Object.assign(card.style, { background: 'var(--paper, #faf8f2)', color: 'var(--ink, #23261f)', borderRadius: '14px', padding: '16px',
       width: 'min(420px, 100%)', maxHeight: '100%', overflow: 'auto', boxSizing: 'border-box', textAlign: 'center', font: '16px var(--ui, sans-serif)' });
     ov.append(card);
@@ -586,38 +614,38 @@
     };
     const show = () => {
       if (i >= items.length) return close();
-      const it = items[i];
+      const item = items[i];
       busy = false;
       card.textContent = '';
-      const h = mk('h2', { id: 'v16rc-h', textContent: `Quick recap ${i + 1} of ${items.length}` });
+      const h = makeElement('h2', { id: 'v16rc-h', textContent: `Quick recap ${i + 1} of ${items.length}` });
       Object.assign(h.style, { font: '600 18px var(--ui, sans-serif)', margin: '0 0 6px', color: 'inherit' });
-      const q = mk('p', { className: 'v16-rc-q' });
-      q.append(doc.createTextNode('Which kanji means '), mk('b', { textContent: it.meaning }), doc.createTextNode('?'));
-      const grid = mk('div', { className: 'v16-rc-grid' });
+      const q = makeElement('p', { className: 'v16-rc-q' });
+      q.append(doc.createTextNode('Which kanji means '), makeElement('b', { textContent: item.meaning }), doc.createTextNode('?'));
+      const grid = makeElement('div', { className: 'v16-rc-grid' });
       Object.assign(grid.style, { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px', margin: '10px 0' });
-      const fb = mk('p', { className: 'v16-rc-fb', textContent: '' });
-      fb.setAttribute('aria-live', 'polite');
-      Object.assign(fb.style, { minHeight: '1.4em', margin: '4px 0' });
-      const btn = (cls) => { const b = mk('button', { type: 'button', className: cls });
+      const feedback = makeElement('p', { className: 'v16-rc-fb', textContent: '' });
+      feedback.setAttribute('aria-live', 'polite');
+      Object.assign(feedback.style, { minHeight: '1.4em', margin: '4px 0' });
+      const btn = (cls) => { const b = makeElement('button', { type: 'button', className: cls });
         Object.assign(b.style, { minHeight: '44px', minWidth: '44px', borderRadius: '10px', border: '2px solid currentColor',
           background: 'transparent', color: 'inherit', font: 'inherit', cursor: 'pointer' }); return b; };
-      const choices = it.choices.map((c) => { const b = btn('v16-rc-ch'); b.textContent = c; b.lang = 'ja';
+      const choices = item.choices.map((c) => { const b = btn('v16-rc-ch'); b.textContent = c; b.lang = 'ja';
         Object.assign(b.style, { fontSize: '30px', fontFamily: 'var(--mincho)', padding: '4px 0' }); return b; });
       const skip = btn('v16-rc-skip'); skip.textContent = 'Skip'; Object.assign(skip.style, { padding: '6px 16px', marginTop: '6px' });
       const answer = (c) => {
         if (busy) return; busy = true;
         let r = null;
-        try { r = root.V15.recordRecapAnswer(store, it, c); } catch (e) { r = null; }
+        try { r = root.V15.recordRecapAnswer(store, item, c); } catch (e) { r = null; }
         if (c === null) { i += 1; return show(); }
-        const ok = r ? r.correct : c === it.answer;
-        fb.textContent = ok ? 'Right!' : `It was ${it.answer}`;
-        choices.forEach((b) => { if (b.textContent === it.answer) b.style.borderWidth = '4px'; b.disabled = true; });
+        const ok = r ? r.correct : c === item.answer;
+        feedback.textContent = ok ? 'Right!' : `It was ${item.answer}`;
+        choices.forEach((b) => { if (b.textContent === item.answer) b.style.borderWidth = '4px'; b.disabled = true; });
         setTimeout(() => { if (!closed) { i += 1; show(); } }, 900);
         return undefined;
       };
       choices.forEach((b) => { b.addEventListener('click', () => answer(b.textContent)); grid.append(b); });
       skip.addEventListener('click', () => answer(null));
-      card.append(h, q, grid, fb, skip);
+      card.append(h, q, grid, feedback, skip);
       (choices[0] || skip).focus();
     };
     ov.addEventListener('keydown', (e) => {
@@ -637,7 +665,7 @@
     if (!V || !V.lessonRecapSetting || !V.setLessonRecap) return null;
     return toggleSection('rc', 'Lesson recap', 'After a lesson, pick each kanji from its meaning. It is not graded and does not change reviews.',
       'Quick recap after a new-kanji lesson', () => V.lessonRecapSetting(store).on, (on) => V.setLessonRecap(store, on),
-      () => { const st = V.recapStats ? V.recapStats(store) : null; return st && st.shown ? `Recap: ${st.right} right of ${st.shown} (${st.skipped} skipped)` : ''; });
+      () => { const recapStats = V.recapStats ? V.recapStats(store) : null; return recapStats && recapStats.shown ? `Recap: ${recapStats.right} right of ${recapStats.shown} (${recapStats.skipped} skipped)` : ''; });
   }
 
   // ------------------------------------------------------------------ new kanji (V15.pickNewLesson)
@@ -659,8 +687,8 @@
   /** Starts the picked lesson and says why anything was deferred (never a dead end: the toast says what to do). */
   function startPicked(result) {
     let why = explainPick(result);
-    const ord = root.V16OrderUI && result.order && result.order !== 'app' ? root.V16OrderUI.label(result.order) : '';   // R27 hook 4
-    if (ord && result.picks.length) why = why ? `${why} Order: ${ord}.` : `Order: ${ord}.`;
+    const orderLabel = root.V16OrderUI && result.order && result.order !== 'app' ? root.V16OrderUI.label(result.order) : '';   // R27 hook 4
+    if (orderLabel && result.picks.length) why = why ? `${why} Order: ${orderLabel}.` : `Order: ${orderLabel}.`;
     if (result.picks.length) startKanji(result.picks);
     if (why || !result.picks.length) root.V15UI.toast(why || 'No new kanji left on this tab — try another level.');
   }
@@ -704,10 +732,10 @@
     // Guard: right after a reload V16Views.open('settings') can run before V15UI exists. Skip without
     // marking the tip shown, so it still appears once on a later trigger instead of throwing now.
     if (!root.V15UI || typeof root.V15UI.toast !== 'function') return null;
-    const TM = root.TipsModel;
-    const tip = TM && TM.nextTip(store, { event });
+    const tipsModel = root.TipsModel;
+    const tip = tipsModel && tipsModel.nextTip(store, { event });
     if (!tip) return null;
-    TM.markShown(store, tip.id);
+    tipsModel.markShown(store, tip.id);
     root.V15UI.toast(`${tip.title}: ${tip.body}`);
     return tip.id;
   }
@@ -953,14 +981,14 @@
     if (el.hidden || getComputedStyle(el).display === 'none') return;
     const bar = el.getBoundingClientRect();
     if (!bar.width) return;
-    const mid = (bar.left + bar.right) / 2;
+    const barMiddle = (bar.left + bar.right) / 2;
     let half = Infinity;
     for (const b of doc.querySelectorAll('#stage button, #panel button, .controls button')) {
       if (el.contains(b) || b.closest('[hidden]')) continue;
-      const r = b.getBoundingClientRect(), cs = getComputedStyle(b);
-      if (!r.width || cs.visibility === 'hidden' || r.bottom <= bar.top || r.top >= bar.bottom) continue;
-      if (r.right <= mid) half = Math.min(half, mid - r.right);
-      else if (r.left >= mid) half = Math.min(half, r.left - mid);
+      const r = b.getBoundingClientRect(), computedStyle = getComputedStyle(b);
+      if (!r.width || computedStyle.visibility === 'hidden' || r.bottom <= bar.top || r.top >= bar.bottom) continue;
+      if (r.right <= barMiddle) half = Math.min(half, barMiddle - r.right);
+      else if (r.left >= barMiddle) half = Math.min(half, r.left - barMiddle);
       else half = 0;
     }
     if (half === Infinity) return;
@@ -1123,10 +1151,10 @@
 
   function cardHTML(list) {
     const rows = list.map((s) => {
-      const ex = (s.examples && s.examples[0]) || null;
+      const example = (s.examples && s.examples[0]) || null;
       const m = Math.round(s.misses), a = Math.max(Math.round(s.attempts), m);
-      return `<li><span class="v16ws-g" lang="ja" aria-hidden="true">${esc(ex ? ex.kanji : s.label)}</span>`
-        + `<span class="v16ws-t"><b lang="ja">${esc(s.label)}</b><span>${m} of ${a} tries missed${ex ? ` · e.g. <span lang="ja">${esc(ex.kanji)}</span>` : ''}</span></span></li>`;
+      return `<li><span class="v16ws-g" lang="ja" aria-hidden="true">${esc(example ? example.kanji : s.label)}</span>`
+        + `<span class="v16ws-t"><b lang="ja">${esc(s.label)}</b><span>${m} of ${a} tries missed${example ? ` · e.g. <span lang="ja">${esc(example.kanji)}</span>` : ''}</span></span></li>`;
     }).join('');
     return `<h3>Weak spots</h3><ul>${rows}</ul><button type="button" class="v16ws-go">Practise</button>`;
   }
@@ -1145,13 +1173,13 @@
 
   /** Expands practiceSet() into boxes: [{k, part, label}] (a kanji step becomes one box per part). */
   function boxesFor(set) {
-    const KW = root.KanjiWriting, out = [];
-    if (!KW) return out;
+    const kanjiWriting = root.KanjiWriting, out = [];
+    if (!kanjiWriting) return out;
     set.forEach((st, si) => {
       if (st.kind === 'component') {
-        if (KW.componentTarget(st.kanji, st.component)) out.push({ k: st.kanji, part: st.component, step: si, label: `Write <b lang="ja">${esc(st.component)}</b> as in <span lang="ja">${esc(st.kanji)}</span>` });
+        if (kanjiWriting.componentTarget(st.kanji, st.component)) out.push({ k: st.kanji, part: st.component, step: si, label: `Write <b lang="ja">${esc(st.component)}</b> as in <span lang="ja">${esc(st.kanji)}</span>` });
       } else {
-        for (let i = 0; i < 40 && KW.componentTarget(st.kanji, i); i++) out.push({ k: st.kanji, part: i, step: si, label: `Write <b lang="ja">${esc(st.kanji)}</b>, part by part` });
+        for (let i = 0; i < 40 && kanjiWriting.componentTarget(st.kanji, i); i++) out.push({ k: st.kanji, part: i, step: si, label: `Write <b lang="ja">${esc(st.kanji)}</b>, part by part` });
       }
     });
     return out;
@@ -1170,20 +1198,20 @@
     let set = [];
     try { set = api() ? api().practiceSet({ limit: 8, perSpot: 3 }) : []; } catch (e) { set = []; }
     const boxes = boxesFor(set);
-    const ov = doc.createElement('div');
-    ov.id = 'v16ws';
-    ov.setAttribute('role', 'dialog');
-    ov.setAttribute('aria-modal', 'true');
-    ov.setAttribute('aria-labelledby', 'v16ws-h');
-    ov.innerHTML = '<div class="v16ws-in"><h2 id="v16ws-h" tabindex="-1">Weak-spot practice</h2><p class="v16ws-p" aria-live="polite"></p>'
+    const overlay = doc.createElement('div');
+    overlay.id = 'v16ws';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'v16ws-h');
+    overlay.innerHTML = '<div class="v16ws-in"><h2 id="v16ws-h" tabindex="-1">Weak-spot practice</h2><p class="v16ws-p" aria-live="polite"></p>'
       + '<div class="v16ws-box"></div><div class="v16ws-b"><button type="button" class="v16ws-skip">Skip</button><button type="button" class="v16ws-x">Done</button></div></div>';
-    doc.body.appendChild(ov);
-    run = { ov, boxes, i: -1, h: null, back: doc.activeElement, steps: set.length };
-    ov.querySelector('.v16ws-x').addEventListener('click', close);
-    ov.querySelector('.v16ws-skip').addEventListener('click', () => next());
-    ov.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
+    doc.body.appendChild(overlay);
+    run = { ov: overlay, boxes, i: -1, h: null, back: doc.activeElement, steps: set.length };
+    overlay.querySelector('.v16ws-x').addEventListener('click', close);
+    overlay.querySelector('.v16ws-skip').addEventListener('click', () => next());
+    overlay.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
     next();
-    ov.querySelector('h2').focus();
+    overlay.querySelector('h2').focus();
   }
   function next() {
     if (!run) return;
@@ -1268,36 +1296,36 @@
     }
     let draft = '';
     try { draft = A.draftFor(k) || ''; } catch (e) { draft = ''; }
-    const lab = el('label', 'v16nt-l');
-    lab.appendChild(el('span', 'v16nt-sr', 'Your story'));
-    const inp = el('input', 'v16nt-i'); inp.type = 'text'; inp.maxLength = maxLen(); inp.value = note || '';
-    inp.placeholder = draft || 'e.g. a picture that helps you remember it'; inp.autocomplete = 'off';
-    lab.appendChild(inp); sec.appendChild(lab);
+    const label = el('label', 'v16nt-l');
+    label.appendChild(el('span', 'v16nt-sr', 'Your story'));
+    const input = el('input', 'v16nt-i'); input.type = 'text'; input.maxLength = maxLen(); input.value = note || '';
+    input.placeholder = draft || 'e.g. a picture that helps you remember it'; input.autocomplete = 'off';
+    label.appendChild(input); sec.appendChild(label);
     const row = el('div', 'v16nt-b');
     let done = false;
     const finish = (save) => {
       if (done) return; done = true;
-      if (save) { try { A.set(k, cut(inp.value)); } catch (e) { /* storage full: keep the old note */ } }
+      if (save) { try { A.set(k, cut(input.value)); } catch (e) { /* storage full: keep the old note */ } }
       render(sec, k, false);
-      const eb = sec.querySelector('.v16nt-e'); if (eb) eb.focus();
+      const editButton = sec.querySelector('.v16nt-e'); if (editButton) editButton.focus();
     };
-    inp.addEventListener('input', () => { const c = cut(inp.value); if (c !== inp.value) inp.value = c; });
-    inp.addEventListener('keydown', (e) => {
+    input.addEventListener('input', () => { const c = cut(input.value); if (c !== input.value) input.value = c; });
+    input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); finish(true); }
       else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(false); }
     });
-    inp.addEventListener('blur', () => setTimeout(() => { if (!sec.contains(doc.activeElement)) finish(true); }, 0));
+    input.addEventListener('blur', () => setTimeout(() => { if (!sec.contains(doc.activeElement)) finish(true); }, 0));
     if (draft) {
       const u = el('button', 'v16nt-u', 'Use suggestion'); u.type = 'button';
       u.addEventListener('mousedown', (e) => e.preventDefault());
-      u.addEventListener('click', () => { inp.value = cut(draft); inp.focus(); });
+      u.addEventListener('click', () => { input.value = cut(draft); input.focus(); });
       row.appendChild(u);
     }
-    const sv = el('button', 'v16nt-s', 'Save'); sv.type = 'button';
-    sv.addEventListener('mousedown', (e) => e.preventDefault());
-    sv.addEventListener('click', () => finish(true));
-    row.appendChild(sv); sec.appendChild(row);
-    inp.focus();
+    const saveButton = el('button', 'v16nt-s', 'Save'); saveButton.type = 'button';
+    saveButton.addEventListener('mousedown', (e) => e.preventDefault());
+    saveButton.addEventListener('click', () => finish(true));
+    row.appendChild(saveButton); sec.appendChild(row);
+    input.focus();
   }
   function mountCard(parent, k) {
     const old = parent.querySelector('.v16nt-card');
@@ -1306,8 +1334,8 @@
     if (!api() || !k) return;
     const sec = el('section', 'v16v-slot v16nt-card');
     sec.setAttribute('aria-label', 'Your story');
-    const ws = parent.querySelector('.v16ws-card');
-    parent.insertBefore(sec, ws ? ws.nextSibling : parent.firstChild);
+    const weakSpotCard = parent.querySelector('.v16ws-card');
+    parent.insertBefore(sec, weakSpotCard ? weakSpotCard.nextSibling : parent.firstChild);
     host = sec; kanji = k;
     render(sec, k, false);
   }
@@ -1367,62 +1395,62 @@
 
   function open() {
     close();
-    const ov = el('div'); ov.id = 'v16kn';
-    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'v16kn-h');
+    const overlay = el('div'); overlay.id = 'v16kn';
+    overlay.setAttribute('role', 'dialog'); overlay.setAttribute('aria-modal', 'true'); overlay.setAttribute('aria-labelledby', 'v16kn-h');
     const box = el('div', 'v16kn-in');
     const h = el('h2', null, 'I already know some kanji'); h.id = 'v16kn-h'; h.tabIndex = -1;
     const hint = el('p', 'v16kn-hint', 'Paste any text or list with kanji you already know. Other text is ignored.');
-    const lab = el('label', 'v16kn-l'); lab.appendChild(el('span', 'v16nt-sr', 'Kanji you know'));
-    const ta = el('textarea', 'v16kn-ta'); ta.rows = 4; ta.spellcheck = false; ta.setAttribute('autocomplete', 'off');
-    lab.appendChild(ta);
-    const fl = el('label', 'v16kn-f', 'Or open a text file ');
-    const fi = el('input'); fi.type = 'file'; fi.accept = '.txt,.csv,.tsv,.json,.md,text/*'; fl.appendChild(fi);
-    const pv = el('p', 'v16kn-pv'); pv.setAttribute('aria-live', 'polite');
+    const label = el('label', 'v16kn-l'); label.appendChild(el('span', 'v16nt-sr', 'Kanji you know'));
+    const textarea = el('textarea', 'v16kn-ta'); textarea.rows = 4; textarea.spellcheck = false; textarea.setAttribute('autocomplete', 'off');
+    label.appendChild(textarea);
+    const fileLabel = el('label', 'v16kn-f', 'Or open a text file ');
+    const fileInput = el('input'); fileInput.type = 'file'; fileInput.accept = '.txt,.csv,.tsv,.json,.md,text/*'; fileLabel.appendChild(fileInput);
+    const preview = el('p', 'v16kn-pv'); preview.setAttribute('aria-live', 'polite');
     const list = el('p', 'v16kn-list'); list.lang = 'ja';
-    const go = btn('v16kn-go', 'Mark 0 as known'); go.disabled = true;
+    const markButton = btn('v16kn-go', 'Mark 0 as known'); markButton.disabled = true;
     const done = el('p', 'v16kn-done'); done.setAttribute('aria-live', 'polite');
     const undo = btn('v16kn-undo', 'Undo'); undo.hidden = true;
     const x = btn('v16kn-x', 'Close');
-    const row = el('div', 'v16kn-b'); row.append(go, x);
+    const row = el('div', 'v16kn-b'); row.append(markButton, x);
     const row2 = el('div', 'v16kn-b2'); row2.append(done, undo);
-    box.append(h, hint, lab, fl, pv, list, row, row2);
-    ov.appendChild(box); doc.body.appendChild(ov);
-    dlg = { ov, back: doc.activeElement };
+    box.append(h, hint, label, fileLabel, preview, list, row, row2);
+    overlay.appendChild(box); doc.body.appendChild(overlay);
+    dlg = { ov: overlay, back: doc.activeElement };
     doc.addEventListener('keydown', onKey, true);
-    if (api()) ta.maxLength = api().MAX_INPUT;
+    if (api()) textarea.maxLength = api().MAX_INPUT;
     let t = null, count = 0;
     const render = () => {
       const A = api();
-      if (!A) { pv.textContent = 'Loading…'; go.disabled = true; return; }
+      if (!A) { preview.textContent = 'Loading…'; markButton.disabled = true; return; }
       let p = null;
-      try { p = A.preview(ta.value.slice(0, A.MAX_INPUT)); } catch (e) { p = null; }
+      try { p = A.preview(textarea.value.slice(0, A.MAX_INPUT)); } catch (e) { p = null; }
       count = p ? n(p.raise) : 0;
-      if (!ta.value.trim() || !p) { pv.textContent = ''; list.textContent = ''; }
+      if (!textarea.value.trim() || !p) { preview.textContent = ''; list.textContent = ''; }
       else {
-        pv.textContent = `${count} kanji will be marked Bronze · ${n(p.already)} already known · ${n(p.notInApp)} not in this app`;
+        preview.textContent = `${count} kanji will be marked Bronze · ${n(p.already)} already known · ${n(p.notInApp)} not in this app`;
         const shown = p.raise.slice(0, SHOW).join(' ');
         list.textContent = p.raise.length > SHOW ? `${shown} … and ${p.raise.length - SHOW} more` : shown;
       }
-      go.textContent = `Mark ${count} as known`;
-      go.disabled = count === 0;
+      markButton.textContent = `Mark ${count} as known`;
+      markButton.disabled = count === 0;
     };
     const later = () => { clearTimeout(t); t = setTimeout(render, 150); };
-    ta.addEventListener('input', later);
-    fi.addEventListener('change', () => {
-      const f = fi.files && fi.files[0];
+    textarea.addEventListener('input', later);
+    fileInput.addEventListener('change', () => {
+      const f = fileInput.files && fileInput.files[0];
       if (!f) return;
       const max = (api() && api().MAX_INPUT) || 200000;
-      (f.text ? f.text() : Promise.reject()).then((s) => { ta.value = String(s).slice(0, max); render(); }, () => { pv.textContent = 'That file could not be read as text.'; });
+      (f.text ? f.text() : Promise.reject()).then((s) => { textarea.value = String(s).slice(0, max); render(); }, () => { preview.textContent = 'That file could not be read as text.'; });
     });
-    go.addEventListener('click', () => {
+    markButton.addEventListener('click', () => {
       const A = api();
-      if (!A || go.disabled) return;
+      if (!A || markButton.disabled) return;
       let r = null;
-      try { r = A.apply(ta.value.slice(0, A.MAX_INPUT)); } catch (e) { r = null; }
+      try { r = A.apply(textarea.value.slice(0, A.MAX_INPUT)); } catch (e) { r = null; }
       if (!r) { done.textContent = 'Could not save. Nothing was changed.'; return; }
       done.textContent = `Marked ${r.raised} as known.`;
       undo.hidden = !r.raised;
-      ta.value = ''; render();
+      textarea.value = ''; render();
       (r.raised ? undo : x).focus();
     });
     undo.addEventListener('click', () => {
@@ -1434,8 +1462,8 @@
     });
     x.addEventListener('click', close);
     render();
-    loaded().then((A) => { if (A && dlg && dlg.ov === ov) { ta.maxLength = A.MAX_INPUT; render(); } });
-    ta.focus();
+    loaded().then((A) => { if (A && dlg && dlg.ov === overlay) { textarea.maxLength = A.MAX_INPUT; render(); } });
+    textarea.focus();
   }
 
   /** Settings: an entry button plus "Last import: date · N kanji · Undo" until undone. {el, update, unmount} */
@@ -1444,18 +1472,18 @@
     const sec = el('section', 'v16kn-set'); sec.setAttribute('aria-labelledby', 'v16kn-sh');
     const h = el('h3', null, 'I already know some kanji'); h.id = 'v16kn-sh';
     const p = el('p', 'v16kn-sp', 'Mark the kanji you already know so lessons treat them as known.');
-    const ob = btn('v16kn-open', 'Import known kanji');
-    const last = el('p', 'v16kn-last'); const ub = btn('v16kn-sundo', 'Undo import'); ub.hidden = true;
-    const row = el('div', 'v16kn-b2'); row.append(last, ub);
-    sec.append(h, p, ob, row);
+    const openButton = btn('v16kn-open', 'Import known kanji');
+    const last = el('p', 'v16kn-last'); const undoButton = btn('v16kn-sundo', 'Undo import'); undoButton.hidden = true;
+    const row = el('div', 'v16kn-b2'); row.append(last, undoButton);
+    sec.append(h, p, openButton, row);
     const update = () => {
       const A = api(); let l = null;
       try { l = A && A.last(); } catch (e) { l = null; }
       last.textContent = l ? `Last import: ${day(l.at)} · ${l.count} kanji` : '';
-      ub.hidden = !l;
+      undoButton.hidden = !l;
     };
-    ob.addEventListener('click', () => open());
-    ub.addEventListener('click', () => { const A = api(); try { if (A) A.undo(); } catch (e) { /* nothing to undo */ } update(); });
+    openButton.addEventListener('click', () => open());
+    undoButton.addEventListener('click', () => { const A = api(); try { if (A) A.undo(); } catch (e) { /* nothing to undo */ } update(); });
     const onEv = () => update();
     root.addEventListener('v16:known-import', onEv);
     loaded().then(update);
@@ -1496,32 +1524,32 @@
       fs.appendChild(l); radios[o] = r;
     }
     const help = el('p', 'v16so-help', 'Parts are still taught before the kanji that use them.');
-    const cu = el('div', 'v16so-cu'); cu.hidden = true;
-    const cl = el('label', 'v16so-cl'); cl.appendChild(el('span', null, "Paste kanji in the order you want to learn them"));
-    const ta = el('textarea', 'v16so-ta'); ta.rows = 4; ta.spellcheck = false; ta.setAttribute('autocomplete', 'off'); cl.appendChild(ta);
+    const customBox = el('div', 'v16so-cu'); customBox.hidden = true;
+    const customLabel = el('label', 'v16so-cl'); customLabel.appendChild(el('span', null, "Paste kanji in the order you want to learn them"));
+    const textarea = el('textarea', 'v16so-ta'); textarea.rows = 4; textarea.spellcheck = false; textarea.setAttribute('autocomplete', 'off'); customLabel.appendChild(textarea);
     const sum = el('p', 'v16so-sum'); sum.setAttribute('aria-live', 'polite');
     const first = el('p', 'v16so-first'); first.lang = 'ja';
     const save = el('button', 'v16so-save', 'Save my list'); save.type = 'button'; save.disabled = true;
     const msg = el('p', 'v16so-msg'); msg.setAttribute('aria-live', 'polite');
-    cu.append(cl, sum, first, save, msg);
-    sec.append(h, fs, help, cu);
+    customBox.append(customLabel, sum, first, save, msg);
+    sec.append(h, fs, help, customBox);
     const cur = () => { const A = api(); try { if (A) return A.get(); } catch (e) { /* fall back to the stored setting */ } try { return root.V15.studyOrderSetting(root.localStorage); } catch (e) { return { order: 'app' }; } };
     const render = () => {
       const A = api(); if (!A) return;
-      if (A.MAX_INPUT) ta.maxLength = A.MAX_INPUT;
-      let s = null; try { s = A.customSummary(ta.value); } catch (e) { s = null; }
-      if (!ta.value.trim() || !s) { sum.textContent = ''; first.textContent = ''; save.disabled = true; return; }
+      if (A.MAX_INPUT) textarea.maxLength = A.MAX_INPUT;
+      let s = null; try { s = A.customSummary(textarea.value); } catch (e) { s = null; }
+      if (!textarea.value.trim() || !s) { sum.textContent = ''; first.textContent = ''; save.disabled = true; return; }
       sum.textContent = `${s.total} kanji · ${s.inApp} in this app · ${s.notInApp} not in this app`;
       first.textContent = (s.first || []).join(' ');
       save.disabled = !s.inApp;
     };
     let t = null;
-    ta.addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 150); });
+    textarea.addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 150); });
     const update = () => {
       const s = cur(); const o = LABELS[s.order] ? s.order : 'app';
       for (const k in radios) radios[k].checked = k === o;
-      cu.hidden = o !== 'custom';
-      if (o === 'custom' && !ta.value && Array.isArray(s.list)) { ta.value = s.list.join(''); render(); }
+      customBox.hidden = o !== 'custom';
+      if (o === 'custom' && !textarea.value && Array.isArray(s.list)) { textarea.value = s.list.join(''); render(); }
     };
     fs.addEventListener('change', (e) => {
       const o = e.target && e.target.value; if (!LABELS[o]) return;
@@ -1529,18 +1557,18 @@
       loaded().then((A) => {
         if (!A) return;
         if (o === 'custom') {
-          cu.hidden = false;
+          customBox.hidden = false;
           const s = A.get();
-          if (Array.isArray(s.list) && s.list.length) { A.set('custom'); if (!ta.value) ta.value = s.list.join(''); }
-          render(); ta.focus();
+          if (Array.isArray(s.list) && s.list.length) { A.set('custom'); if (!textarea.value) textarea.value = s.list.join(''); }
+          render(); textarea.focus();
           return;
         }
-        cu.hidden = true; A.set(o);
+        customBox.hidden = true; A.set(o);
       });
     });
     save.addEventListener('click', () => {
       const A = api(); if (!A || save.disabled) return;
-      let r = null; try { r = A.set('custom', ta.value); } catch (e) { r = null; }
+      let r = null; try { r = A.set('custom', textarea.value); } catch (e) { r = null; }
       msg.textContent = r ? `Saved: ${Array.isArray(r.list) ? r.list.length : 0} kanji in your order.` : 'None of these kanji are in this app. Nothing was saved.';
       update();
     });
@@ -1577,11 +1605,11 @@
   const PAGE = 60;
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   function wordItem(x) {
-    const li = el('li', 'v16wu-w');
-    li.append(ja(x.w), ' ', el('span', 'v16wu-r', null));
-    li.lastChild.append(ja(x.r));
-    if (x.m) li.append(el('span', 'v16wu-m', ` ${x.m}`));
-    return li;
+    const item = el('li', 'v16wu-w');
+    item.append(ja(x.w), ' ', el('span', 'v16wu-r', null));
+    item.lastChild.append(ja(x.r));
+    if (x.m) item.append(el('span', 'v16wu-m', ` ${x.m}`));
+    return item;
   }
 
   function mount(host, startKanji) {
@@ -1601,9 +1629,9 @@
       if (next.length) {
         const sec = el('section', 'v16wu-next');
         sec.append(el('h3', null, 'Learn next'));
-        const ul = el('ul', 'v16wu-nl');
+        const list = el('ul', 'v16wu-nl');
         for (const n of next) {
-          const li = el('li', 'v16wu-n');
+          const item = el('li', 'v16wu-n');
           const t = el('div', 'v16wu-nt');
           const k = ja(n.k); k.className = 'v16wu-k';
           t.append(k, el('span', 'v16wu-c', ` +${plural(n.count, 'word', 'words')}`));
@@ -1613,10 +1641,10 @@
           const b = el('button', 'v16wu-go', `Learn ${n.k}`); b.type = 'button';
           b.setAttribute('aria-label', `Learn ${n.k} (+${plural(n.count, 'word', 'words')})`);
           b.addEventListener('click', () => { if (root.V16Views) root.V16Views.close(); if (startKanji) startKanji([n.k]); });
-          li.append(t, b);
-          ul.append(li);
+          item.append(t, b);
+          list.append(item);
         }
-        sec.append(ul);
+        sec.append(list);
         box.append(sec);
       }
       if (root.V16ReadSentUI) box.append(root.V16ReadSentUI.section());   // RC12-readable-sentences-ui
@@ -1736,14 +1764,14 @@
       b.addEventListener('click', () => say(x.ja));
       row.append(b);
     }
-    const en = el('p', 'v16rs-en', x.en); en.hidden = true; en.id = `v16rs-en-${++uid}`;
+    const englishLine = el('p', 'v16rs-en', x.en); englishLine.hidden = true; englishLine.id = `v16rs-en-${++uid}`;
     if (x.en) {
       const b = el('button', 'v16rs-tr', 'English'); b.type = 'button';
-      b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', en.id);
-      b.addEventListener('click', () => { en.hidden = !en.hidden; b.setAttribute('aria-expanded', String(!en.hidden)); });
+      b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', englishLine.id);
+      b.addEventListener('click', () => { englishLine.hidden = !englishLine.hidden; b.setAttribute('aria-expanded', String(!englishLine.hidden)); });
       row.append(b);
     }
-    li.append(row, en);
+    li.append(row, englishLine);
     if (x.at) {
       const a = el('p', 'v16rs-at');
       const links = (x.at.links || []).map((l) => [String(l.label || ''), safeUrl(l.url)]).filter((l) => l[0] && l[1]);
@@ -1842,9 +1870,9 @@
   function item(x) {
     const li = el('li', 'v16lp-i');
     const g = el('p', 'v16lp-g');
-    const ga = el('span', 'v16lp-k', x.a); ga.lang = 'ja';
-    const gb = el('span', 'v16lp-k', x.b); gb.lang = 'ja';
-    g.append(ga, el('span', 'v16lp-vs', 'vs'), gb);
+    const firstGlyph = el('span', 'v16lp-k', x.a); firstGlyph.lang = 'ja';
+    const secondGlyph = el('span', 'v16lp-k', x.b); secondGlyph.lang = 'ja';
+    g.append(firstGlyph, el('span', 'v16lp-vs', 'vs'), secondGlyph);
     g.setAttribute('aria-label', `${x.a} versus ${x.b}`);
     li.append(g);
     if (x.note) li.append(el('p', 'v16lp-note', x.note));
@@ -2005,8 +2033,8 @@
   });
   wrap('onWrongKanji', (box) => { if (box && box.k) { rec(box).wrong = true; setTimeout(() => show(box), 0); } });
   wrap('onCelebrate', (k) => {
-    const bs = typeof boxes !== 'undefined' ? boxes : null;   // eslint-disable-line no-undef
-    const box = bs && bs.find((b) => b && (b.k === k || (b.k && b.k.src === k)) && !b.k.isPart);
+    const lessonBoxes = typeof boxes !== 'undefined' ? boxes : null;   // eslint-disable-line no-undef
+    const box = lessonBoxes && lessonBoxes.find((b) => b && (b.k === k || (b.k && b.k.src === k)) && !b.k.isPart);
     if (box) setTimeout(() => show(box), 0);
   });
   wrap('onBoxChange', hide);

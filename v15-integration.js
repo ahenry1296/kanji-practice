@@ -38,7 +38,7 @@
 })(typeof self !== 'undefined' ? self : this, function (g, root) {
   'use strict';
 
-  const RM = g.RankModel;
+  const rankModel = g.RankModel;
 
   // ---- v16 R18: every app-logic write goes through DataSafety (data-safety.js) when it is loaded ----------------
   // safeSet never throws: a failed write stays in an in-memory retry queue, safeGet reads through that queue, and
@@ -78,8 +78,8 @@
    * @returns {object|null}
    */
   function readStoredRanks(storage) {
-    const state = RM.parseRecord(safeGet(storage, RM.STORAGE_KEY));
-    return RM.isValidState(state) ? state : null;
+    const state = rankModel.parseRecord(safeGet(storage, rankModel.STORAGE_KEY));
+    return rankModel.isValidState(state) ? state : null;
   }
 
   /**
@@ -87,7 +87,7 @@
    * migration marker. `from` names why: 'v14-records' on first load, 'corrupt-ranks' after a corrupt value.
    */
   function migrateFromRecords(storage, from, nowIso) {
-    const state = RM.migrate(snapshot(storage));
+    const state = rankModel.migrate(snapshot(storage));
     saveRanks(storage, state);
     safeSet(storage, MIGRATION_KEY, JSON.stringify({ from, at: nowIso || null, kanji: Object.keys(state.kanji).length }));
     return state;
@@ -98,7 +98,7 @@
    * chip keeps the tint the old app gave it (instead of silently starting from an empty state).
    */
   function recoverCorruptRanks(storage, nowIso) {
-    safeSet(storage, CORRUPT_BACKUP_KEY, safeGet(storage, RM.STORAGE_KEY));
+    safeSet(storage, CORRUPT_BACKUP_KEY, safeGet(storage, rankModel.STORAGE_KEY));
     return migrateFromRecords(storage, 'corrupt-ranks', nowIso);
   }
 
@@ -109,17 +109,17 @@
   function loadRanks(storage) {
     const state = readStoredRanks(storage);
     if (state) return state;
-    if (safeGet(storage, RM.STORAGE_KEY) === null) return RM.newState();
+    if (safeGet(storage, rankModel.STORAGE_KEY) === null) return rankModel.newState();
     try {
       return recoverCorruptRanks(storage);
     } catch (_) {
-      return RM.migrate(snapshot(storage));
+      return rankModel.migrate(snapshot(storage));
     }
   }
 
   /** Persist the rank state. */
   function saveRanks(storage, state) {
-    safeSet(storage, RM.STORAGE_KEY, JSON.stringify(state));
+    safeSet(storage, rankModel.STORAGE_KEY, JSON.stringify(state));
     return state;
   }
 
@@ -139,7 +139,7 @@
    * deletes old keys; a second call on a valid state is a no-op (idempotent). Returns {migrated, recovered?, state}.
    */
   function migrateOnce(storage, nowIso) {
-    const raw = safeGet(storage, RM.STORAGE_KEY);
+    const raw = safeGet(storage, rankModel.STORAGE_KEY);
     if (raw === null) return { migrated: true, state: migrateFromRecords(storage, 'v14-records', nowIso) };
     const stored = readStoredRanks(storage);
     if (stored) return { migrated: false, state: stored };
@@ -149,9 +149,9 @@
   /** Apply one rank-model event to one kanji and persist; returns {from, to, state}. */
   function applyEvent(storage, kanji, event) {
     const state = loadRanks(storage);
-    const from = RM.getKanji(state, kanji).rank;
-    const next = saveRanks(storage, RM.applyToState(state, kanji, event));
-    return { from, to: RM.getKanji(next, kanji).rank, state: next };
+    const from = rankModel.getKanji(state, kanji).rank;
+    const next = saveRanks(storage, rankModel.applyToState(state, kanji, event));
+    return { from, to: rankModel.getKanji(next, kanji).rank, state: next };
   }
 
   /**
@@ -172,7 +172,7 @@
    *     weight 0.5; the miss itself is the only 'again'). The result carries `confusion` when found.
    */
   function onReadingResult(storage, kanji, correct, opts = {}) {
-    const record = RM.getKanji(loadRanks(storage), kanji);
+    const record = rankModel.getKanji(loadRanks(storage), kanji);
     if (!correct && g.PartialCredit && opts.answer && opts.accepted) {
       const partial = g.PartialCredit.grade(opts.answer, opts.accepted);
       if (partial.verdict === 'near') {
@@ -186,8 +186,8 @@
         ? recordConfusion(storage, { target: kanji, answerReading: opts.answer }, opts) : null;
       return Object.assign(applyEvent(storage, kanji, { type: 'readingMiss' }), confusion ? { confusion } : {});
     }
-    const stage = RM.nextStage(record);
-    if (RM.STAGE_KIND[stage] !== 'reading') return { from: record.rank, to: record.rank, state: loadRanks(storage) };
+    const stage = rankModel.nextStage(record);
+    if (rankModel.STAGE_KIND[stage] !== 'reading') return { from: record.rank, to: record.rank, state: loadRanks(storage) };
     return applyEvent(storage, kanji, { type: 'pass', stage });
   }
 
@@ -213,7 +213,7 @@
   function onWritingBox(storage, kanji, box = {}, opts = {}) {
     const verdict = boxVerdict(box);
     if (!verdict.event) {
-      const rank = RM.getKanji(loadRanks(storage), kanji).rank;
+      const rank = rankModel.getKanji(loadRanks(storage), kanji).rank;
       return { from: rank, to: rank, event: null, clean: true, state: loadRanks(storage) };
     }
     if (g.SchedulerModel) onLapse(storage, kanji);     // v16 #1: clear fail / wrong kanji = FSRS 'again'
@@ -228,9 +228,9 @@
    * clean = every memory box of the kanji was clean by boxVerdict (a successful single retry is clean).
    */
   function onKanjiComplete(storage, kanji, { clean }) {
-    const record = RM.getKanji(loadRanks(storage), kanji);
-    const stage = RM.nextStage(record);
-    if (!clean || RM.STAGE_KIND[stage] !== 'writing') return { from: record.rank, to: record.rank, state: loadRanks(storage) };
+    const record = rankModel.getKanji(loadRanks(storage), kanji);
+    const stage = rankModel.nextStage(record);
+    if (!clean || rankModel.STAGE_KIND[stage] !== 'writing') return { from: record.rank, to: record.rank, state: loadRanks(storage) };
     return applyEvent(storage, kanji, { type: 'pass', stage });
   }
 
@@ -277,7 +277,7 @@
   /** Rank state per storage, re-loaded only when the stored `ranks` string changes (progressOf runs per kanji). */
   const rankCache = new WeakMap();
   function cachedRanks(storage) {
-    const raw = safeGet(storage, RM.STORAGE_KEY);
+    const raw = safeGet(storage, rankModel.STORAGE_KEY);
     const hit = rankCache.get(storage);
     if (hit && hit.raw === raw) return hit.state;
     const state = loadRanks(storage);
@@ -292,7 +292,7 @@
    * @param {number} [now] ms since the epoch
    */
   function progressOf(storage, kanji, now = Date.now()) {
-    return g.ProgressModel.view(RM.getKanji(cachedRanks(storage), kanji), readRec(storage, kanji), now);
+    return g.ProgressModel.view(rankModel.getKanji(cachedRanks(storage), kanji), readRec(storage, kanji), now);
   }
 
   /**
@@ -308,9 +308,9 @@
    */
   function recFinish(storage, key, clean, hints, opts = {}) {
     const now = opts.now === undefined ? Date.now() : opts.now;
-    const SM = g.SchedulerModel;
+    const schedulerModel = g.SchedulerModel;
     // Counters (done / streak / hints) and the fallback due date: the #2 record rule (learning steps, then ladder).
-    const r = SM.finish(readRec(storage, key), clean, hints, now, opts);
+    const r = schedulerModel.finish(readRec(storage, key), clean, hints, now, opts);
     // v16 #1: the FSRS card decides the due date (its own learning steps first, then FSRS). Clean = 'good',
     // hints = 'hard'. rec: keeps nextReview / intervalDays / learnStep in sync with the card, so isDue, dueList
     // and the review queue work unchanged. If FSRS throws, the record rule above stays (ladder fallback).
@@ -318,7 +318,7 @@
       try {
         const stepsMs = opts.stepsMs === false ? [] : opts.stepsMs;
         const card = onReviewDone(storage, key, hints > 0 ? 'hard' : 'good', now, stepsMs === undefined ? undefined : { stepsMs });
-        r.intervalDays = SM.intervalDays(card);
+        r.intervalDays = schedulerModel.intervalDays(card);
         r.nextReview = new Date(card.due).toISOString();
         if (card.phase === 'learning') r.learnStep = card.step;
         else delete r.learnStep;
@@ -410,17 +410,17 @@
    * re-seed card.last equals the record's time, so the next boot finds nothing newer. Returns the count.
    */
   function reseedFromNewerRecs(storage, now) {
-    const SM = g.SchedulerModel;
+    const schedulerModel = g.SchedulerModel;
     const state = readSched(storage);
     if (!state) return 0;
     let n = 0;
-    for (const [key, rec] of Object.entries(readAllRecs(storage))) {
-      const fresh = SM.cardFromRecord(rec, now);
+    for (const [key, record] of Object.entries(readAllRecs(storage))) {
+      const fresh = schedulerModel.cardFromRecord(record, now);
       if (!fresh) continue;                                   // never studied
       const cur = state.cards[key];
       const curLast = cur && Number.isFinite(Number(cur.last)) ? Number(cur.last) : null;
-      const recLast = Date.parse(rec.lastPracticed);
-      const recDue = Date.parse(rec.nextReview);
+      const recLast = Date.parse(record.lastPracticed);
+      const recDue = Date.parse(record.nextReview);
       let newer;
       if (!cur || cur.phase === 'new' || curLast === null) newer = true;
       else if (Number.isFinite(recLast)) newer = recLast > curLast + 1000;
@@ -475,14 +475,14 @@
    * A key with no card yet is first seeded from its old `rec:` record (e.g. written by an older tab).
    */
   function gradeKey(storage, key, grade, now, opts) {
-    const SM = g.SchedulerModel;
+    const schedulerModel = g.SchedulerModel;
     const state = readSched(storage) || { version: 1, cards: {} };
     const prev = state.cards[key] || null;
     const settings = schedSettings(storage);
-    let card = SM.next(prev || SM.cardFromRecord(readRec(storage, key), now), grade, now, Object.assign({ retention: settings.retention }, opts));
+    let card = schedulerModel.next(prev || schedulerModel.cardFromRecord(readRec(storage, key), now), grade, now, Object.assign({ retention: settings.retention }, opts));
     if (settings.smoothing) {   // v16 R2: spread reviews onto quieter days (±5%)
       const others = Object.keys(state.cards).filter((k) => k !== key).map((k) => Number(state.cards[k].due)).filter(Number.isFinite);
-      card = SM.smoothDue(card, others, now);
+      card = schedulerModel.smoothDue(card, others, now);
     }
     state.undo = Object.assign({}, state.undo, { [key]: { card: prev, at: now, grade } });
     state.cards[key] = card;
@@ -554,14 +554,14 @@
     needLazy('StatsModel', 'stats');   // R20
     const now = opts.now || Date.now();
     const sched = readSched(storage);
-    const hs = loadHabit(storage);
+    const habitState = loadHabit(storage);
     const cards = sched ? sched.cards : {};
     const recs = readAllRecs(storage);
     const due = g.StatsModel.forecast(cards, recs, now, Number.isFinite(opts.tzOffsetMin) ? opts.tzOffsetMin : -new Date(now).getTimezoneOffset(), 1)[0].due;
     return g.StatsModel.compute({
       cards, recs, log: readJson(storage, g.StatsModel.LOG_KEY),
       timeLog: g.SessionTimer ? readJson(storage, g.SessionTimer.LOG_KEY) : null,   // v16 R13
-      habit: g.HabitModel.status(hs, now, { due }, { tzOffsetMin: opts.tzOffsetMin }), habitState: hs,
+      habit: g.HabitModel.status(habitState, now, { due }, { tzOffsetMin: opts.tzOffsetMin }), habitState: habitState,
       weak: g.DiagnosisModel ? weakComponents(storage, now) : [],
       target: schedSettings(storage).retention,
       catalog: opts.catalog || (root && root.PRACTICE_CATALOG) || null,
@@ -571,9 +571,9 @@
   // ---- v16 R13: active study time (session-timer.js). ----
   /** Write pending whole seconds of `timer` into the study-time log. No write when nothing is pending. */
   function flushStudyTime(storage, timer) {
-    const ST = g.SessionTimer;
-    const r = ST.flush(timer, readJson(storage, ST.LOG_KEY));
-    if (r.changed) { try { safeSet(storage, ST.LOG_KEY, JSON.stringify(r.log)); } catch (_) { /* quota: retry later */ } }
+    const sessionTimer = g.SessionTimer;
+    const r = sessionTimer.flush(timer, readJson(storage, sessionTimer.LOG_KEY));
+    if (r.changed) { try { safeSet(storage, sessionTimer.LOG_KEY, JSON.stringify(r.log)); } catch (_) { /* quota: retry later */ } }
     return r.changed;
   }
 
@@ -584,19 +584,19 @@
    * Returns {timer, flush(), stop()}.
    */
   function setupSessionTiming(storage, win, doc, opts = {}) {
-    const ST = g.SessionTimer;
+    const sessionTimer = g.SessionTimer;
     const clock = opts.now || Date.now;
     const flushMs = opts.flushMs || 30e3;
-    const timer = ST.create(opts);
+    const timer = sessionTimer.create(opts);
     let lastFlush = clock();
     const flush = () => { lastFlush = clock(); return flushStudyTime(storage, timer); };
     const onInput = () => {
       if (doc.visibilityState === 'hidden') return;
       const now = clock();
-      ST.input(timer, now);
+      sessionTimer.input(timer, now);
       if (now - lastFlush >= flushMs) flush();          // throttled flush while active
     };
-    const onHide = () => { ST.pause(timer, clock()); flush(); };
+    const onHide = () => { sessionTimer.pause(timer, clock()); flush(); };
     const onVis = () => { if (doc.visibilityState === 'hidden') onHide(); };
     const P = { passive: true, capture: true };
     const INPUTS = ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'touchmove', 'wheel', 'kanji:stroke'];
@@ -604,12 +604,12 @@
     doc.addEventListener('visibilitychange', onVis, P);
     win.addEventListener('pagehide', onHide, P);
     win.addEventListener('blur', onHide, P);
-    const iv = (opts.setInterval || win.setInterval).call(win, () => { if (ST.pendingSeconds(timer)) flush(); }, flushMs);
+    const intervalId = (opts.setInterval || win.setInterval).call(win, () => { if (sessionTimer.pendingSeconds(timer)) flush(); }, flushMs);
     const stop = () => {
       INPUTS.forEach((t) => win.removeEventListener(t, onInput, P));
       doc.removeEventListener('visibilitychange', onVis, P);
       win.removeEventListener('pagehide', onHide, P); win.removeEventListener('blur', onHide, P);
-      (opts.clearInterval || win.clearInterval).call(win, iv);
+      (opts.clearInterval || win.clearInterval).call(win, intervalId);
     };
     return { timer, flush, stop };
   }
@@ -627,18 +627,18 @@
   function drawableGroups({ groups, catalog, glyphs } = {}) {
     const src = groups || (root && root.KANJI_GROUPS) || null;
     const c = catalog || (root && root.PRACTICE_CATALOG) || null;
-    const gl = glyphs || (root && root.COMPONENT_GLYPHS && root.COMPONENT_GLYPHS.glyphs) || null;
-    if (!src || !c || !c.kanji || !gl) return null;
+    const glyphTable = glyphs || (root && root.COMPONENT_GLYPHS && root.COMPONENT_GLYPHS.glyphs) || null;
+    if (!src || !c || !c.kanji || !glyphTable) return null;
     const cat = c.kanji;
     const m = drawableMemo;
-    if (m.src === src && m.cat === cat && m.glyphs === gl) return m.out;
+    if (m.src === src && m.cat === cat && m.glyphs === glyphTable) return m.out;
     // A glyph is drawable only with drawable === true, no open check, and real paths: the same test v16-views
     // uses before it draws. The data marks glyphs whose parents disagree on stroke shape drawable:false (a86b1a1).
     const drawn = (e) => !!e && e.drawable === true && !e.check && Array.isArray(e.paths) && e.paths.length > 0;
-    const ok = (g) => !!cat[g] || drawn(gl[g]);
+    const ok = (g) => !!cat[g] || drawn(glyphTable[g]);
     const out = {};
     for (const k in src) out[k] = (Array.isArray(src[k]) ? src[k] : []).filter((grp) => grp && ok(grp.g));
-    drawableMemo = { src, cat, glyphs: gl, out };
+    drawableMemo = { src, cat, glyphs: glyphTable, out };
     return out;
   }
 
@@ -801,8 +801,8 @@
   function emit(name, detail) {
     const t = root && typeof root.dispatchEvent === 'function' ? root
       : (typeof globalThis !== 'undefined' && typeof globalThis.dispatchEvent === 'function' ? globalThis : null);
-    const CE = (t && t.CustomEvent) || (typeof CustomEvent === 'function' ? CustomEvent : null);
-    if (t && CE) t.dispatchEvent(new CE(name, { detail }));
+    const CustomEventCtor = (t && t.CustomEvent) || (typeof CustomEvent === 'function' ? CustomEvent : null);
+    if (t && CustomEventCtor) t.dispatchEvent(new CustomEventCtor(name, { detail }));
   }
 
   function readJson(storage, key) {
@@ -832,13 +832,13 @@
    * @returns {{lookalike, kind, weight, fsrsAgain}|null}
    */
   function recordConfusion(storage, answer, { pairs, kanjiMap, now = Date.now() } = {}) {
-    const CM = g.ContrastModel;
-    if (!CM || !pairs) return null;
+    const contrastModel = g.ContrastModel;
+    if (!contrastModel || !pairs) return null;
     const index = contrastIndex(pairs);
-    const hit = CM.detectConfusion(answer, index, readingsFrom(kanjiMap));
+    const hit = contrastModel.detectConfusion(answer, index, readingsFrom(kanjiMap));
     if (!hit) return null;
-    const out = Object.assign({}, hit, CM.confusionOutcome(hit.kind));
-    saveContrast(storage, CM.scheduleContrast(loadContrast(storage), { target: answer.target, lookalike: hit.lookalike, kind: hit.kind }, index, now));
+    const out = Object.assign({}, hit, contrastModel.confusionOutcome(hit.kind));
+    saveContrast(storage, contrastModel.scheduleContrast(loadContrast(storage), { target: answer.target, lookalike: hit.lookalike, kind: hit.kind }, index, now));
     emit('v16:contrast', { target: answer.target, lookalike: hit.lookalike, kind: hit.kind, weight: out.weight });
     return out;
   }
@@ -941,7 +941,7 @@
   function leechRestudy(storage, kanji, kanjiMap) {
     const state = loadRanks(storage);
     return g.LeechModel.restudyPlan(kanji, (k) => g.GatingModel.componentsOf(k, kanjiMap),
-      { isKnown: (k) => RM.getKanji(state, k).rank > 0 });
+      { isKnown: (k) => rankModel.getKanji(state, k).rank > 0 });
   }
 
   /** R8: the scored last step of a re-study is done; lifts the leech-pause on its look-alikes. */
@@ -963,7 +963,7 @@
       const card = cardOf(storage, k);
       const undo = sched && sched.undo && sched.undo[k];
       return { stability: card ? card.stability : 0, phase: card ? card.phase : 'new',
-               rank: RM.getKanji(ranks, k).rank, lastGrade: undo ? undo.grade : null };
+               rank: rankModel.getKanji(ranks, k).rank, lastGrade: undo ? undo.grade : null };
     };
     return g.FadingScaffolds.forKanji(input(kanji), g.GatingModel.componentsOf(kanji, kanjiMap).map(input));
   }
@@ -1131,26 +1131,26 @@
     if (!meaningPretestSetting(storage).on || typeof kanji !== 'string' || !kanji) return null;
     // Never throws into the lesson flow: if the lazy 'components' bundle is not loaded yet, there is no pretest
     // (the hook preloads it with V16Lazy.load('components'); see the hooks spec).
-    const CM = g.ComponentModel;
-    if (!CM) return null;
+    const componentModel = g.ComponentModel;
+    if (!componentModel) return null;
     const data = componentData(storage, opts);
     const K = data.kanjiMap || {};
     // only before the first lesson: no practised rec / scheduled card, and no rank yet
-    if (CM.statusOf(data.cards[kanji], data.recs[kanji]) !== 'unseen') return null;
+    if (componentModel.statusOf(data.cards[kanji], data.recs[kanji]) !== 'unseen') return null;
     if (((loadRanks(storage).kanji[kanji] || {}).rank || 0) >= 1) return null;
     const answer = kanjiMeaningText(K[kanji]);
     if (!answer) return null;
     // Components: the practice catalog's list when loaded, else the kanji data's parts (both name the same glyphs).
-    let comps = CM.componentsOf(kanji, data);
+    let comps = componentModel.componentsOf(kanji, data);
     if (!comps.length) comps = (Array.isArray((K[kanji] || {}).parts) ? K[kanji].parts : []).map((p) => p && p.g).filter(Boolean);
     const components = [...new Set(comps)].map((c) => {
-      const fam = CM.family(c, data);
-      return { c, meaning: fam.meaning, known: CM.statusOf(data.cards[c], data.recs[c]) !== 'unseen' };
+      const fam = componentModel.family(c, data);
+      return { c, meaning: fam.meaning, known: componentModel.statusOf(data.cards[c], data.recs[c]) !== 'unseen' };
     }).filter((x) => x.meaning);
     if (!components.length) return null;
     const lc = (s) => s.toLowerCase(); const used = new Set([lc(answer)]); const wrong = [];
     const take = (k) => { const m = kanjiMeaningText(K[k]); if (m && !used.has(lc(m)) && wrong.length < 3) { used.add(lc(m)); wrong.push(m); } };
-    for (const x of components) for (const e of CM.family(x.c, data).kanji) if (e.k !== kanji) take(e.k);
+    for (const x of components) for (const e of componentModel.family(x.c, data).kanji) if (e.k !== kanji) take(e.k);
     for (const k in K) { if (wrong.length >= 3) break; if (k !== kanji) take(k); }
     if (wrong.length < 3) return null;
     const pos = kanji.codePointAt(0) % 4;   // answer slot, fixed per kanji
@@ -1191,7 +1191,7 @@
   function newInstallDefaults(storage) {
     for (let i = 0; i < storage.length; i++) if (g.ExportModel.isAppKey(storage.key(i))) return false;
     setMeaningPretest(storage, true); setPartsPreview(storage, true);
-    g.V16Flags.NEW_INSTALL_ON.forEach((k) => g.V16Flags.set(storage, k, true));   // kanji-team/BOTTY-defaults.md
+    g.V16Flags.NEW_INSTALL_ON.forEach((k) => g.V16Flags.set(storage, k, true));   // BOTTY-defaults.md
     return true;
   }
   const PARTS_PREVIEW_MAX_KNOWN = 3;
@@ -1205,19 +1205,19 @@
    */
   function partsPreview(storage, kanji, opts = {}) {
     if (!partsPreviewSetting(storage).on) return null;
-    const CM = g.ComponentModel;
-    if (!CM || typeof kanji !== 'string') return null;
+    const componentModel = g.ComponentModel;
+    if (!componentModel || typeof kanji !== 'string') return null;
     const data = componentData(storage, opts);
     if (!data.kanjiMap || !data.kanjiMap[kanji]) return null;
     // P-R36a: with opts.newOnly, only a kanji the learner has not met yet gets a parts card (same test as
     // meaningPretest). Without the option the result is unchanged.
-    if (opts.newOnly && CM.statusOf(data.cards[kanji], data.recs[kanji]) !== 'unseen') return null;
+    if (opts.newOnly && componentModel.statusOf(data.cards[kanji], data.recs[kanji]) !== 'unseen') return null;
     let comps = [];
-    try { comps = CM.componentsOf(kanji, data); } catch (e) { comps = []; }
+    try { comps = componentModel.componentsOf(kanji, data); } catch (e) { comps = []; }
     const parts = [];
     for (const c of [...new Set(comps)]) {
       if (c === kanji) continue;
-      const fam = CM.family(c, data);
+      const fam = componentModel.family(c, data);
       const seen = fam.kanji.filter((e) => e.k !== kanji && e.status !== 'unseen');
       const mature = seen.filter((e) => e.status === 'mature'), rest = seen.filter((e) => e.status !== 'mature');
       const known = mature.concat(rest).slice(0, PARTS_PREVIEW_MAX_KNOWN).map((e) => e.k);
@@ -1249,11 +1249,11 @@
     if (!lessonRecapSetting(storage).on || !Array.isArray(picks)) return null;
     const K = opts.kanjiMap || (root && root.KANJI_DATA && root.KANJI_DATA.kanji) || {};
     const lesson = [...new Set(picks.filter((k) => typeof k === 'string' && K[k]))];
-    const CM = g.ComponentModel;
-    const data = CM ? componentData(storage, opts) : null;
+    const componentModel = g.ComponentModel;
+    const data = componentModel ? componentData(storage, opts) : null;
     const compsOf = (k) => {
       let c = [];
-      try { if (CM) c = CM.componentsOf(k, data); } catch (e) { c = []; }
+      try { if (componentModel) c = componentModel.componentsOf(k, data); } catch (e) { c = []; }
       if (!c.length) c = (Array.isArray(K[k].parts) ? K[k].parts : []).map((p) => p && p.g).filter(Boolean);
       return c;
     };
@@ -1373,7 +1373,7 @@
     }
     const limit = Math.max(0, Math.min(size, allowed === null ? size : allowed));
     const ranks = loadRanks(storage);
-    const introduced = (k) => RM.getKanji(ranks, k).rank > 0 || isStudied(storage, k, now);
+    const introduced = (k) => rankModel.getKanji(ranks, k).rank > 0 || isStudied(storage, k, now);
     const ordered = g.GatingModel.order(planned || [], kanjiMap, { skip: introduced });
     // v16 R29: space homophones across lessons (see homophoneSpacingSetting). Not in family mode; off by setting.
     let spacing = null;
@@ -1455,15 +1455,15 @@
    * reason, today, deferred}. doneToday (reviews already done today) comes from the #7 habit counter.
    */
   function loadStatus(storage, now = Date.now(), { tzOffsetMin } = {}) {
-    const LM = g.LoadModel;
+    const loadModel = g.LoadModel;
     const settings = loadSettings(storage);
     const items = dueItems(storage, now);
-    const fc = LM.forecast(items.map((x) => x.due), startOfDay(now, tzOffsetMin), 14);
+    const forecast = loadModel.forecast(items.map((x) => x.due), startOfDay(now, tzOffsetMin), 14);
     const introduced = newToday(storage, now, tzOffsetMin);
-    const allow = LM.newAllowance(fc, settings, { introducedToday: introduced });
+    const allow = loadModel.newAllowance(forecast, settings, { introducedToday: introduced });
     const doneToday = habit(storage, now, { tzOffsetMin }).done;
-    const q = LM.todayQueue(items, settings, now, { doneToday });
-    return { settings, capacity: allow.capacity, forecast: fc, projectedPeak: allow.projectedPeak,
+    const q = loadModel.todayQueue(items, settings, now, { doneToday });
+    return { settings, capacity: allow.capacity, forecast: forecast, projectedPeak: allow.projectedPeak,
              newAllowed: allow.allowed, newToday: introduced, reason: allow.reason, today: q.today, deferred: q.deferred };
   }
 
@@ -1510,10 +1510,10 @@
    * dumping a backlog. The streak is kept: lastDay moves to yesterday (no freezes spent). Returns {days, shifted}.
    */
   function endVacation(storage, now = Date.now(), { tzOffsetMin } = {}) {
-    const vs = vacationStatus(storage, now);
+    const vacation = vacationStatus(storage, now);
     safeRemove(storage, VACATION_KEY);
-    if (!vs.active || vs.days < 1) return { days: 0, shifted: 0 };
-    const shift = vs.days * DAY_MS;
+    if (!vacation.active || vacation.days < 1) return { days: 0, shifted: 0 };
+    const shift = vacation.days * DAY_MS;
     let shifted = 0;
     const sched = readSched(storage);
     if (sched) {
@@ -1534,7 +1534,7 @@
     }
     const h = loadHabit(storage);
     if (h.streak > 0) { h.lastDay = g.HabitModel.dayKey(now - DAY_MS, tzOffsetMin); saveHabit(storage, h); }
-    return { days: vs.days, shifted };
+    return { days: vacation.days, shifted };
   }
 
   /**
@@ -1553,7 +1553,7 @@
 
   /** Tier name for the UI (replaces the word-done tier for kanji chips). */
   function tierOf(storage, kanji) {
-    return RM.tierOf(loadRanks(storage), kanji);
+    return rankModel.tierOf(loadRanks(storage), kanji);
   }
 
   // Named so pickNewLesson can find later-ported helpers (loadStatus) on the same object.
@@ -1601,12 +1601,12 @@
 
   /** Validate, back up every current app key to export:backup, then apply the merge/replace plan. */
   function importProgress(storage, text, opts) {
-    const EM = g.ExportModel;
-    const v = EM.validate(text);
+    const exportModel = g.ExportModel;
+    const v = exportModel.validate(text);
     if (!v.ok) return { ok: false, errors: v.errors, written: 0, removed: 0 };
-    const plan = EM.planImport(allEntries(storage), v.data, opts && opts.mode);
+    const plan = exportModel.planImport(allEntries(storage), v.data, opts && opts.mode);
     try {
-      storage.setItem(EM.BACKUP_KEY, JSON.stringify({ at: Date.now(), keys: plan.backup }));   // backup FIRST
+      storage.setItem(exportModel.BACKUP_KEY, JSON.stringify({ at: Date.now(), keys: plan.backup }));   // backup FIRST
     } catch (e) {
       return { ok: false, errors: ['could not save a backup (storage full?) — nothing was changed'], written: 0, removed: 0 };
     }
@@ -1626,11 +1626,11 @@
 
   /** Put back exactly the app keys saved before the last import (keys added by the import are removed). */
   function restoreImportBackup(storage) {
-    const EM = g.ExportModel;
-    const b = readJson(storage, EM.BACKUP_KEY);
+    const exportModel = g.ExportModel;
+    const b = readJson(storage, exportModel.BACKUP_KEY);
     if (!b || !b.keys || typeof b.keys !== 'object') return false;
     if (g.DataSafety) g.DataSafety.forget(storage, Object.keys(allEntries(storage)));   // R18: the backup wins
-    Object.keys(allEntries(storage)).forEach((k) => { if (EM.isAppKey(k) && !(k in b.keys)) storage.removeItem(k); });   // R18: raw on purpose (import has its own rollback)
+    Object.keys(allEntries(storage)).forEach((k) => { if (exportModel.isAppKey(k) && !(k in b.keys)) storage.removeItem(k); });   // R18: raw on purpose (import has its own rollback)
     Object.keys(b.keys).forEach((k) => storage.setItem(k, b.keys[k]));   // R18: raw on purpose (import has its own rollback)
     return true;
   }
@@ -1688,7 +1688,7 @@
   function contextKnown(storage, kanji, kanjiMap) {
     const ranks = loadRanks(storage);
     const comps = new Set(kanjiMap ? g.GatingModel.componentsOf(kanji, kanjiMap) : []);
-    return (k) => comps.has(k) || RM.getKanji(ranks, k).rank > 0;
+    return (k) => comps.has(k) || rankModel.getKanji(ranks, k).rank > 0;
   }
   /** True when the kanji's level file is loaded (sync calls then give its real sentences). */
   // R20: before the deferred 'sentences' group has loaded, sync calls answer "nothing loaded yet" (and start the
@@ -1734,7 +1734,7 @@
     return dueItems(storage, now).filter((i) => i.key.startsWith('ctx:') && i.due <= now).sort((a, b) => a.due - b.due).map((i) => i.key);
   }
 
-  // ---- v16 R18: data safety hooks (logic in data-safety.js; docs in kanji-team/R18-safety-hooks.md) -----------
+  // ---- v16 R18: data safety hooks (logic in data-safety.js; docs in R18-safety-hooks.md) -----------
   /** {due, daysSinceExport, persisted, reason}: show "Export a backup" on home/settings when due. */
   function backupReminder(storage, opts) { return g.DataSafety.backupReminder(storage, opts); }
   function markExported(storage, now) { return g.DataSafety.markExported(storage, now); }
@@ -1753,25 +1753,25 @@
    * emit that event; visibilitychange → retry pending writes. opts: {navigator, indexedDB, now}. Promise.
    */
   async function setupDataSafety(storage, win, opts = {}) {
-    const DS = g.DataSafety;
-    if (!DS) return null;
+    const dataSafety = g.DataSafety;
+    if (!dataSafety) return null;
     if (win && typeof win.addEventListener === 'function') {
-      win.addEventListener('v16:lesson-complete', () => { DS.requestPersistOnce(storage, opts).catch(() => {}); });
+      win.addEventListener('v16:lesson-complete', () => { dataSafety.requestPersistOnce(storage, opts).catch(() => {}); });
       if (typeof win.lessonEnd === 'function' && !win.lessonEnd.r18) {
         const original = win.lessonEnd;
         win.lessonEnd = function () {   // the end-of-lesson card: the lesson is finished
           const r = original.apply(this, arguments);
-          DS.emit('v16:lesson-complete', {});
+          dataSafety.emit('v16:lesson-complete', {});
           return r;
         };
         win.lessonEnd.r18 = true;
       }
-      if (win.document) win.document.addEventListener('visibilitychange', () => DS.retryPending(storage));
+      if (win.document) win.document.addEventListener('visibilitychange', () => dataSafety.retryPending(storage));
     }
-    const persisted = await DS.checkPersisted(storage, opts);
-    const quota = await DS.checkQuota(opts);
-    const recovery = await DS.detectRecovery(storage, Object.assign({ buildExport: g.ExportModel.buildExport }, opts));
-    const mirrored = recovery ? false : await DS.mirrorBackup(
+    const persisted = await dataSafety.checkPersisted(storage, opts);
+    const quota = await dataSafety.checkQuota(opts);
+    const recovery = await dataSafety.detectRecovery(storage, Object.assign({ buildExport: g.ExportModel.buildExport }, opts));
+    const mirrored = recovery ? false : await dataSafety.mirrorBackup(
       JSON.stringify(g.ExportModel.buildExport(allEntries(storage), opts.now || Date.now()), null, 1), opts);
     return { persisted, quota, recovery, mirrored };
   }

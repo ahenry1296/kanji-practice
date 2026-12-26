@@ -211,7 +211,7 @@ Used in:   scheduler-model.js, a re-implementation of the published FSRS-5
 ------------------------------------------------------------------------------
 These works are cited, not copied: no text, figures or data from them ship in
 the app. They are listed because they informed the design and the defaults.
-Full references are in RESEARCH.md and kanji-team/ACQUISITION_RESEARCH.md.
+Full references are in RESEARCH.md and ACQUISITION_RESEARCH.md.
 
 Spacing and retrieval
 - Cepeda et al. 2006, Psychological Bulletin, doi:10.1037/0033-2909.132.3.354

@@ -11,7 +11,7 @@
     }
   };
   const set = (store, key, v) => { const s = JSON.stringify({ on: !!v }); return root.DataSafety ? root.DataSafety.safeSet(store, key, s) : store.setItem(key, s); };
-  /** On for new installs only (V15.newInstallDefaults; evidence: kanji-team/BOTTY-defaults.md). Loads before v15-integration.js. */
+  /** On for new installs only (V15.newInstallDefaults; evidence: BOTTY-defaults.md). Loads before v15-integration.js. */
   const NEW_INSTALL_ON = ['v16:sound', 'v16:mixed-review', 'v16:novelty-size'];
   root.V16Flags = { on, set, NEW_INSTALL_ON };
   if (typeof module === 'object' && module.exports) module.exports = root.V16Flags;

@@ -1,7 +1,7 @@
 /*
  * notes-model.js — v16 R25 personal component stories. Exposes window.NotesModel (pure logic) and
- * window.V16Notes (thin storage wrapper); CommonJS for tests. Design: kanji-team/R25-notes.md; UI hooks for
- * kanji-team/R25-notes-hooks.md.
+ * window.V16Notes (thin storage wrapper); CommonJS for tests. Design: R25-notes.md; UI hooks for
+ * R25-notes-hooks.md.
  *
  * Why (V16_PLAN.md §3 #16 "optional component story field", F10; MARKET_RESEARCH.md §2 pain #8 "mnemonics that
  * feel rigid … users want to write their own", backlog #12, §4 gap #1 "writing-first + mnemonics + components"):

@@ -395,7 +395,7 @@
 
   // ---------- stroke-pair topology (lenient contact check; mirrors proportion_metrics.py) ----------
   // Distances are shares of the drawn character's size (larger side of the bounding box of all
-  // points). See kanji-data/STROKE_TOPOLOGY.md.
+  // points). See STROKE_TOPOLOGY.md.
 
   const TOPOLOGY_TOUCH = 0.05;
   const TOPOLOGY_NEAR = 0.15;
@@ -464,8 +464,8 @@
   }
 
   /**
-   * Reference rows [i, j, relation (0 separate, 1 touches, 2 crosses), min distance, where, depth]
-   * for stroke pairs within TOPOLOGY_NEAR.
+   * Stored reference rows [i, j, relation (0 separate, 1 touches, 2 crosses), min distance, depth]
+   * for stroke pairs within TOPOLOGY_NEAR; depth is the last slot (topologyViolations reads row[row.length - 1]).
    */
   function strokeTopology(strokes) {
     const points = topologyPoints(strokes);
@@ -492,7 +492,9 @@
     const size = characterSize(points);
     const t = TOPOLOGY_CHECK;
     const out = [];
-    for (const [i, j, relation, refGap, , refDepth] of topology) {
+    for (const row of topology) {
+      const [i, j, relation, refGap] = row;
+      const refDepth = row[row.length - 1];
       if (j >= points.length) continue;
       const [gap, , depth] = pairMeasure(points[i], points[j], size);
       let kind = null;

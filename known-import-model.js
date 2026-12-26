@@ -1,7 +1,7 @@
 /*
  * known-import-model.js — v16 R26 "I already know these" import. Exposes window.KnownImport (pure) and
- * window.V16KnownImport (storage wrapper); CommonJS for tests. Design: kanji-team/R26-known-import.md; UI hooks for
- * kanji-team/R26-known-import-hooks.md.
+ * window.V16KnownImport (storage wrapper); CommonJS for tests. Design: R26-known-import.md; UI hooks for
+ * R26-known-import-hooks.md.
  *
  * Why (MARKET_RESEARCH.md §2 pain #2 "control over order and pace", backlog #11 '"already know" import from WaniKani or
  * Anki' — Ringotan's WK sync is praised; V16_PLAN.md §3 #3 fallback "placement-known kanji count as known"): a learner

@@ -9,7 +9,7 @@
  *    cross-association (learners' "all with reading かん" complaint). So new-kanji lessons keep them apart and
  *    the contrast comes later, once each is known on its own (then contrast drills help, not hurt).
  *
- * Data: pairs come only from confusables.js (`CONFUSABLES.pairs`, kanji-data; read-only here).
+ * Data: pairs come only from confusables.js (`CONFUSABLES.pairs`; read-only here).
  * `acceptEither` pairs (ロ/口, ニ/二 …) are skipped: there is nothing to drill.
  *
  * API (window.ContrastModel / require):

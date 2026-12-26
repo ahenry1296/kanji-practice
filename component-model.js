@@ -13,7 +13,7 @@
  *                 `kw`; R22). meaningSource names which one.
  *   - order:      JLPT level N5→N1, then frequency. The data has NO frequency rank, so "frequency" = opts.freqRank
  *                 ({kanji: rank}, lower = more frequent) when given, else the catalog/level order (the app's planned
- *                 order). Data request: kanji-team/REQUEST-R14-frequency.md.
+ *                 order). Data request: REQUEST-R14-frequency.md.
  *   - status:     same definitions as StatsModel/scheduler: card phase review with stability ≥ 21 d → mature; any
  *                 other non-new card, or a studied rec (lastPracticed/nextReview) → learning; else unseen.
  */

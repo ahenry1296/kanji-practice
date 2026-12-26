@@ -1,7 +1,7 @@
 /*
  * v16-weakspot.js — v16 R24 weak-spot glue. Browser only; the logic is in weakspot-model.js.
- * Loaded by v16-loader.js (group 'weakspot', first in DEFERRED, after the first paint). Design: kanji-team/R24-weakspot.md;
- * UI hook spec for kanji-team/R24-weakspot-hooks.md.
+ * Loaded by v16-loader.js (group 'weakspot', first in DEFERRED, after the first paint). Design: R24-weakspot.md;
+ * UI hook spec for R24-weakspot-hooks.md.
  *
  * GRADING IS NOT CHANGED. We wrap the page's global checkStroke (index.html) with an observer that calls the original
  * with the same arguments, returns its verdict object untouched (same reference), and only then records the stroke.

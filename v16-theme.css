@@ -205,7 +205,7 @@ body:has(#stage > #v16prompt:not([hidden])) .controls .prog { visibility: hidden
 .v15-row .v16-undo:focus-visible { outline: 3px solid var(--matcha-deep, #4a5d38); outline-offset: 2px; }
 
 .ipop { top: auto; bottom: calc(100% - 36px); max-height: 60vh; overflow: auto; }   /* opens upward: the info card sits at the bottom, so top:52px ran off the screen */
-/* v16 #16: note editor in the kanji info popover. The closed popover is also hidden from focus (its Jisho link and
+/* v16 #16: note editor in the kanji info popover. The closed popover is also hidden from focus (its links and
    the note field were reachable by Tab while invisible). */
 .ipop:not(.show) { visibility: hidden; transition: opacity .25s, transform .25s, visibility 0s linear .25s; }
 .ipop.show { visibility: visible; transition: opacity .25s, transform .25s, visibility 0s; }
@@ -230,15 +230,13 @@ body:has(#stage > #v16prompt:not([hidden])) .controls .prog { visibility: hidden
 .v16-habit .v16-goal-met { color: #3f5a2a; }
 @media (prefers-color-scheme: dark) { .v16-habit .v16-streak.at-risk { color: #ffb08a; } .v16-habit .v16-goal-met { color: var(--matcha-deep); } }
 
-/* v16 #15: Jisho and Tatoeba links get a 44px tap target (text size unchanged) */
-.ipop a[href*="jisho.org"], .ipop a[href*="tatoeba.org"], .facts a[href*="jisho.org"], .facts a[href*="tatoeba.org"] {
+/* v16 #15: Tatoeba source links get a 44px tap target (text size unchanged) */
+.ipop a[href*="tatoeba.org"], .facts a[href*="tatoeba.org"] {
   display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding-block: 4px; box-sizing: border-box; touch-action: manipulation;
 }
 .ipop .sent a[href*="tatoeba.org"] { display: flex; width: fit-content; }
 /* #15: an open info popover sits above the writing rows (they overlapped its links in short landscape) */
 #panel:has(.ipop.show) { position: relative; z-index: 6; }
-.ipop .facts a[href*="jisho.org"] { align-self: flex-start; }
-.ipop a[href*="jisho.org"], .facts a[href*="jisho.org"] { color: var(--matcha-deep, #4a5d38); }
 /* #15: in short landscape the popover hung off the left edge of the scrolling #panel and was clipped, hiding the links */
 @media (orientation: landscape) and (max-height: 430px) {
   #panel .ipop.show { left: 4px !important; right: 4px !important; width: auto !important; max-width: calc(100% - 8px) !important; transform: none !important; }

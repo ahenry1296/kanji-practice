@@ -9,7 +9,7 @@
  * Which file a character needs comes from proportion-rules-index.js (generated from the rule files by
  * tools/build-rules-index.js). Characters in no file have no rules anywhere and are always ready, exactly as before.
  * Every character is in at most one file, so load order cannot change which rule wins: lazy and eager loading
- * register identical rules (proved by tests/test_rules_loader.js and the R21 replay, see kanji-team/R21-rules-loader.md).
+ * register identical rules (proved by tests/test_rules_loader.js and the R21 replay, see R21-rules-loader.md).
  *
  * API (window.V16Rules):
  *   levelOf(char)            'kana' | 'N5' .. 'N1' | null (no rules)

@@ -1,4 +1,4 @@
-/* hook_rules.json from kanji-data (HOOK_RULES.md), wrapped for the browser. */
+/* hook_rules.json (HOOK_RULES.md), wrapped for the browser. */
 window.HOOK_RULES_DATA = {
  "version": 1,
  "doc": "HOOK_RULES.md",
