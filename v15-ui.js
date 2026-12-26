@@ -12,7 +12,7 @@
  *   onBoxChange()         moving to another box (go)
  *   onLessonEnd()         true when the v15 flow takes over the lesson-complete card (lessonEnd)
  *
- * Test hooks (Bottwo's v15 harness): choice buttons carry data-kanji + data-correct; the typed-reading input carries
+ * Test hooks (v15 harness): choice buttons carry data-kanji + data-correct; the typed-reading input carries
  * data-kanji and its feedback data-verdict; practice chips carry data-kanji; the overlay is a .lend.show card.
  */
 (function (root) {
@@ -41,7 +41,7 @@
   /** Attempts per script: a fresh WebKit context can fail a fetch while the service worker installs. */
   const LOAD_TRIES = 3;
   /**
-   * B5: the reading words (2.6 MB, ~50 ms to parse) are not in V15_DATA_SCRIPTS. They load on demand (loadWords)
+   * the reading words (2.6 MB, ~50 ms to parse) are not in V15_DATA_SCRIPTS. They load on demand (loadWords)
    * or, at the latest, once the browser is idle after first paint (prefetchWords).
    */
   const WORDS_SCRIPT = 'reading-words.js';
@@ -89,7 +89,7 @@
       }
       resolve();
       // The menu's level-check count needs LevelCheckModel. Patch the open menu in place: rebuilding the picker
-      // here replaced the buttons under a tap in progress, and the tap was lost (B4, WebKit placement).
+      // here replaced the buttons under a tap in progress, and the tap was lost (WebKit placement).
       refreshMenu();
     };
     if (document.readyState === 'complete') loadAll(); else root.addEventListener('load', loadAll, { once: true });
@@ -100,7 +100,7 @@
   /**
    * Everything a v15 screen needs: the models, the data files and the reading words (WORDS is set). Every screen
    * and action waits for it, so no v15 screen can render against a missing ReadingAnswer (bug B1) or missing words
-   * (B5). It does not start any loading itself: loadWords (on demand) or prefetchWords (idle) does.
+   *. It does not start any loading itself: loadWords (on demand) or prefetchWords (idle) does.
    */
   const dataReady = new Promise((resolve) => { markDataReady = resolve; });
   let wordsLoading = null;
@@ -120,7 +120,7 @@
         }
         WORDS = RA.wordsByKanji(root.READING_WORDS);
         pruneRuns();   // needs WORDS (drill words of saved level-check / practice items)
-        // No menu refresh here: the menu does not use WORDS, and the picker is never rebuilt on data arrival (B4).
+        // No menu refresh here: the menu does not use WORDS, and the picker is never rebuilt on data arrival.
         markDataReady();
       });
     }
@@ -158,10 +158,7 @@
 
   // ------------------------------------------------------------------ helpers
 
-  function esc(text) {
-    return String(text == null ? '' : text)
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
+  const esc = root.HtmlEscape.esc;
 
   const ranks = () => V15.loadRanks(store);
   /**
@@ -280,7 +277,7 @@
     return { word, choices };
   }
 
-  // R29-cleanup (Botfive): levelPool removed; nothing called it (checked app, tests and smokes).
+  // R29-cleanup: levelPool removed; nothing called it (checked app, tests and smokes).
   const levelOf = (kanji) => (root.PRACTICE_CATALOG.kanji[kanji] || {}).level || 'N5';
 
   // ------------------------------------------------------------------ toast + override pill (lesson screen)
@@ -355,8 +352,58 @@
     const word = (k) => { const w = readingWordFor(k); return { w: k, r: w ? w.r : '', m: w ? w.m : '' }; };
     const go = () => loadLesson({ id: `v16:pick:${picks.join('')}`, title, custom: true, level: levelOf(picks[0]), words: picks.map(word) },
       { force: true, kanjiOnly: true });
-    if (WORDS) go(); else loadWords().then(go);
+    // P-R36b: registered before-lesson hooks run first (none registered -> go exactly as before).
+    const start = () => runBeforeLesson({ path: 'pick', lessonId: `v16:pick:${picks.join('')}`, kanji: picks.slice() }, go);
+    if (WORDS) start(); else loadWords().then(start);
   }
+
+  /*
+   * P-R36b: one shared "before lesson" hook for both ways a lesson of new kanji starts.
+   *   V15UI.beforeLesson.add(fn) / .remove(fn); fn(ctx, next)
+   *   ctx = { path: 'pick' | 'level', lessonId, kanji: [kanji in the lesson, in order] }
+   *     'pick'  = startKanjiLesson (new-kanji picks, "Learn this family", weak component)
+   *     'level' = a level lesson the learner opens (lesson list or the "Next" button), i.e. the app's loadSet(id)
+   *               while a lesson is already showing. Restoring the saved lesson (start-up, after a view) is not a lesson start.
+   *   The hook must call next() exactly once (later calls are ignored). Hooks run in the order they were added.
+   *   If a hook throws, the lesson starts at once. The hook only decides WHEN the lesson starts; it gets no access to
+   *   strokes or scoring and nothing here touches them.
+   * Off by default: with no hook added, nothing is wrapped and every lesson starts exactly as before.
+   */
+  const beforeLessonHooks = [];
+  let restoringSet = false;
+  function runBeforeLesson(ctx, startLesson) {
+    const hooks = beforeLessonHooks.slice();
+    let i = 0;
+    const step = () => {
+      if (i >= hooks.length) { startLesson(); return; }
+      const fn = hooks[i++];
+      let called = false;
+      const next = () => { if (!called) { called = true; step(); } };
+      try { fn(Object.assign({}, ctx, { kanji: ctx.kanji.slice() }), next); } catch (e) { next(); }
+    };
+    step();
+  }
+  // The level path: wrap the app's global loadSet once, only when the first hook is added.
+  let loadSetWrapped = false;
+  function wrapLoadSet() {
+    if (loadSetWrapped || typeof root.loadSet !== 'function') return;
+    loadSetWrapped = true;
+    const orig = root.loadSet;
+    root.loadSet = function (id) {
+      const args = arguments;
+      const run = () => orig.apply(this, args);
+      // start-up restore (no lesson showing yet), or no hooks left: unchanged
+      if (restoringSet || typeof curSet === 'undefined' || !curSet || !beforeLessonHooks.length) return run();
+      const L = (typeof SETS !== 'undefined' && SETS.find((x) => x.id === id)) || null;
+      const kanji = [];
+      for (const w of (L && L.words) || []) for (const ch of String(w.w || '')) if (DATA.kanji[ch] && !kanji.includes(ch)) kanji.push(ch);
+      runBeforeLesson({ path: 'level', lessonId: id, kanji }, run);
+    };
+  }
+  const beforeLesson = {
+    add(fn) { if (typeof fn === 'function' && !beforeLessonHooks.includes(fn)) { beforeLessonHooks.push(fn); wrapLoadSet(); } },
+    remove(fn) { const i = beforeLessonHooks.indexOf(fn); if (i >= 0) beforeLessonHooks.splice(i, 1); },
+  };
 
   function toast(text) {
     const el = document.getElementById('v15toast');
@@ -374,7 +421,7 @@
 
   /**
    * Pending override: {kanji, mode: 'lesson'|'check'|'practice'}.
-   * UX-B4: the pill names its kanji. In a level check or practice it sits in the miss banner when the overlay shows
+   * the pill names its kanji. In a level check or practice it sits in the miss banner when the overlay shows
    * (missBanner) and floats under the writing box only while a writing item is on screen; it is cleared when the
    * item after the miss is done (checkAdvance / practiceAdvance). In a lesson it floats until the next stroke starts or the box changes (no timeout).
    */
@@ -426,7 +473,7 @@
 
   function showOverride(info) {
     override = info;
-    // INK-OVERLAY (Botty, 26 Oct): a lesson pill no longer times out; it stays until the next stroke or box change.
+    // INK-OVERLAY (26 Oct): a lesson pill no longer times out; it stays until the next stroke or box change.
     syncOverridePill();
   }
 
@@ -602,7 +649,8 @@
     if (S.lessonReplaced) {
       S.lessonReplaced = false;
       const id = store.getItem('set') || SETS[0].id;
-      loadSet(id);
+      restoringSet = true;   // P-R36b: putting the saved lesson back is not a lesson start
+      try { loadSet(id); } finally { restoringSet = false; }
     }
   }
 
@@ -610,7 +658,7 @@
 
   function lbButton({ ja, en, act, arg = '', pri = false, disabled = false }) {
     const label = ja ? `<span lang="ja">${esc(ja)}</span><small>${esc(en)}</small>` : `<span>${esc(en)}</span>`;
-    return `<button class="${pri ? 'pri' : ''}" data-v15="${act}" data-arg="${esc(arg)}" aria-label="${esc(en)}" ${disabled ? 'disabled' : ''}>${label}</button>`;
+    return `<button class="${pri ? 'pri' : ''}" data-v15="${act}" data-arg="${esc(arg)}" ${disabled ? 'disabled' : ''}>${label}</button>`;
   }
 
   const bottomBar = (buttons) => `<div class="v15-bar"><div class="lb">${buttons.map(lbButton).join('')}</div></div>`;
@@ -686,7 +734,7 @@
     bottomBar([{ ja: '始める', en: 'Start first lesson', act: 'welcomeStart', pri: true }]));
   }
 
-  // RC8-first-lesson-coach (B4): after "Start first lesson" on the welcome screen, a small non-modal card explains how
+  // RC8-first-lesson-coach: after "Start first lesson" on the welcome screen, a small non-modal card explains how
   // writing works, with the same visual cues the boxes use (start dot, blinking start point, trace). It shows once
   // (v16:coached) and closes on "Got it", Escape or the first stroke. Display only.
   const COACH_KEY = 'v16:coached';
@@ -810,7 +858,7 @@
   }
 
   /**
-   * RC8-comeback (B4, backlog #3 "return from break"): after 3 or more calendar days away with reviews due, the
+   * RC8-comeback (backlog #3 "return from break"): after 3 or more calendar days away with reviews due, the
    * picker starts with a short welcome-back line ("Welcome back after 5 days · 12 reviews due"). The aim is to make
    * the backlog look like a place to restart, not a wall. Display only: the queue and scheduling are unchanged.
    */
@@ -886,16 +934,16 @@
     // Read only: invalid runs are deleted by pruneRuns before this renders. Until the pools load a run can't be
     // validated, so fall back to "a key exists".
     const resume = (root.PLACEMENT_POOLS ? isValidRun(KEYS.placement, readJson(KEYS.placement)) : store.getItem(KEYS.placement)) ? '<b>Resume</b>' : '';
-    const btn = (ja, en, act, extra = '') => `<button data-v15="${act}" aria-label="${en}"><span lang="ja">${ja}</span><small>${en}</small><span class="v15-mbadge">${extra}</span></button>`;
-    // V16 views (v16-views.js opens them): Botfive's stats, kanji families, settings and study cards
-    const view = (ja, en, name, extra = '') => `<button data-v16view="${name}" aria-label="${en}"><span lang="ja">${ja}</span><small>${en}</small><span class="v15-mbadge">${extra}</span></button>`;
+    const btn = (ja, en, act, extra = '') => `<button data-v15="${act}"><span lang="ja">${ja}</span><small>${en}</small><span class="v15-mbadge">${extra}</span></button>`;
+    // V16 views (v16-views.js opens them): stats, kanji families, settings and study cards
+    const view = (ja, en, name, extra = '') => `<button data-v16view="${name}"><span lang="ja">${ja}</span><small>${en}</small><span class="v15-mbadge">${extra}</span></button>`;
     const leeches = typeof V15.leechList === 'function' ? V15.leechList(store).length : 0;
-    const views = root.V16Views ? `<div class="lb v15-menu v16-views"><button data-v16new aria-label="New kanji"><span lang="ja">新</span><small>New kanji</small><span class="v15-mbadge"></span></button>${view('学習', 'Study cards', 'study', leeches ? `<b>${leeches}</b>` : '')}${view('統計', 'Stats', 'stats')}${view('部品', 'Kanji families', 'parts')}${view('設定', 'Settings', 'settings')}${view('新機能', "What's new", 'whatsnew')}${view('読める', 'Words you can read', 'words', wordsBadge())}</div>` : '';
+    const views = root.V16Views ? `<div class="lb v15-menu v16-views"><button data-v16new><span lang="ja">新</span><small>New kanji</small><span class="v15-mbadge"></span></button>${view('学習', 'Study cards', 'study', leeches ? `<b>${leeches}</b>` : '')}${view('統計', 'Stats', 'stats')}${view('部品', 'Kanji families', 'parts')}${view('設定', 'Settings', 'settings')}${view('新機能', "What's new", 'whatsnew')}${view('読める', 'Words you can read', 'words', wordsBadge())}</div>` : '';
     return `${comebackHTML()}${habitHTML()}${reviewStatusHTML()}<div class="lb v15-menu">${btn('診断', 'Placement', 'openPlacement', resume)}${btn('確認', 'Level check', 'openCheck', lcCount ? `<b>${lcCount}</b>` : '')}${btn('単元', 'Unit test', 'openUnits')}${btn('練習', 'Practice', 'openPractice')}</div>${views}`;
   }
 
   /**
-   * Bring a menu already on the page up to date without replacing its buttons (B4): copy the badges (Resume,
+   * Bring a menu already on the page up to date without replacing its buttons: copy the badges (Resume,
    * level-check count) from a fresh menuHTML(). A tap in progress keeps its target, so it opens the screen once
    * dataReady resolves. (The buttons are not disabled while loading: a press begun then would be dropped.)
    */
@@ -1116,7 +1164,7 @@
       return `<p class="v15-banner" data-announce>${text}</p>`;
     }
     if (b.retry) return `<p class="v15-banner miss" data-announce>Missed again — ${k}. Not scored; it comes back later.</p>`;
-    // UX-B4: say what a drop dropped to, and warn only when the rank model says the next miss would drop it
+    // say what a drop dropped to, and warn only when the rank model says the next miss would drop it
     const text = b.drop ? `Missed — ${k} dropped to ${TIER_LABEL[tierName(b.drop.to)]}.`
       : b.warnTo != null ? `Missed — ${k}. One more miss drops it to ${TIER_LABEL[tierName(b.warnTo)]}.`
         : `Missed — ${k} will need another try.`;
@@ -1170,7 +1218,7 @@
 
   function checkAdvance() {
     const lc = S.lc;
-    if (override && override.mode === 'check') hideOverride();   // UX-B4: the pill belongs to the item just done
+    if (override && override.mode === 'check') hideOverride();   // the pill belongs to the item just done
     lc.index += 1;
     lc.feedback = null;
     if (lc.index >= lc.items.length) {
@@ -1190,11 +1238,11 @@
     }
     if (lc.step === 'result') {
       const correct = lc.results.filter((r) => r.outcome === 'correct').length;
-      // UX-B4: a miss on the last item keeps its banner (and its pill) on the result screen
+      // a miss on the last item keeps its banner (and its pill) on the result screen
       return card(`${missBanner(lc.banner)}<p class="v15-headline" tabindex="-1" data-announce>Level check done</p>
         <p class="v15-score" data-announce>Score: ${correct} / ${lc.items.length} correct</p>
         ${changeGroupsHTML(groupChanges(lc.changes))}${unlockSlot(lc.changes)}`,
-      // UX-B4: offer weak practice only when there is something weak to practise
+      // offer weak practice only when there is something weak to practise
       bottomBar(anyWeak()
         ? [{ ja: '練習', en: 'Practise weak kanji', act: 'practiceWeak', pri: true }, { ja: '終わる', en: 'Done', act: 'quit' }]
         : [{ ja: '終わる', en: 'Done', act: 'quit', pri: true }]));
@@ -1389,6 +1437,8 @@
     input.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) input.blur(); });
     facts.insertBefore(wrap, a);
     facts.insertBefore(keywordField(k), wrap);
+    const snd = root.SoundFamily && root.SoundFamily.line(document, store, k);   // sound families (ACQ #1)
+    if (snd) facts.insertBefore(snd, a);
   }
 
   function changeGroupsHTML(groups) {
@@ -1588,7 +1638,7 @@
 
   function practiceAdvance() {
     const pr = S.pr;
-    if (override && override.mode === 'practice') hideOverride();   // UX-B4: the pill belongs to the item just done
+    if (override && override.mode === 'practice') hideOverride();   // the pill belongs to the item just done
     foldDrills();
     pr.index += 1;
     pr.cur = { typed: '', feedback: null };
@@ -1607,7 +1657,7 @@
       const reasked = pr.results.filter((r) => r.retry && r.kind !== 'component').length;
       const ok = (list) => list.filter((r) => r.ok).length;
       const moved = Object.keys(pr.before).map((k) => ({ kanji: k, from: pr.before[k], to: RM.getKanji(ranks(), k).rank })).filter((c) => c.to !== c.from);
-      // UX-B4: a miss on the last item keeps its banner (and its pill) on the result screen
+      // a miss on the last item keeps its banner (and its pill) on the result screen
       return card(`${missBanner(pr.banner)}<p class="v15-headline" tabindex="-1" data-announce>Practice done</p>
         <p class="v15-score" data-announce>Reading ${ok(reading)} / ${reading.length} · Writing ${ok(writing)} / ${writing.length}</p>
         <p class="v15-muted">Retried near misses: ${pr.retried}${reasked ? ` · Asked again later: ${reasked}` : ''}${partsLine(pr)}</p>
@@ -1965,7 +2015,7 @@
     e.stopPropagation();
     const run = () => { act(el.dataset.arg); render(); };
     if (WORDS) { run(); return; }
-    // B5: the words are still loading. Keep the tap (taps run in order once they are in) and show it is coming.
+    // the words are still loading. Keep the tap (taps run in order once they are in) and show it is coming.
     const shown = S.view ? host().querySelector('.v15-loading') : null;
     if (S.view && !shown) host().insertAdjacentHTML('afterbegin', '<p class="v15-loading" role="status">Loading…</p>');
     loadWords().then(run);
@@ -2066,6 +2116,7 @@
     Element.prototype.animate = fast;
   })();
 
-  root.V15UI = { dataReady, loadWords, menuHTML, pruneRuns, kanjiTier, onReject, onWrongKanji, onCelebrate, onStrokeStart, onBoxChange, onLessonEnd, state: S, actions: ACTIONS, render, toast, startKanjiLesson };
+  root.V15UI = { dataReady, loadWords, menuHTML, pruneRuns, kanjiTier, onReject, onWrongKanji, onCelebrate, onStrokeStart, onBoxChange, onLessonEnd, state: S, actions: ACTIONS, render, toast, startKanjiLesson,
+    beforeLesson };   // P-R36b
   init();
 })(window);

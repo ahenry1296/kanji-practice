@@ -4,12 +4,12 @@
  *
  * Sources (existing data only — nothing is invented; meaning is null when no source has one):
  *   - membership: PRACTICE_CATALOG.kanji[k].components (all 2,212 kanji, eager) ∪ kanjiMap[k].parts[].g (loaded levels)
- *                 ∪ data.groups[k][].g (v16 R22: B3's nested KanjiVG groups, window.KANJI_GROUPS from nested-groups.js,
+ *                 ∪ data.groups[k][].g (v16 R22: nested KanjiVG groups, window.KANJI_GROUPS from nested-groups.js,
  *                 e.g. 舌 inside 話; optional, lazy with the 'components' group). A kanji is listed once per family.
  *   - level:      PRACTICE_CATALOG.kanji[k].level, else kanjiMap[k].jlpt
  *   - meaning, first found: a part's own kw / meanings in kanjiMap parts → PRACTICE_CATALOG.componentNames (CDP codes)
  *                 → the component as a kanji (kanjiMap[g].keyword, else meanings[0]) → a radical's meaning
- *                 (kanjiMap[*].radical.glyph === g) → B3's drawing data (data.glyphs = COMPONENT_GLYPHS.glyphs, its
+ *                 (kanjiMap[*].radical.glyph === g) → drawing data (data.glyphs = COMPONENT_GLYPHS.glyphs, its
  *                 `kw`; R22). meaningSource names which one.
  *   - order:      JLPT level N5→N1, then frequency. The data has NO frequency rank, so "frequency" = opts.freqRank
  *                 ({kanji: rank}, lower = more frequent) when given, else the catalog/level order (the app's planned

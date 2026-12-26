@@ -150,7 +150,7 @@
     const recs = (input && input.recs) || {};
     const t = Number(input && input.target);
     const ret = retention(input.log, Number.isFinite(t) ? t : 0.9, now, tz);
-    // B5 polish: the "no review history before R12" note only makes sense for a learner who practised before the
+    // the "no review history before R12" note only makes sense for a learner who practised before the
     // log existed (a rec last practised before today). A brand-new learner gets no note. retention() is unchanged.
     const practisedBefore = Object.values(recs).some((r) => r && Date.parse(r.lastPracticed) < startOfDay(now, tz));
     if (!ret.source && !practisedBefore) ret.note = null;

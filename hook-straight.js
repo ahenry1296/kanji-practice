@@ -1,5 +1,5 @@
 /**
- * B2: a hook stroke drawn fully straight (full length, no flick) must be rejected.
+ * a hook stroke drawn fully straight (full length, no flick) must be rejected.
  *
  * With the old hook rules (kanji-app hook_rules.js, unchanged) a straight continuation past the turn was accepted
  * on about a third of the real-hook strokes (V/C/H/U categories). This layer wraps HookRules.checkAfterApp and,

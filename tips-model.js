@@ -58,14 +58,13 @@
   function reset(st) { write(st, { v: 1, shown: {} }); }
   function nextTip(st, ctx = {}) {
     const shown = read(st).shown;
-    return data().TIPS.find((t) => (t.shipped || ctx.includeUnshipped) && !shown[t.id] &&
-      (!ctx.event || t.when.includes(ctx.event))) || null;
+    return data().TIPS.find((t) => !shown[t.id] && (!ctx.event || t.when.includes(ctx.event))) || null;
   }
-  function whatsNewList(opts = {}) { return data().WHATS_NEW.filter((w) => w.shipped || opts.includeUnshipped); }
+  function whatsNewList() { return data().WHATS_NEW; }
 
   /**
-   * R23 follow-up (rc6): show tips for UI moments that fire no event of their own, without touching Botfour's files.
-   * Browser only. Botfour's v15-ui.js renders these, so we watch the DOM for them:
+   * R23 follow-up (rc6): show tips for UI moments that fire no event of their own, without touching files.
+   * Browser only. v15-ui.js renders these, so we watch the DOM for them:
    *   'retry'           — the #9 retry banner  <p class="v15-banner">Again: X · practice, not scored</p>
    *   'component-write' — the #8 part-writing overlay  <div class="v16-cw">
    *   'diagnosis'       — the event 'v16:diagnosis' (R24 v16-weakspot.js; R10's V15.diagnoseWriting was removed in R29-cleanup). In rc6 the

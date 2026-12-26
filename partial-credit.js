@@ -16,9 +16,9 @@
  *   isNoCredit(answer, expected) → true for listed minimal pairs (おばさん/おばあさん): graded 'wrong'.
  *   looseKey(text) → comparison key with all four tolerated details removed (exported for tests/tools).
  *
- * Integration (Botty / v16 glue, onReadingResult): call grade() only when ReadingAnswer.readingMatches() is
+ * Integration (v16 glue, onReadingResult): call grade() only when ReadingAnswer.readingMatches() is
  * false. verdict 'near' → schedule FSRS 'hard' (not a lapse; no rank drop; does not count as a clean recall).
- * Hook for Botfour: on 'near' render segments with ok=false in the error colour and a line such as
+ * Hook for on 'near' render segments with ok=false in the error colour and a line such as
  * "Almost: long vowel" (reasons → labels below). Hints already used keep their own rule (a hint caps at 'hard').
  */
 (function (root, factory) {

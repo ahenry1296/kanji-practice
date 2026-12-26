@@ -1,7 +1,7 @@
 /*
- * word-unlock-model.js — v16 R28 "words you can read" (Botfive). Exposes window.WordUnlock (pure logic) and
+ * word-unlock-model.js — v16 R28 "words you can read". Exposes window.WordUnlock (pure logic) and
  * window.V16WordUnlock (thin storage wrapper); CommonJS for tests. Design: kanji-team/R28-word-unlock.md;
- * UI hooks for Botfour: kanji-team/R28-word-unlock-hooks.md.
+ * UI hooks: kanji-team/R28-word-unlock-hooks.md.
  *
  * Why (MARKET_RESEARCH.md pain #5 "vocab in context", backlog #10 "mini graded reading … only known kanji"; pain #1
  * motivation): every kanji the learner finishes should visibly pay off in words they can now read. R28 answers:

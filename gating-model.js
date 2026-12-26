@@ -1,5 +1,5 @@
 /*
- * gating-model.js — v16 #3: component gating (spec: /workspace/kanji-team/V16_API.md).
+ * gating-model.js — v16 #3: component gating.
  *
  * Uses only the component data already in the app data (`DATA.kanji[k].parts[].g`, from data.js / data-N*.js);
  * it never adds components or meanings. A component that is itself a kanji in the data ("rankable") has a rank and
@@ -55,11 +55,6 @@
       const p = progressOf(g) || {};
       return !(p.known || (Number(p.rank) || 0) >= need);
     });
-  }
-
-  /** True when no rankable component blocks the kanji. */
-  function isUnlocked(kanji, kanjiMap, progressOf, opts) {
-    return blockers(kanji, kanjiMap, progressOf, opts).length === 0;
   }
 
   /**
@@ -122,5 +117,5 @@
     return r;
   }
 
-  return { DEFAULT_GATE_TIER, componentsOf, gatedComponents, blockers, isUnlocked, orderWithReasons, order, coverage };
+  return { DEFAULT_GATE_TIER, componentsOf, gatedComponents, blockers, orderWithReasons, order, coverage };
 });

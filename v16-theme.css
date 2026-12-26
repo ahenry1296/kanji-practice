@@ -19,6 +19,7 @@
 
 /* Part equation: + / → operators, the "?" part slot, and the hidden result "？" (large text, 3:1) */
 .eq .op                  { color: var(--faint-ink); }
+.ib.info, .rpt, .klist .chev, .klist .soon { color: var(--faint-ink); }   /* was #b5ad9c, 2.2:1: icons need 3:1, the 13px 'soon' text 4.5:1 */
 .eq .q                   { color: #876841; }   /* was #b08a5a, 2.85:1 on the pink "now" card */
 .eq .res.hidden::before  { color: #a78d56; }   /* was #d3c6aa; 26px+ so 3:1 applies */
 
@@ -38,6 +39,7 @@
 
 /* ---- V16 #10: first-run welcome and empty states (markup from v15-ui.js) ---- */
 .v15-welcome-more { margin: 18px 0 8px; }
+#v15 .lcard.v15-card:has(.v15-welcome-more) { margin: auto; }   /* centred; auto margins never clip a tall card */
 .v15-welcome-alt { justify-content: center; flex-wrap: wrap; }
 .v15-empty {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
@@ -46,12 +48,13 @@
 }
 .v15-empty p { margin: 0; flex: 1 1 180px; text-align: left; }
 .v15-empty-hint { margin: 8px 0; font-size: 14px; color: #1a1a1a; }
+.klist .v15-pill { font: 600 15px var(--ui); height: auto; }   /* index.html's .klist button (26px mincho, 52px tall) is for kanji chips */
 
 /* 復習 count badge: white on sakura-deep was 3.2:1 at 11px; a deeper sakura (5.2:1) at the 12px minimum. */
 .revb b { background: #a0566a; font-size: 12px; }
 
-/* V16 views overlay (#v16v, v16-views.js): Botfive's stats / families / settings / study cards on paper. */
-#v16v { z-index: 50; align-items: flex-start; overflow-y: auto; background: var(--paper); padding: 16px 0 32px; }
+/* V16 views overlay (#v16v, v16-views.js): stats / families / settings / study cards on paper. */
+#v16v { z-index: 50; align-items: flex-start; overflow-y: auto; background: var(--paper); padding: max(16px, env(safe-area-inset-top)) 0 max(32px, env(safe-area-inset-bottom)); }
 #v16v:not(.show) { display: none; }
 .v16v-card { width: min(94vw, 720px); margin: 0 auto; }
 .v16v-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
@@ -81,7 +84,7 @@
 .v16v-new { margin: 0; padding: 0 0 0 1.2em; line-height: 1.5; font-size: 15px; color: #2b2622; }
 .v16v-new li { margin: 0 0 8px; }
 
-/* Component glyph drawings (B3 data) in the component explorer and the weak-spot card. */
+/* Component glyph drawings (data) in the component explorer and the weak-spot card. */
 #v16v svg.v16g { width: 1em; height: 1em; display: block; fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 #v16v svg.v16g path { stroke: currentColor; fill: none; }
 #v16v .cv-glyph { display: flex; justify-content: center; align-items: center; min-height: 1.2em; }
@@ -119,7 +122,7 @@ body:has(#stage > #v16prompt:not([hidden])) .controls .prog { visibility: hidden
   background: #5d7148; color: #fff; font: inherit; font-size: 14px; cursor: pointer; flex: none; }
 .v16p-anim { fill: none; stroke: #b03a2e; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
 
-/* ---- V16 dark mode (plan #13 / G11): token overrides, so index.html, v15 and B5's scoped views follow ---- */
+/* ---- V16 dark mode (plan #13 / G11): token overrides, so index.html, v15 and scoped views follow ---- */
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
@@ -128,7 +131,7 @@ body:has(#stage > #v16prompt:not([hidden])) .controls .prog { visibility: hidden
     --sakura: #4a2f35; --sakura2: #5a3a41; --sakura-deep: #e59aab; --verm: var(--sakura-deep); --err: #ff7a66;
     --v16-panel: #2c2f28; --v16-raised: #353930; --v16-on-accent: #16180f;
   }
-  /* B5's scoped views: only their hard-coded panel/track colours need a dark value; ink/paper/accent already follow */
+  /* scoped views: only their hard-coded panel/track colours need a dark value; ink/paper/accent already follow */
   .sv-root.sv-root { --sv-track: var(--v16-panel); }
   .st-root.st-root { --st-panel: var(--v16-panel); }
   .cv-root.cv-root { --cv-chip: var(--v16-panel); }
@@ -144,9 +147,9 @@ body:has(#stage > #v16prompt:not([hidden])) .controls .prog { visibility: hidden
   #v16prompt .v16p-meta { color: var(--muted) !important; }
   .v16p-anim { stroke: #ff8a70; }
   /* index.html: hard-coded paper/ink pairs in the lesson chrome and the picker */
-  .rtag, .kchip, .klist, .klist button, .klist .kchips button.jp, .klist .v15-menu button { background: var(--v16-raised) !important; }
+  .rtag, .kchip, .klist, .klist .lvbar, .klist button, .klist .kchips button.jp, .klist .v15-menu button { background: var(--v16-raised) !important; }
   .klist .kchips button.jp.sel, .klist button.on, .klist button.sel { background: var(--matcha) !important; }
-  .rtag small, .jp small, .seal i, .jp em, .on b, .facts i, .plab small, .peek small, .kchip small, .pname small, .hcount, .pempty,
+  .rtag small, .jp small, .seal i, .jp em, .on b, .facts i, .plab small, .peek small, .kchip small, .pname small,
   .lvname span, .klist .sk, .klist button, .klist .st, .klist .kchips button.jp, .klist .kchips button.jp span,
   .klist .kchips button.jp small, .rtag b, .kchip b, .kchip span { color: var(--ink) !important; opacity: 1 !important; }
   .klist .tier, .klist .v15-menu button small { color: var(--ink) !important; }
@@ -160,6 +163,7 @@ body:has(#stage > #v16prompt:not([hidden])) .controls .prog { visibility: hidden
   .q { color: #d8b27c !important; }                                   /* recall "?" (light #876841 is 2.3:1 here) */
   /* Results, lesson-end, seal and toast: index.html paints these on light surfaces with #1a1a1a text. */
   .lend { background: rgba(28, 30, 26, .6) !important; }
+  #v15.lend, #v16v { background: var(--paper) !important; }   /* full-screen views stay opaque, as in light mode */
   .lcard, .seal { background: var(--v16-panel) !important; box-shadow: 0 10px 40px rgba(0, 0, 0, .45) !important; }
   .seal em, .seal i { font-size: 12px !important; }   /* index.html sets 11px (under the 12px minimum) */
   .lt, .lt small, .lb button, .lb button span, .lb button small { color: var(--ink) !important; }
@@ -167,7 +171,7 @@ body:has(#stage > #v16prompt:not([hidden])) .controls .prog { visibility: hidden
   .v15-filter { background: var(--v16-raised) !important; }
   .v15-filter label, .v15-filter select { color: var(--ink) !important; }
   .v15-filter select option { background: var(--v16-raised); color: var(--ink); }
-  .lb button:not(.pri), .v15-row, #v15toast { background: var(--v16-raised) !important; color: var(--ink) !important; }
+  .lb button:not(.pri), .v15-row, #v15toast, .v15-pill:not(.on) { background: var(--v16-raised) !important; color: var(--ink) !important; }
   html, body { background: var(--paper); color: var(--ink); }
   /* The pen ink is drawn in #1a1a1a by index.html (CONFIG.INK); flip the canvas so it reads on the dark box (display only). */
   .box > canvas { filter: invert(1) hue-rotate(180deg); }
@@ -186,9 +190,8 @@ body:has(#stage > #v16prompt:not([hidden])) .controls .prog { visibility: hidden
   transform: translateX(-50%) !important; z-index: 33 !important; max-width: min(720px, calc(100% - 120px)); box-sizing: border-box;
   padding: 4px 6px 4px 10px !important; gap: 8px !important; font-size: 12px !important; line-height: 1.3; }
 #stage > #v16-rules-error .v16-rules-error-text { min-width: 0; flex: 1 1 auto; display: -webkit-box; -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2; overflow: hidden; }
+  -webkit-line-clamp: 2; overflow: hidden; cursor: pointer; }
 #stage > #v16-rules-error button { flex: 0 0 auto; min-height: 32px; padding: 0 10px; }
-#stage > #v16-rules-error .v16-rules-error-text { cursor: pointer; }
 #stage > #v16-rules-error .v16-rules-error-text:not(.v16-open) { white-space: nowrap; }
 #stage > #v16-rules-error .v16-rules-error-text.v16-open { -webkit-line-clamp: unset; max-height: 40vh; overflow: auto; }
 #stage:has(> #v16-rules-error:not([style*="display: none"])) > #v16prompt { visibility: hidden; }
@@ -201,6 +204,7 @@ body:has(#stage > #v16prompt:not([hidden])) .controls .prog { visibility: hidden
 .v15-row .v16-undo { min-height: 32px; min-width: 56px; margin-left: 6px; padding: 0 12px; border: 1.5px solid currentColor; border-radius: 16px; background: transparent; color: var(--matcha-deep, #4a5d38); font: 600 13px var(--ui); cursor: pointer; vertical-align: middle; }
 .v15-row .v16-undo:focus-visible { outline: 3px solid var(--matcha-deep, #4a5d38); outline-offset: 2px; }
 
+.ipop { top: auto; bottom: calc(100% - 36px); max-height: 60vh; overflow: auto; }   /* opens upward: the info card sits at the bottom, so top:52px ran off the screen */
 /* v16 #16: note editor in the kanji info popover. The closed popover is also hidden from focus (its Jisho link and
    the note field were reachable by Tab while invisible). */
 .ipop:not(.show) { visibility: hidden; transition: opacity .25s, transform .25s, visibility 0s linear .25s; }
@@ -243,6 +247,9 @@ body:has(#stage > #v16prompt:not([hidden])) .controls .prog { visibility: hidden
 .v15-chip, .kchips > *, .v15 button, #v16bk button, .v16-cw button { line-height: 1.4 !important; }
 /* a little space where an inline Japanese run meets a Latin gloss */
 :is(.v15-chip, .kchips > *, button) :lang(ja) + :not(:lang(ja)):not(small) { margin-inline-start: 0.12em; }
+/* iOS comfort: no text inflation on rotation, and no page zoom when a field under 16px gets focus */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.sbox input, .v15-filter select, .st-root.st-root input[type=number], .st-root.st-root select, .v16-rfont select { font-size: 16px; }
 /* #14 reduced motion, complete coverage: every CSS animation and transition becomes instant. Tiny durations
    (not "none") so animationend/transitionend listeners still fire. Petals stay hidden (rule above). */
 @media (prefers-reduced-motion: reduce) {
@@ -341,7 +348,7 @@ html[data-kfont="gothic"]{--mincho:"Cambria Latin",Cambria,Georgia,"Hiragino Kak
 .v16nt-u{background:transparent;color:#23261f}
 @media (prefers-color-scheme: dark){.v16nt-m{color:#c9c7bd}.v16nt-i{background:#1b1d17;color:#ecebe4;border-color:#9a9e8e}.v16nt-e,.v16nt-s{background:#ecebe4;color:#1b1d17;border-color:#9a9e8e}.v16nt-u{background:transparent;color:#ecebe4;border-color:#9a9e8e}}
 /* RC9-known-import-ui: R26 "I already know some kanji" dialog + settings entry (plain text only) */
-#v16kn{position:fixed;inset:0;z-index:72;display:flex;align-items:flex-start;justify-content:center;overflow:auto;background:rgba(253,250,245,.98);color:#23261f;padding:max(12px,env(safe-area-inset-top)) 12px 12px}
+#v16kn{position:fixed;inset:0;z-index:72;display:flex;align-items:flex-start;justify-content:center;overflow:auto;background:var(--paper);color:#23261f;padding:max(12px,env(safe-area-inset-top)) 12px 12px}
 #v16kn .v16kn-in{width:min(560px,100%);display:flex;flex-direction:column;gap:8px}
 #v16kn h2{margin:0;font-size:20px}
 .v16kn-hint,.v16kn-sp{margin:0;font-size:15px;line-height:1.35}
@@ -349,7 +356,7 @@ html[data-kfont="gothic"]{--mincho:"Cambria Latin",Cambria,Georgia,"Hiragino Kak
 .v16kn-ta{box-sizing:border-box;width:100%;min-height:96px;max-height:40vh;padding:8px 10px;border-radius:10px;border:1px solid #6b6f60;background:#fff;color:#23261f;font:inherit;font-size:16px;resize:vertical}
 .v16kn-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:44px;font-size:14px}
 .v16kn-f input{font:inherit;font-size:14px;max-width:100%}
-.v16kn-f input::file-selector-button{min-height:44px;padding:0 12px;font:inherit}
+.v16kn-f input::file-selector-button{min-height:44px;padding:0 12px;font:inherit;border:0;border-radius:12px;background:var(--v16-raised,#f3f1e6);color:var(--ink,#23261f)}
 .v16kn-pv{margin:0;font-size:15px;font-weight:600;min-height:1.3em}
 .v16kn-list{margin:0;font-size:18px;line-height:1.5;overflow-wrap:anywhere;max-height:30vh;overflow:auto}
 .v16kn-b,.v16kn-b2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -357,7 +364,7 @@ html[data-kfont="gothic"]{--mincho:"Cambria Latin",Cambria,Georgia,"Hiragino Kak
 .v16kn-go,.v16kn-x,.v16kn-undo,.v16kn-open,.v16kn-sundo{min-height:44px;min-width:88px;padding:0 16px;border-radius:12px;border:1px solid #6b6f60;background:#23261f;color:#fff;font:inherit;font-size:15px;cursor:pointer}
 .v16kn-x,.v16kn-undo,.v16kn-sundo{background:transparent;color:#23261f}
 .v16kn-go:disabled{background:#d9d5ca;color:#3c3f35;border-color:#9a9e8e;cursor:default}
-@media (prefers-color-scheme: dark){#v16kn{background:rgba(24,26,21,.98);color:#ecebe4}.v16kn-ta{background:#1b1d17;color:#ecebe4;border-color:#9a9e8e}.v16kn-go,.v16kn-open{background:#ecebe4;color:#1b1d17;border-color:#9a9e8e}.v16kn-x,.v16kn-undo,.v16kn-sundo{background:transparent;color:#ecebe4;border-color:#9a9e8e}.v16kn-go:disabled{background:#3a3d33;color:#d6d4ca}}
+@media (prefers-color-scheme: dark){#v16kn{color:#ecebe4}.v16kn-ta{background:#1b1d17;color:#ecebe4;border-color:#9a9e8e}.v16kn-go,.v16kn-open{background:#ecebe4;color:#1b1d17;border-color:#9a9e8e}.v16kn-x,.v16kn-undo,.v16kn-sundo{background:transparent;color:#ecebe4;border-color:#9a9e8e}.v16kn-go:disabled{background:#3a3d33;color:#d6d4ca}}
 /* RC10-study-order-ui: R27 Settings → Order of new kanji (plain text only) */
 .v16so-set h3{font-size:16px;margin:16px 0 6px}
 .v16so-row{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
@@ -407,7 +414,7 @@ html[data-kfont="gothic"]{--mincho:"Cambria Latin",Cambria,Georgia,"Hiragino Kak
 .v16rs-at a{color:inherit;text-decoration:underline}
 @media (prefers-color-scheme: dark){.v16rs-i{border-color:#4a4d42}.v16rs-say,.v16rs-tr,.v16rs-more{color:#ecebe4;border-color:#9a9e8e}.v16rs-en,.v16rs-at{color:#cfcdc4}}
 
-/* RC13-lookalike-pairs-ui (B4) */
+/* RC13-lookalike-pairs-ui */
 .v16lp{margin:16px 0 0}
 .v16lp h3{margin:0 0 6px;font-size:16px}
 .v16lp-sum,.v16lp-hint{margin:0 0 6px;font-size:15px;line-height:1.35}
@@ -422,7 +429,7 @@ html[data-kfont="gothic"]{--mincho:"Cambria Latin",Cambria,Georgia,"Hiragino Kak
 .v16lp-i:focus{outline:none}
 @media (prefers-color-scheme: dark){.v16lp-i{border-color:#4a4d42}.v16lp-go,.v16lp-more{color:#ecebe4;border-color:#9a9e8e}.v16lp-note,.v16lp-new,.v16lp-vs{color:#cfcdc4}}
 
-/* RC14-stroke-tint-ui (B4): colour + mark + border style, so state never rests on colour alone. */
+/* RC14-stroke-tint-ui: colour + mark + border style, so state never rests on colour alone. */
 #v16st{display:none;position:fixed;left:8px;bottom:8px;z-index:60;max-width:min(360px,calc(100vw - 16px));max-height:40vh;overflow:auto;background:var(--card,#fff);color:var(--ink,#1a1a1a);border:1px solid var(--line,#888);border-radius:10px;padding:8px 10px;box-shadow:0 2px 10px rgba(0,0,0,.18);pointer-events:none;font-size:14px}
 #v16st.show{display:block}
 .v16st-h{font-weight:600;margin-bottom:4px}
@@ -435,3 +442,41 @@ html[data-kfont="gothic"]{--mincho:"Cambria Latin",Cambria,Georgia,"Hiragino Kak
 @media (prefers-color-scheme: dark){#v16st,.v16st-c{background:var(--v16-panel,#2c2f28)}.v16st-ok b{color:#81c784}.v16st-near b{color:#ffcc80}.v16st-miss b{color:#ef9a9a}.v16st-ok{border-color:#81c784}.v16st-near{border-color:#ffcc80}.v16st-miss{border-color:#ef9a9a}}
 .v16st-sum{margin:4px 0}
 .v16st-x{pointer-events:auto;font:inherit;padding:4px 10px;min-height:44px}
+/* RC18b (R36): the parts-preview Continue button sits outside #v15, so give it its own focus ring (ink on the card, >=3:1 light+dark) */
+.v16-pv-next:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.v16-snd{flex-basis:100%;margin:6px 0;font:500 14px var(--ui);color:var(--ink)}   /* sound families (ACQ #1) */
+/* RC19 (R35): recap buttons sit outside #v15, so they get their own focus ring (ink on the card, >=3:1 light+dark) */
+.v16-rc button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+/* Pad header at iPhone widths: readings get their own row; 訓 sits with the meaning; prev/next stay in the
+   side columns, out of the text; grid + speaker are a light 44px cluster on the meaning row. Default on, no flag. */
+@media (max-width: 600px) {
+  .top { position: relative; grid-template-columns: 44px minmax(0, 1fr) 44px; padding: 0 8px; column-gap: 8px; }
+  .reading { display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    max-width: none; margin: 0; position: static; column-gap: 8px; }
+  .kun { flex: 1 0 100%; font-size: clamp(20px, 6vw, 32px); letter-spacing: .04em; white-space: nowrap; }
+  .rtag { position: static; transform: none; display: inline-flex; flex-direction: row; align-items: center;
+    min-height: 44px; padding: 0; background: none !important; box-shadow: none !important; border-radius: 0; }
+  .rtag b { font: 600 12px var(--ui); }
+  .rtag small { display: none; }
+  .reading .on { display: inline-flex; align-items: center; min-height: 44px; margin: 0 96px 0 0; letter-spacing: .06em; }
+  #kchip { position: absolute; right: 104px; bottom: 0; }
+  #tspk { position: absolute; right: 60px; bottom: 0; top: auto; transform: none; }
+  #prev, #next, #kchip, #tspk { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  #kchip, #tspk { box-shadow: none; background: transparent; }
+  #kchip svg, #tspk svg { width: 18px; height: 18px; }
+}
+
+/* Subtle washi fibers on the outermost page background only (not cards, header, or pad). */
+body {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .4' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36  0 0 0 0 .28  0 0 0 0 .20  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23w)'/%3E%3C/svg%3E"),
+    radial-gradient(1200px 700px at 50% -10%,#fffcf8 0%,#f8f0ee 55%,#ecefe2 100%);
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .4' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .64  0 0 0 0 .66  0 0 0 0 .56  0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23w)'/%3E%3C/svg%3E"),
+      var(--paper);
+  }
+}

@@ -1,11 +1,11 @@
-/* v16-loader.js — v16 R20 (Botfive): load non-critical v16 scripts after first paint, and view files on first mount.
+/* v16-loader.js — v16 R20: load non-critical v16 scripts after first paint, and view files on first mount.
  *
  * Why: on a slow phone every boot <script> is downloaded and evaluated before the first practice box appears.
  * Models nobody needs for the first lesson (stats, component families, example sentences, tips) now load
- * after the first paint, when the browser is idle; the view files load when B4 first mounts them.
+ * after the first paint, when the browser is idle; the view files load when v16-views.js first mounts them.
  * Every file stays in the sw.js precache, so all of this works offline once installed.
  *
- * API (browser global V16Lazy; V16Views.load is a convenience alias for B4):
+ * API (browser global V16Lazy; V16Views.load is a convenience alias for the views):
  *   V16Lazy.load(group)        → Promise<void>  load a group (see GROUPS); idempotent, one fetch per file ever
  *   V16Lazy.loaded(group)      → boolean        every file of the group has run (or its global already existed)
  *   V16Lazy.deferUntilIdle()   → Promise<void>  after first paint + idle, load DEFERRED groups in order;
@@ -14,7 +14,7 @@
  *                                               ('stats' → StatsView, 'components' → ComponentsView,
  *                                                'settings' → SettingsView, 'study-cards' → StudyCards,
  *                                                'tips' → TipsModel). Old globals keep working once loaded.
- *   V16Views.load(name)        → same as V16Lazy.loadView. MERGED, never owned: B4's v16-views.js assigns its own
+ *   V16Views.load(name)        → same as V16Lazy.loadView. MERGED, never owned: v16-views.js assigns its own
  *                                window.V16Views object later, so window.V16Views is an accessor that attaches
  *                                load (and VIEWS) onto whatever object is assigned, unless it already has a load.
  *                                Re-checked on DOMContentLoaded too (in case the property was redefined).
@@ -32,8 +32,8 @@
   const PRESENT = {
     'stats-model.js': () => !!root.StatsModel,
     'component-model.js': () => !!root.ComponentModel,
-    'nested-groups.js': () => !!root.KANJI_GROUPS,   // R22: B3's nested groups (~283 KB)
-    'component-glyphs.js': () => !!root.COMPONENT_GLYPHS,   // R22: B3's drawings (also lazy-loaded by v16-views.js)
+    'nested-groups.js': () => !!root.KANJI_GROUPS,   // R22: nested groups (~283 KB)
+    'component-glyphs.js': () => !!root.COMPONENT_GLYPHS,   // R22: drawings (also lazy-loaded by v16-views.js)
     'context-sentences-n5.js': () => !!(root.CONTEXT_SENTENCES && root.CONTEXT_SENTENCES.N5),
     'sentences-model.js': () => !!root.SentencesModel,
     'tips-data.js': () => !!root.TIPS_DATA,
@@ -131,7 +131,7 @@
     return deferred;
   }
 
-  /** B4: V16Views.load('stats').then((StatsView) => StatsView.mount(el, ...)). */
+  /** V16Views.load('stats').then((StatsView) => StatsView.mount(el, ...)). */
   function loadView(name) {
     const v = VIEWS[name];
     if (!v) return Promise.reject(new Error('v16-loader: unknown view ' + name));
@@ -141,7 +141,7 @@
       .then(() => root[global]);
   }
 
-  /** Add load/VIEWS to a V16Views object (non-enumerable, so B4's object keeps its own shape). Never overwrites. */
+  /** Add load/VIEWS to a V16Views object (non-enumerable, so object keeps its own shape). Never overwrites. */
   function attachLoad(obj) {
     if (!obj || (typeof obj !== 'object' && typeof obj !== 'function') || !Object.isExtensible(obj)) return obj;
     if (typeof obj.load !== 'function') Object.defineProperty(obj, 'load', { value: loadView, configurable: true, writable: true });
@@ -149,7 +149,7 @@
     return obj;
   }
   /**
-   * window.V16Views as an accessor: reading gives the current object; assigning a new object (B4's v16-views.js
+   * window.V16Views as an accessor: reading gives the current object; assigning a new object (v16-views.js
    * does `root.V16Views = {...}`) stores it and attaches load. Starts as a small {load, VIEWS} object, as in R20.
    */
   function installViewsAlias(win) {

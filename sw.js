@@ -1,16 +1,16 @@
 /* Offline cache (service worker). Bump VERSION whenever any cached file changes. */
 
-// The lazy per-level data and link files are listed in levels.js and precached too.
+// The lazy per-level data and link files are listed in levels.js and precached too. The quiz banks (6 MB, no screen reads them yet) are not:
+// the fetch handler below caches them when a page first asks for one.
 importScripts('levels.js');
 
-const VERSION = 'kanji-v16b';
+const VERSION = 'kanji-v17';
 
 const FILES = [
   './', 'index.html', 'favicon.ico', 'fonts/Caladea-Regular.ttf', 'fonts/Caladea-Bold.ttf', 'fonts/Caladea-Italic.ttf', 'data.js', 'links.js', 'kana.js', 'kana-links.js', 'confusables.js', 'proportion_metrics.js', 'levels.js',
   'proportion-rules-kana.js', 'proportion-rules-N5.js', 'proportion-rules-N4.js', 'proportion-rules-N3.js', 'proportion-rules-N2.js', 'proportion-rules-N1.js',
   ...(self.KANJI_LEVEL_FILES || []),
   ...(self.KANJI_LINK_FILES || []),
-  ...(self.QUIZ_BANK_FILES || []),
   'stroke-topology-kana.js', 'stroke-topology-N5.js', 'hook_rules.js', 'hook-categories.js', 'hook-rules-data.js', 'prefix-lookalikes.js',
   ...(self.STROKE_TOPOLOGY_FILES || []),
   ...(self.PRACTICE_SET_FILE ? [self.PRACTICE_SET_FILE] : []),
@@ -23,16 +23,17 @@ const FILES = [
   // v16 models (V16-RC logic, R5–R8, R12–R14, R18), in index.html load order
   'progress-model.js', 'scheduler-model.js', 'gating-model.js', 'habit-model.js', 'load-model.js', 'export-model.js', 'diagnosis-model.js',
   'context-sentences-n5.js', 'sentences-model.js', 'partial-credit.js', 'fading-scaffolds.js', 'contrast-model.js', 'leech-model.js',
-  'stats-model.js', 'session-timer.js', 'component-model.js', 'data-safety.js', 'v16-loader.js', 'v16-rules-loader.js', 'proportion-rules-index.js',
-  // v16 views + tips (R15–R17, R19; mounted by B4)
+  'stats-model.js', 'session-timer.js', 'component-model.js', 'data-safety.js', 'html-escape.js', 'v16-loader.js', 'v16-rules-loader.js', 'proportion-rules-index.js',
+  // v16 views + tips (R15–R17, R19; mounted by v16-views.js)
   'stats-view.js', 'components-view.js', 'settings-view.js', 'study-cards-view.js', 'tips-data.js', 'tips-model.js', 'weakspot-model.js', 'v16-weakspot.js', 'notes-model.js', 'known-import-model.js', 'study-order-data.js', 'study-order-model.js', 'word-unlock-model.js',
   // glue + v15 UI
   'v15-integration.js', 'v15-ui.js',
-  // B4's v16 theme + views: provided by B4's V16-RC2-ui.patch (listed here so that patch adds no precache lines)
+  // v16 theme + views: provided by V16-RC2-ui.patch (listed here so that patch adds no precache lines)
   'v16-theme.css', 'v16-views.js',
-  // B3's component drawings (~204 KB), lazy-loaded by B4's V16-glyphs-ui.patch; precached so drawings work offline
+  'v16-flags.js', 'phonetic-families.js', 'sound-family.js', 'mixed-review.js',
+  // component drawings (~204 KB), lazy-loaded by V16-glyphs-ui.patch; precached so drawings work offline
   'component-glyphs.js',
-  // B3's nested KanjiVG groups (~283 KB, R22), lazy-loaded with the 'components' group; precached for offline
+  // nested KanjiVG groups (~283 KB, R22), lazy-loaded with the 'components' group; precached for offline
   'nested-groups.js',
   // The N4–N1 context-sentence files are deliberately NOT precached (R11b, large): runtime-cached on first use below.
   'manifest.webmanifest',

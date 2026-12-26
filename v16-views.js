@@ -1,5 +1,5 @@
 /*
- * v16-views.js — Botfour: mounts Botfive's prebuilt views (stats, components, settings, study cards) in one
+ * v16-views.js — mounts prebuilt views (stats, components, settings, study cards) in one
  * overlay (#v16v), opened from the picker menu (V15UI.menuHTML adds the buttons, data-v16view="<name>").
  * The views read storage themselves; the only writes here are the ones the study cards ask for through their
  * events (the cards never write storage). Load after study-cards-view.js and v15-ui.js.
@@ -8,6 +8,8 @@
   'use strict';
   const doc = root.document;
   const store = root.localStorage;
+  /** createElement + property assignment, e.g. mk('button', { textContent: 'Go', className: 'x' }). */
+  const mk = (tag, props) => Object.assign(doc.createElement(tag), props || {});
 
   const TITLES = {
     stats: ['統計', 'Stats'],
@@ -23,7 +25,7 @@
   const kanjiMap = () => (root.KANJI_DATA && root.KANJI_DATA.kanji) || {};
   const pairs = () => (root.CONFUSABLES ? root.CONFUSABLES.pairs : []);
   const LESSON_SIZE = 5;
-  /** The kanji on screen in the lesson (index.html globals D / cur), for the sentence card; else B5 picks a due one. */
+  /** The kanji on screen in the lesson (index.html globals D / cur), for the sentence card; else one due kanji is picked. */
   const lessonKanji = () => {
     try { const k = D[cur] && D[cur].k; return k && kanjiMap()[k] ? k : undefined; } catch (e) { return undefined; }
   };
@@ -34,9 +36,9 @@
   const dismissedLeeches = new Set();   // no V15 write API for "dismiss" yet: hidden for this session only
 
 
-  // ---- Component glyph drawings (B3's component-glyphs.js, loaded on first use: ~200 KB) ----
-  // Decorates B5's ComponentsView tiles/family header and the weak-spot card from outside (MutationObserver),
-  // so B5's view files stay unchanged. Entries flagged check (stroke data in doubt) or without paths keep the text glyph.
+  // ---- Component glyph drawings (component-glyphs.js, loaded on first use: ~200 KB) ----
+  // Decorates ComponentsView tiles/family header and the weak-spot card from outside (MutationObserver),
+  // so view files stay unchanged. Entries flagged check (stroke data in doubt) or without paths keep the text glyph.
   const GLYPH_FILE = 'component-glyphs.js';
   let glyphLoad = null;
   function loadGlyphs() {
@@ -152,7 +154,6 @@
     if (!V || !V.setReadingFont || !V.readingFontSetting || !V.READING_FACES) return null;
     const el = doc.createElement('fieldset');
     el.className = 'v16-font v16-rfont';   // same look as the Kanji font box
-    const mk = (tag, props) => Object.assign(doc.createElement(tag), props || {});
     const legend = mk('legend', { textContent: 'Reading font' });
     const note = mk('p', { textContent: 'The font of the kanji in reading questions. Vary rotates fonts on review kanji so you learn the shapes, not one font. Answers and reviews stay the same.' });
     const mLab = mk('label', { htmlFor: 'v16-rf-mode', textContent: 'Reading font ' });
@@ -202,46 +203,36 @@
   function pretestSection() {
     const V = root.V15;
     if (!V || !V.meaningPretestSetting || !V.setMeaningPretest) return null;
-    const mk = (tag, props) => Object.assign(doc.createElement(tag), props || {});
-    const el = mk('fieldset', { className: 'v16-font v16-ptset' });
-    const box = mk('input', { type: 'checkbox', id: 'v16-pt-on' });
-    box.style.minWidth = box.style.minHeight = '24px';
-    const lab = mk('label', { htmlFor: 'v16-pt-on' });
-    lab.style.minHeight = '44px';
-    lab.append(box, mk('span', { textContent: ' Guess the meaning before new kanji' }));
-    const stats = mk('p', { className: 'v16-pt-stats' });
-    el.append(mk('legend', { textContent: 'Meaning guess' }),
-      mk('p', { textContent: 'Before a new kanji\'s first lesson, guess its meaning from its parts. Just for fun: it is not graded and does not change reviews.' }),
-      lab, stats);
-    function update() {
-      box.checked = V.meaningPretestSetting(store).on;
-      const st = V.pretestStats ? V.pretestStats(store) : null;
-      stats.textContent = st && st.shown ? `Guesses: ${st.right} right of ${st.shown} (${st.skipped} skipped)` : '';
-      stats.style.display = stats.textContent ? '' : 'none';
-    }
-    box.addEventListener('change', () => { V.setMeaningPretest(store, box.checked); update(); });
-    update();
-    return { el, update, unmount() { if (el.parentNode) el.remove(); } };
+    return toggleSection('pt', 'Meaning guess', 'Before a new kanji\'s first lesson, guess its meaning from its parts. Just for fun: it is not graded and does not change reviews.',
+      'Guess the meaning before new kanji', () => V.meaningPretestSetting(store).on, (on) => V.setMeaningPretest(store, on),
+      () => { const st = V.pretestStats ? V.pretestStats(store) : null; return st && st.shown ? `Guesses: ${st.right} right of ${st.shown} (${st.skipped} skipped)` : ''; });
   }
   /** RC17 (R33 hooks 2-4): before a lesson introduces `k`, show the guess card when V15.meaningPretest has one, then
    *  `go`. Off, no pretest, or any failure -> `go` right away (never blocks the lesson). Nothing written while off. */
   // RC17b F3: lesson starts are queued, so a second start while a card is open waits instead of dropping the first.
   let ptQueue = Promise.resolve();
+  /** RC20b: at most this many guess cards before one lesson (the first new kanji in lesson order); the rest are skipped
+   *  silently (no card, no stats). Parts-preview cards are not capped. */
+  const PRETEST_MAX_PER_LESSON = 3;
   function pretestThen(picks, go) {
     const V = root.V15;
     let on = false;
     try { on = !!(V && V.meaningPretest && V.meaningPretestSetting && V.meaningPretestSetting(store).on); } catch (e) { on = false; }
+    try { if (!on) on = previewOn(); } catch (e) { /* stays off */ }   // RC18 (R36 hook 1): the parts preview uses the same queue
     if (!on) { ptQueue = ptQueue.then(() => { try { go(); } catch (e) { /* app error, as before */ } }); return; }
     const ks = [].concat(picks).filter((k) => typeof k === 'string' && k);
     const run = () => new Promise((resolve) => {
       let done = false;
+      let guesses = 0;   // RC20b: guess cards shown in this lesson start
       const finish = () => { if (done) return; done = true; const o = doc.getElementById('v16pt'); if (o) o.remove(); try { go(); } catch (e) { /* app error */ } resolve(); };
       const step = (i) => {   // RC17b F4: one card per new kanji (meaningPretest is null for seen ones), then the lesson
         if (i >= ks.length) return finish();
+        const after = () => previewThen(ks[i], () => step(i + 1), finish);   // RC18 (R36): parts preview after the guess card
         let pt = null;
-        try { pt = V.meaningPretest(store, ks[i]); } catch (e) { return finish(); }
-        if (!pt) return step(i + 1);
-        try { pretestCard(pt, () => step(i + 1)); } catch (e) { finish(); }
+        try { pt = guesses < PRETEST_MAX_PER_LESSON && V.meaningPretest && V.meaningPretestSetting(store).on ? V.meaningPretest(store, ks[i]) : null; } catch (e) { pt = null; }
+        if (!pt) return after();
+        guesses += 1;
+        try { pretestCard(pt, after); } catch (e) { finish(); }
         return undefined;
       };
       const begin = () => { try { step(0); } catch (e) { finish(); } };
@@ -250,8 +241,119 @@
     });
     ptQueue = ptQueue.then(run, run);
   }
+  /** RC20-before-lesson-hook-port: the R33 guess card and the R36 parts card run as one V15UI.beforeLesson hook, so
+   *  both the pick path and the level path (lesson list / "Next") get them. Both off -> next() at once, synchronously.
+   *  next() is called exactly once (pretestThen's finish is guarded); a throw is caught by runBeforeLesson. */
+  function cardsOn() {
+    const V = root.V15;
+    let on = false;
+    try { on = !!(V && V.meaningPretest && V.meaningPretestSetting && V.meaningPretestSetting(store).on); } catch (e) { on = false; }
+    try { if (!on) on = previewOn(); } catch (e) { /* stays off */ }
+    return on;
+  }
+  function beforeLessonCards(ctx, next) {
+    if (!cardsOn() || !ctx || !ctx.kanji || !ctx.kanji.length) { next(); return; }
+    pretestThen(ctx.kanji, next);
+  }
+  (function hookUp(tries) {
+    const U = root.V15UI;
+    if (U && U.beforeLesson && typeof U.beforeLesson.add === 'function') { U.beforeLesson.add(beforeLessonCards); return; }
+    if (tries < 300) setTimeout(() => hookUp(tries + 1), 200);   // v15-ui.js loads after this file
+  }(0));
+  /** RC18-parts-preview-ui (R36 hooks 1-2): one card per lesson kanji listing its parts, their meaning and up to 3 kanji
+   *  the learner already studies with that part ("you know 休, 体 +2 more"). Read-only; default off; textContent only.
+   *  Continue (or Esc, or a tap outside the card) goes on to the next card / the lesson. */
+  function previewOn() {
+    const V = root.V15;
+    return !!(V && V.partsPreview && V.partsPreviewSetting && V.partsPreviewSetting(store).on);
+  }
+  function previewThen(k, next, fail) {
+    let pv = null;
+    try { pv = previewOn() ? root.V15.partsPreview(store, k, { newOnly: true }) : null; } catch (e) { pv = null; }   // RC20: P-R36a, new kanji only
+    if (!pv || !pv.parts || !pv.parts.length) return next();
+    try { previewCard(pv, next); } catch (e) { fail(); }
+    return undefined;
+  }
+  function previewCard(pv, next) {
+    const old = doc.getElementById('v16pt'); if (old) old.remove();
+    const ov = mk('div', { id: 'v16pt', className: 'v16-pt v16-pv' });
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'v16pv-h');
+    Object.assign(ov.style, { position: 'fixed', inset: '0', zIndex: '9000', display: 'flex', alignItems: 'center', justifyContent: 'center',
+      background: 'rgba(0,0,0,.45)', padding: '12px', boxSizing: 'border-box' });
+    const card = mk('div');
+    Object.assign(card.style, { background: 'var(--paper, #faf8f2)', color: 'var(--ink, #23261f)', borderRadius: '14px', padding: '16px',
+      width: 'min(420px, 100%)', maxHeight: '100%', overflow: 'auto', boxSizing: 'border-box', textAlign: 'left', font: '16px var(--ui, sans-serif)' });
+    const h = mk('h2', { id: 'v16pv-h', textContent: 'Parts of this kanji' });
+    Object.assign(h.style, { font: '600 18px var(--ui, sans-serif)', margin: '0 0 4px', color: 'inherit', textAlign: 'center' });
+    const big = mk('div', { textContent: pv.kanji, lang: 'ja' });
+    Object.assign(big.style, { fontSize: '56px', lineHeight: '1.1', margin: '4px 0 8px', fontFamily: 'var(--mincho)', textAlign: 'center' });
+    const list = mk('ul', { className: 'v16-pv-parts' });
+    Object.assign(list.style, { listStyle: 'none', margin: '0', padding: '0' });
+    for (const x of pv.parts) {
+      const li = mk('li', { className: 'v16-pv-part' });
+      Object.assign(li.style, { padding: '6px 0', borderTop: '1px solid currentColor' });
+      const g = mk('span', { textContent: x.component, lang: 'ja' });
+      Object.assign(g.style, { fontSize: '26px', fontFamily: 'var(--mincho)', marginRight: '8px', verticalAlign: 'middle' });
+      li.append(g, mk('span', { textContent: x.meaning || '' }));
+      if (x.known && x.known.length) {
+        const more = x.knownCount > x.known.length ? ` +${x.knownCount - x.known.length} more` : '';
+        const kn = mk('div', { className: 'v16-pv-known' });
+        kn.append(doc.createTextNode('You know '), mk('span', { textContent: x.known.join(', '), lang: 'ja' }), doc.createTextNode(more));
+        li.append(kn);
+      }
+      list.append(li);
+    }
+    const go = mk('button', { type: 'button', textContent: 'Continue', className: 'v16-pv-next' });
+    Object.assign(go.style, { minHeight: '44px', minWidth: '44px', padding: '6px 16px', borderRadius: '10px', border: '2px solid currentColor',
+      background: 'transparent', color: 'inherit', font: 'inherit', cursor: 'pointer', display: 'block', margin: '12px auto 0' });
+    const snd = root.SoundFamily && root.SoundFamily.line(doc, store, pv.kanji);   // sound families (ACQ #1)
+    card.append(h, big, list, ...(snd ? [snd] : []), go);
+    ov.append(card);
+    doc.body.append(ov);
+    const back = doc.activeElement;
+    let closed = false;
+    const close = () => { if (closed) return; closed = true; ov.remove(); if (!doc.getElementById('v16pt') && back && back.isConnected && back.focus) try { back.focus(); } catch (e) { /* gone */ } next(); };
+    go.addEventListener('click', close);
+    ov.addEventListener('click', (e) => { if (e.target === ov) close(); });
+    ov.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') { e.preventDefault(); go.focus(); }
+    });
+    go.focus();
+  }
+  /** Settings checkbox (default off): legend, help text, label; get() -> bool, set(bool); optional note() -> stats line. */
+  function toggleSection(id, legend, help, label, get, set, note) {
+    const el = mk('fieldset', { className: `v16-font v16-${id}set` });
+    const box = mk('input', { type: 'checkbox', id: `v16-${id}-on` });
+    box.style.minWidth = box.style.minHeight = '24px';
+    const lab = mk('label', { htmlFor: box.id });
+    lab.style.minHeight = '44px';
+    lab.append(box, mk('span', { textContent: ` ${label}` }));
+    el.append(mk('legend', { textContent: legend }), mk('p', { textContent: help }), lab);
+    const stats = note && el.appendChild(mk('p', { className: `v16-${id}-stats` }));
+    const update = () => {
+      box.checked = get();
+      if (stats) { stats.textContent = note(); stats.style.display = stats.textContent ? '' : 'none'; }
+    };
+    box.addEventListener('change', () => { set(box.checked); update(); });
+    update();
+    return { el, update, unmount() { if (el.parentNode) el.remove(); } };
+  }
+  /** RC18-parts-preview-ui (R36 hook 3): "Show a new kanji's parts first". */
+  function previewSection() {
+    const V = root.V15;
+    if (!V || !V.partsPreviewSetting || !V.setPartsPreview) return null;
+    return toggleSection('pv', 'Parts preview', 'Lists each part with its meaning and kanji you already study that share it. It does not change grading or reviews.',
+      'Show a new kanji\'s parts before its lesson', () => V.partsPreviewSetting(store).on, (on) => V.setPartsPreview(store, on));
+  }
+  /** on/off features (v16-flags.js): [id, module, legend, help, label]. */
+  const FLAGS = [
+    ['snd', 'SoundFamily', 'Sound hints', 'Shows the reading a kanji shares with others built on the same sound part (青 → セイ in 晴 清 精), only where it holds. It does not change grading or reviews.', 'Show sound hints'],
+    ['mr', 'MixedReview', 'Mixed reviews', 'Reviews alternate look-alike kanji and kanji that share a part or sound, so you have to tell them apart. Same reviews, only the order changes.', 'Mix similar kanji in reviews'],
+  ];
+  const flagSections = () => FLAGS.filter(([, m]) => root[m]).map(([id, m, ...text]) =>
+    toggleSection(id, ...text, () => root.V16Flags.on(store, root[m].KEY), (on) => root.V16Flags.set(store, root[m].KEY, on)));
   function pretestCard(pt, next) {
-    const mk = (tag, props) => Object.assign(doc.createElement(tag), props || {});
     const old = doc.getElementById('v16pt'); if (old) old.remove();
     const ov = mk('div', { id: 'v16pt', className: 'v16-pt' });
     ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'v16pt-h');
@@ -326,13 +428,12 @@
     fs.addEventListener('change', (e) => { if (e.target.name === 'v16font') setFont(e.target.value); });
     el.append(inner, fs);
     const kn = root.V16KnownUI ? root.V16KnownUI.settingsSection() : null;   // RC9-known-import-ui (R26)
-    if (kn) fs.before(kn.el);
     const so = root.V16OrderUI ? root.V16OrderUI.settingsSection() : null;   // RC10-study-order-ui (R27)
-    if (so) fs.before(so.el);
     const rf = readingFontSection();   // RC16-reading-font-ui (R31)
-    if (rf) fs.before(rf.el);
     const pts = pretestSection();   // RC17-meaning-pretest-ui (R33)
-    if (pts) fs.before(pts.el);
+    const pvs = previewSection();   // RC18-parts-preview-ui (R36)
+    const rcs = recapSection();   // RC19-lesson-recap-ui (R35)
+    const flags = flagSections();
     const h = root.SettingsView.mount(inner);
     // RC7-polish: the font choice sits just above About (SettingsView's last section), not below the credits.
     // SettingsView re-renders its box with innerHTML, so put it back after each render. settings-view.js is not edited.
@@ -340,16 +441,14 @@
       const about = inner.querySelector('section[aria-labelledby="st-h-about"]');
       if (about && fs.nextElementSibling !== about) about.before(fs);
       else if (!about && fs.parentNode !== el) el.append(fs);
-      if (pts && pts.el.nextElementSibling !== fs) fs.before(pts.el);
-      if (rf && rf.el.nextElementSibling !== (pts ? pts.el : fs)) (pts ? pts.el : fs).before(rf.el);
-      if (so && so.el.nextElementSibling !== (rf ? rf.el : pts ? pts.el : fs)) (rf ? rf.el : pts ? pts.el : fs).before(so.el);
-      if (kn && kn.el.nextElementSibling !== (so ? so.el : fs)) (so ? so.el : fs).before(kn.el);
+      // The learning settings, in this order, right above the font choice (parts preview and flags on top).
+      [pvs, ...flags, kn, so, rf, pts, rcs].filter(Boolean).reduceRight((next, x) => { if (x.el.nextElementSibling !== next) next.before(x.el); return x.el; }, fs);
     };
     place();
     const mo = root.MutationObserver ? new root.MutationObserver(place) : null;
     if (mo) mo.observe(inner, { childList: true });
-    return { update() { const v = fontPref(); for (const r of fs.querySelectorAll('input')) r.checked = r.value === v; if (h && h.update) h.update(); if (kn) kn.update(); if (so) so.update(); if (rf) rf.update(); if (pts) pts.update(); place(); },
-             unmount() { if (mo) mo.disconnect(); if (kn) kn.unmount(); if (so) so.unmount(); if (rf) rf.unmount(); if (pts) pts.unmount(); if (fs.parentNode) fs.remove(); if (h && h.unmount) h.unmount(); } };
+    return { update() { const v = fontPref(); for (const r of fs.querySelectorAll('input')) r.checked = r.value === v; if (h && h.update) h.update(); if (kn) kn.update(); if (so) so.update(); if (rf) rf.update(); if (pts) pts.update(); if (rcs) rcs.update(); flags.forEach((f) => f.update()); place(); },
+             unmount() { if (mo) mo.disconnect(); if (kn) kn.unmount(); if (so) so.unmount(); if (rf) rf.unmount(); if (pts) pts.unmount(); if (rcs) rcs.unmount(); flags.forEach((f) => f.unmount()); if (fs.parentNode) fs.remove(); if (h && h.unmount) h.unmount(); } };
   }
 
   /** One container per view, kept mounted between visits (update() refreshes it). */
@@ -450,7 +549,95 @@
   }
 
   function startKanji(picks) {
-    if (picks && picks.length) pretestThen(picks, () => root.V15UI.startKanjiLesson(picks));   // RC17 (R33 hook 2); RC17b: each new kanji
+    // RC20: the guess / parts cards now run from the shared V15UI.beforeLesson hook (P-R36b), not from here (no double card).
+    if (picks && picks.length) { recapArm(picks); root.V15UI.startKanjiLesson(picks); }   // RC19-on-rc20 (R35): arm the recap; cards run in the before-lesson hook
+  }
+  /** RC19-lesson-recap-ui (R35 hooks 1-2): when a lesson started here ends (v16:lesson-complete while the page is still on
+   *  that v16:pick lesson), an ungraded "which kanji means ...?" round over its kanji. Off / null -> nothing happens.
+   *  Choices, Skip (or Esc); right/wrong shown briefly; no scores, ranks or reviews change. textContent only. */
+  let recapPicks = null;
+  function recapArm(picks) { recapPicks = picks.slice(); }
+  function recapLessonId() { try { return typeof curSet !== 'undefined' && curSet ? curSet.id : null; } catch (e) { return null; } }
+  root.addEventListener('v16:lesson-complete', () => {
+    const picks = recapPicks;
+    if (!picks || recapLessonId() !== `v16:pick:${picks.join('')}`) return;
+    recapPicks = null;
+    let rc = null;
+    try { rc = root.V15 && root.V15.lessonRecap ? root.V15.lessonRecap(store, picks) : null; } catch (e) { rc = null; }
+    if (!rc || !rc.items || !rc.items.length) return;
+    setTimeout(() => { try { recapRun(rc.items); } catch (e) { const o = doc.getElementById('v16rc'); if (o) o.remove(); } }, 400);
+  });
+  function recapRun(items) {
+    const old = doc.getElementById('v16rc'); if (old) old.remove();
+    const back = doc.activeElement;
+    const ov = mk('div', { id: 'v16rc', className: 'v16-rc' });
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'v16rc-h');
+    Object.assign(ov.style, { position: 'fixed', inset: '0', zIndex: '9000', display: 'flex', alignItems: 'center', justifyContent: 'center',
+      background: 'rgba(0,0,0,.45)', padding: '12px', boxSizing: 'border-box' });
+    const card = mk('div');
+    Object.assign(card.style, { background: 'var(--paper, #faf8f2)', color: 'var(--ink, #23261f)', borderRadius: '14px', padding: '16px',
+      width: 'min(420px, 100%)', maxHeight: '100%', overflow: 'auto', boxSizing: 'border-box', textAlign: 'center', font: '16px var(--ui, sans-serif)' });
+    ov.append(card);
+    doc.body.append(ov);
+    let i = 0, closed = false, busy = false;
+    const close = () => {
+      if (closed) return; closed = true; ov.remove();
+      if (back && back.isConnected && back.focus) try { back.focus(); } catch (e) { /* gone */ }
+    };
+    const show = () => {
+      if (i >= items.length) return close();
+      const it = items[i];
+      busy = false;
+      card.textContent = '';
+      const h = mk('h2', { id: 'v16rc-h', textContent: `Quick recap ${i + 1} of ${items.length}` });
+      Object.assign(h.style, { font: '600 18px var(--ui, sans-serif)', margin: '0 0 6px', color: 'inherit' });
+      const q = mk('p', { className: 'v16-rc-q' });
+      q.append(doc.createTextNode('Which kanji means '), mk('b', { textContent: it.meaning }), doc.createTextNode('?'));
+      const grid = mk('div', { className: 'v16-rc-grid' });
+      Object.assign(grid.style, { display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px', margin: '10px 0' });
+      const fb = mk('p', { className: 'v16-rc-fb', textContent: '' });
+      fb.setAttribute('aria-live', 'polite');
+      Object.assign(fb.style, { minHeight: '1.4em', margin: '4px 0' });
+      const btn = (cls) => { const b = mk('button', { type: 'button', className: cls });
+        Object.assign(b.style, { minHeight: '44px', minWidth: '44px', borderRadius: '10px', border: '2px solid currentColor',
+          background: 'transparent', color: 'inherit', font: 'inherit', cursor: 'pointer' }); return b; };
+      const choices = it.choices.map((c) => { const b = btn('v16-rc-ch'); b.textContent = c; b.lang = 'ja';
+        Object.assign(b.style, { fontSize: '30px', fontFamily: 'var(--mincho)', padding: '4px 0' }); return b; });
+      const skip = btn('v16-rc-skip'); skip.textContent = 'Skip'; Object.assign(skip.style, { padding: '6px 16px', marginTop: '6px' });
+      const answer = (c) => {
+        if (busy) return; busy = true;
+        let r = null;
+        try { r = root.V15.recordRecapAnswer(store, it, c); } catch (e) { r = null; }
+        if (c === null) { i += 1; return show(); }
+        const ok = r ? r.correct : c === it.answer;
+        fb.textContent = ok ? 'Right!' : `It was ${it.answer}`;
+        choices.forEach((b) => { if (b.textContent === it.answer) b.style.borderWidth = '4px'; b.disabled = true; });
+        setTimeout(() => { if (!closed) { i += 1; show(); } }, 900);
+        return undefined;
+      };
+      choices.forEach((b) => { b.addEventListener('click', () => answer(b.textContent)); grid.append(b); });
+      skip.addEventListener('click', () => answer(null));
+      card.append(h, q, grid, fb, skip);
+      (choices[0] || skip).focus();
+    };
+    ov.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); const s = card.querySelector('.v16-rc-skip'); if (s && !busy) s.click(); return; }
+      if (e.key === 'Tab') {   // focus stays in the card
+        const f = [...card.querySelectorAll('button:not([disabled])')];
+        if (!f.length) { e.preventDefault(); return; }
+        const at = f.indexOf(doc.activeElement);
+        if (e.shiftKey && at <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && at === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    show();
+  }
+  /** RC19-lesson-recap-ui (R35 hook 3): "Quick recap after a lesson" checkbox (default off), next to the R33 toggle. */
+  function recapSection() {
+    const V = root.V15;
+    if (!V || !V.lessonRecapSetting || !V.setLessonRecap) return null;
+    return toggleSection('rc', 'Lesson recap', 'After a lesson, pick each kanji from its meaning. It is not graded and does not change reviews.',
+      'Quick recap after a new-kanji lesson', () => V.lessonRecapSetting(store).on, (on) => V.setLessonRecap(store, on),
+      () => { const st = V.recapStats ? V.recapStats(store) : null; return st && st.shown ? `Recap: ${st.right} right of ${st.shown} (${st.skipped} skipped)` : ''; });
   }
 
   // ------------------------------------------------------------------ new kanji (V15.pickNewLesson)
@@ -475,7 +662,7 @@
     const ord = root.V16OrderUI && result.order && result.order !== 'app' ? root.V16OrderUI.label(result.order) : '';   // R27 hook 4
     if (ord && result.picks.length) why = why ? `${why} Order: ${ord}.` : `Order: ${ord}.`;
     if (result.picks.length) startKanji(result.picks);
-    if (why || !result.picks.length) root.V15UI.toast(why || 'No new kanji left on this tab.');
+    if (why || !result.picks.length) root.V15UI.toast(why || 'No new kanji left on this tab — try another level.');
   }
 
   /** The planned order for the default picker: the kanji of the current tab's lessons, in lesson order. */
@@ -510,7 +697,7 @@
 
   // ------------------------------------------------------------------ R19 tips and what's new
 
-  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const esc = root.HtmlEscape.esc;
 
   /** Shows the first unshown shipped tip for this event once (TipsModel only returns shipped tips). */
   function showTip(event) {
@@ -718,7 +905,7 @@
       el = doc.createElement('div');
       el.id = 'v16prompt';
       el.setAttribute('role', 'status');
-      el.innerHTML = '<div class="v16p-text"></div><button type="button" class="v16p-replay" aria-label="Replay this stroke"><span aria-hidden="true">▶</span><span class="v16p-rl"> Replay stroke</span></button>';
+      el.innerHTML = '<div class="v16p-text"></div><button type="button" class="v16p-replay" aria-label="Replay stroke"><span aria-hidden="true">▶</span><span class="v16p-rl"> Replay stroke</span></button>';
       el.querySelector('button').addEventListener('click', replayStroke);
       // RC7 (research backlog #7 "plus audio"): hear the example word's reading. The reading is already printed in the
       // bar, so this adds no answer the learner can't see; it never touches grading.
@@ -853,12 +1040,12 @@
   root.addEventListener('resize', () => placeRulesError(true));
 
   // Merge into any existing V16Views (R20 defines V16Views.load before this file runs); descriptors keep the `current` getter live.
-  const api = { esc, canSpeak, say: sayText, rejectMessage, rejectText, REJECT_TEXT, updatePrompt, replayStroke, showTip, backupCheck, newLesson, familyLesson, explainPick, plannedKanji, open, close, get current() { return current; } };
+  const api = { canSpeak, say: sayText, rejectMessage, rejectText, REJECT_TEXT, updatePrompt, replayStroke, showTip, backupCheck, newLesson, familyLesson, explainPick, plannedKanji, open, close, get current() { return current; } };
   root.V16Views = Object.defineProperties(root.V16Views || {}, Object.getOwnPropertyDescriptors(api));
 })(window);
 
 /*
- * RC8-miss-nudge (B4): visual-only feedback after an early miss. For misses 1 to MISSES_FOR_HINT-1 on a stroke,
+ * RC8-miss-nudge: visual-only feedback after an early miss. For misses 1 to MISSES_FOR_HINT-1 on a stroke,
  * the expected start point blinks and a small arrow shows the direction for 1.6 s. There is no text, and it does
  * not count as a hint: grading, hint counts and the trace guide (shown on the MISSES_FOR_HINT-th miss) are unchanged.
  * Backlog #6 (fading scaffolds: a small cue first, the full trace only later).
@@ -916,7 +1103,7 @@
 })(window);
 
 /*
- * RC8-weakspot-ui (B4): the UI for Botfive's R24 weak-spot diagnosis (R24-weakspot-hooks.md). It reads window.V16WeakSpot
+ * RC8-weakspot-ui: the UI for R24 weak-spot diagnosis (R24-weakspot-hooks.md). It reads window.V16WeakSpot
  * (spots, practiceSet) and never writes v16:weakspot. The study view gets a "Weak spots" card (up to 3 spots, with
  * misses/attempts and an example kanji) and a Practise button that walks practiceSet() in an unscored overlay through
  * KanjiWriting.startComponentWrite: a component step writes that part, and a kanji step writes each part of the kanji
@@ -925,7 +1112,7 @@
 (function (root) {
   'use strict';
   const doc = root.document;
-  const esc = (t) => root.V16Views.esc(t);   // RC14b: one escaper (first IIFE)
+  const esc = root.HtmlEscape.esc;
   const api = () => root.V16WeakSpot || null;
   function loaded() {
     if (api()) return Promise.resolve(api());
@@ -1029,7 +1216,7 @@
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /**
- * RC8-notes-ui (B4): the UI for Botfive's R25 personal stories (R25-notes-hooks.md). The study view gets a "Your story"
+ * RC8-notes-ui: the UI for R25 personal stories (R25-notes-hooks.md). The study view gets a "Your story"
  * card for the kanji on screen: the learner's own one-line note, an Edit/Add button and a single-line editor
  * (maxlength V16Notes.MAX_LEN, counted in code points; placeholder and "Use suggestion" from draftFor). It saves on
  * Enter or blur, and Escape cancels. Notes are plain text: everything goes in through textContent/value, never innerHTML.
@@ -1142,7 +1329,7 @@
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /**
- * RC9-known-import-ui (B4): the UI for Botfive's R26 "I already know some kanji" import (R26-known-import-hooks.md).
+ * RC9-known-import-ui: the UI for R26 "I already know some kanji" import (R26-known-import-hooks.md).
  * A dialog with a textarea (and a text-file picker) for a paste from WaniKani, Anki or any list. It shows a live preview
  * (V16KnownImport.preview: nothing saved), then a confirm button "Mark N as known" (disabled at 0) that calls apply(),
  * then "Marked N as known · Undo". Settings gets an entry plus the last import date with Undo until undone; the
@@ -1184,7 +1371,7 @@
     ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'v16kn-h');
     const box = el('div', 'v16kn-in');
     const h = el('h2', null, 'I already know some kanji'); h.id = 'v16kn-h'; h.tabIndex = -1;
-    const hint = el('p', 'v16kn-hint', 'Paste kanji from WaniKani, Anki or any list. Other text is ignored.');
+    const hint = el('p', 'v16kn-hint', 'Paste any text or list with kanji you already know. Other text is ignored.');
     const lab = el('label', 'v16kn-l'); lab.appendChild(el('span', 'v16nt-sr', 'Kanji you know'));
     const ta = el('textarea', 'v16kn-ta'); ta.rows = 4; ta.spellcheck = false; ta.setAttribute('autocomplete', 'off');
     lab.appendChild(ta);
@@ -1256,7 +1443,7 @@
     if (!root.V16Lazy) return null;
     const sec = el('section', 'v16kn-set'); sec.setAttribute('aria-labelledby', 'v16kn-sh');
     const h = el('h3', null, 'I already know some kanji'); h.id = 'v16kn-sh';
-    const p = el('p', 'v16kn-sp', 'Mark kanji you learned elsewhere (WaniKani, Anki, a list) as known.');
+    const p = el('p', 'v16kn-sp', 'Mark the kanji you already know so lessons treat them as known.');
     const ob = btn('v16kn-open', 'Import known kanji');
     const last = el('p', 'v16kn-last'); const ub = btn('v16kn-sundo', 'Undo import'); ub.hidden = true;
     const row = el('div', 'v16kn-b2'); row.append(last, ub);
@@ -1278,7 +1465,7 @@
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /**
- * RC10-study-order-ui (B4): Settings → "Order of new kanji" for Botfive's R27 (R27-study-order-hooks.md). Radio rows
+ * RC10-study-order-ui: Settings → "Order of new kanji" for R27 (R27-study-order-hooks.md). Radio rows
  * (app, frequency, grade, strokes, custom) save at once through V16StudyOrder.set; "My own list" opens a textarea with a
  * live customSummary preview (nothing saved) and a Save button (disabled when none of it is in the app). Pasted text is
  * untrusted: it only goes to customSummary/set and is shown through textContent (never innerHTML).
@@ -1310,7 +1497,7 @@
     }
     const help = el('p', 'v16so-help', 'Parts are still taught before the kanji that use them.');
     const cu = el('div', 'v16so-cu'); cu.hidden = true;
-    const cl = el('label', 'v16so-cl'); cl.appendChild(el('span', null, "Paste your course's kanji in order (RTK, WaniKani, Genki…)"));
+    const cl = el('label', 'v16so-cl'); cl.appendChild(el('span', null, "Paste kanji in the order you want to learn them"));
     const ta = el('textarea', 'v16so-ta'); ta.rows = 4; ta.spellcheck = false; ta.setAttribute('autocomplete', 'off'); cl.appendChild(ta);
     const sum = el('p', 'v16so-sum'); sum.setAttribute('aria-live', 'polite');
     const first = el('p', 'v16so-first'); first.lang = 'ja';
@@ -1318,7 +1505,7 @@
     const msg = el('p', 'v16so-msg'); msg.setAttribute('aria-live', 'polite');
     cu.append(cl, sum, first, save, msg);
     sec.append(h, fs, help, cu);
-    const cur = () => { const A = api(); try { if (A) return A.get(); } catch (e) { /* */ } try { return root.V15.studyOrderSetting(root.localStorage); } catch (e) { return { order: 'app' }; } };
+    const cur = () => { const A = api(); try { if (A) return A.get(); } catch (e) { /* fall back to the stored setting */ } try { return root.V15.studyOrderSetting(root.localStorage); } catch (e) { return { order: 'app' }; } };
     const render = () => {
       const A = api(); if (!A) return;
       if (A.MAX_INPUT) ta.maxLength = A.MAX_INPUT;
@@ -1366,7 +1553,7 @@
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /**
- * RC11-word-unlock-ui (B4): the UI for Botfive's R28 "words you can read" (R28-word-unlock-hooks.md). Display only.
+ * RC11-word-unlock-ui: the UI for R28 "words you can read" (R28-word-unlock-hooks.md). Display only.
  * - Menu "Words you can read" (V15UI.menuHTML) with a badge of new readable words since the list was last opened.
  * - The view: "You can read N of T words", up to 3 "Learn next" kanji (+count, sample words, a Learn button that
  *   starts the usual lesson for that kanji), then the readable words, 60 at a time with "Show more".
@@ -1487,7 +1674,7 @@
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /**
- * RC12-readable-sentences-ui (B4): Market research backlog #10, "mini graded reading … only known kanji, with TTS".
+ * RC12-readable-sentences-ui: Market research backlog #10, "mini graded reading … only known kanji, with TTS".
  * A "Sentences you can read" section in the Words view: R11's Tatoeba example sentences (the levels already loaded,
  * via the deferred 'sentences' group) in which EVERY kanji is known (rank > 0, V15.loadRanks, the same test as R28).
  * Shortest first, 5 at a time; each with Read aloud (ja voice, when speech is available), an English toggle and
@@ -1498,7 +1685,7 @@
   'use strict';
   const doc = root.document;
   const PAGE = 5;
-  const isKanji = (ch) => /[\u3400-\u4dbf\u4e00-\u9fff々]/.test(ch);
+  const isKanji = (ch) => root.SentencesModel.isKanji(ch);
   function el(tag, cls, text) { const e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function loaded() {
     if (root.SentencesModel && root.CONTEXT_SENTENCES) return Promise.resolve(true);
@@ -1607,7 +1794,7 @@
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /*
- * RC13-lookalike-pairs-ui (B4, MARKET_RESEARCH #8 on-demand half): "Look-alikes to tell apart" in the Words view.
+ * RC13-lookalike-pairs-ui (MARKET_RESEARCH #8 on-demand half): "Look-alikes to tell apart" in the Words view.
  * Kanji look-alike pairs from confusables.js (kind 'lookalike', not acceptEither, both kanji in the practice
  * catalog) where at least one is known (rank > 0). Both known first, then by the known one's rank order.
  * Each pair shows the two glyphs side by side, the distinguishing note, and "Practise both", which opens Practice
@@ -1692,7 +1879,7 @@
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /*
- * RC14-stroke-tint-ui (B4): after a writing attempt, a small "How each stroke went" card lists every stroke as a chip
+ * RC14-stroke-tint-ui: after a writing attempt, a small "How each stroke went" card lists every stroke as a chip
  * (✓ solid ok / ✗ dashed miss / ! dotted near-miss) and every part (box.k.parts, from/to 0-based) the same way, plus a
  * plain-text summary in an aria-live region. Display only: it reads the verdicts the app already passes to
  * V15UI.onReject / onWrongKanji / onCelebrate, keeps them in memory (WeakMap per box) and never writes storage,

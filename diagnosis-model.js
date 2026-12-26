@@ -2,7 +2,7 @@
  * diagnosis-model.js — component-level writing diagnosis (v16 lane item R10, MARKET_RESEARCH.md gap #2 / row 9).
  * Pure: no DOM, no storage. Exposes window.DiagnosisModel; also CommonJS for tests.
  *
- * What it does: the stroke checker (index.html checkStroke / KanjiWriting.checkStrokes; Botthree's lane, NOT edited
+ * What it does: the stroke checker (index.html checkStroke / KanjiWriting.checkStrokes; lane, NOT edited
  * here) judges each stroke. This module maps every stroke index onto the kanji's components using the data's
  * `parts[{g, from, to}]` (inclusive, 0-based stroke ranges from KanjiVG top-level components, SCHEMA.md), so a result
  * reads like "the 言 side is fine, the 寺 part fails stroke 4". It keeps decaying per-component error scores and
@@ -17,7 +17,7 @@
  *   glue (V15.diagnoseWriting / diagnosisPractice / noteDiagnosisPractised): nothing called it, and R24 weak-spot
  *   (v16-weakspot.js) is the live record of weak parts. diagnose / record / practicePlan stay as tested pure functions.
  *
- * ---- UI hooks for Botfour ----
+ * ---- UI hooks ----
  *   diagnosis.highlight = [{g, kanjiStrokes:[0-based], status:'ok'|'fail'|'unwritten'}] → tint each component's
  *     strokes (e.g. fail = red outline) on the kanji just written.
  *   diagnosis.message   = 'Weak spot: 寺, stroke 4' (or null when every component was fine). Plain text, safe to show.
@@ -25,7 +25,7 @@
  *   weakComponents(state, now) → [{g, score, worstStroke, kanji}] for a "weak spots" panel; message() for each.
  *   Event 'v16:diagnosis' {kanji, weak:[g…], message} fires from the glue after each diagnosis.
  *
- * ---- v16 R22: nested groups (B3's nested-groups.js, window.KANJI_GROUPS[k] = [{g, from, to, depth}]) ----
+ * ---- v16 R22: nested groups (nested-groups.js, window.KANJI_GROUPS[k] = [{g, from, to, depth}]) ----
  *   diagnose(entry, results, groups) also judges each nested group (e.g. 舌 inside 話's 舌 part) the same way and
  *   returns them as diagnosis.nested = [{g, depth, status, failedStrokes, kinds, kanjiStrokes}] plus
  *   diagnosis.weakNested = [g…]. record() scores them like components, so a weak nested group shows up in

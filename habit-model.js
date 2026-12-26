@@ -8,7 +8,7 @@
  *   - the goal counts scored retrievals (answers from memory: a reading answered or a kanji written), because
  *     testing beats restudy (Roediger & Karpicke 2006). Retries (#9) and contrast items (#6) are not counted —
  *     the caller only records PracticeModel.isScored(item) answers;
- *   - a missed day uses a streak freeze instead of wiping the streak (grace). Policy (Botfive, for Botty to
+ *   - a missed day uses a streak freeze instead of wiping the streak (grace). Policy (to
  *     confirm): a new learner starts with 1 freeze, earns 1 per 7-day streak milestone, holds at most 2.
  *
  * Day boundaries: local calendar days. tzOffsetMin = minutes EAST of UTC (Asia/Tokyo = 540). Default = the

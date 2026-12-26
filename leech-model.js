@@ -24,11 +24,11 @@
  *   sanitizeState(x) / emptyState()
  *
  * Integration:
- *  - Botty (glue, v16int): storage key `leech`. After each FSRS grade (gradeKey/onReviewDone) call update with
+ *  - Glue: storage key `leech`. After each FSRS grade (gradeKey/onReviewDone) call update with
  *    the new card; on newlyFlagged dispatch `v16:leech` {kanji, lapses}. Build the re-study queue with
  *    restudyPlan(k, k2 => GatingModel.componentsOf(k2, DATA.kanji)); call completeRestudy when its last
  *    (scored) step is done.
- *  - Botfour (UI): a "Needs a fresh look" card on home listing pending(state); toast on `v16:leech`
+ *  - UI: a "Needs a fresh look" card on home listing pending(state); toast on `v16:leech`
  *    ("休 keeps slipping — let's rebuild it from its parts"). Component steps reuse the part-writing box.
  */
 (function (root, factory) {

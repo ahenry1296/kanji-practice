@@ -17,7 +17,7 @@
     SchedulerModel: require('./scheduler-model.js'),
     GatingModel: require('./gating-model.js'),
     HabitModel: require('./habit-model.js'),
-    // v16 R5–R8 (Botfive): partial credit, fading scaffolds, contrast drills, leeches
+    // v16 R5–R8: partial credit, fading scaffolds, contrast drills, leeches
     PartialCredit: require('./partial-credit.js'),
     FadingScaffolds: require('./fading-scaffolds.js'),
     ContrastModel: require('./contrast-model.js'),
@@ -30,6 +30,7 @@
     SessionTimer: require('./session-timer.js'),   // v16 R13 active study time
     ComponentModel: require('./component-model.js'), // v16 R14 component families
     DataSafety: require('./data-safety.js'),         // v16 R18 safe writes, persistence, backup mirror
+    V16Flags: require('./v16-flags.js'),             // on/off settings (R29/R33/R35/R36)
   } : root;
   const api = factory(g, root);
   if (isNode) module.exports = api;
@@ -49,7 +50,7 @@
     if (root && root.V16Lazy) root.V16Lazy.load(group).catch(() => {});
     return false;
   }
-  /** Throw a clear error for sync APIs that views call: B4 should mount through V16Views.load(...). */
+  /** Throw a clear error for sync APIs that views call: views should mount through V16Views.load(...). */
   function needLazy(name, group) {
     if (!lazyReady(name, group)) throw new Error(name + ' not loaded yet: use V16Views.load(...) or V16Lazy.load(\'' + group + '\') first');
   }
@@ -166,7 +167,7 @@
    * v16 R5/R7 (optional opts, older callers unchanged):
    *   opts.answer + opts.accepted (typed kana + accepted readings): a wrong answer is first graded with
    *     PartialCredit.grade; verdict 'near' → FSRS 'hard' (no lapse, no rank drop) and the result carries
-   *     `partial` (segments/reasons for Botfour's "Almost: long vowel" line).
+   *     `partial` (segments/reasons for "Almost: long vowel" line).
    *   opts.pairs / opts.kanjiMap: a real miss is checked for a look-alike reading mix-up (recordConfusion,
    *     weight 0.5; the miss itself is the only 'again'). The result carries `confusion` when found.
    */
@@ -553,7 +554,7 @@
     needLazy('StatsModel', 'stats');   // R20
     const now = opts.now || Date.now();
     const sched = readSched(storage);
-    const hs = (() => { try { return g.HabitModel.sanitize(JSON.parse(safeGet(storage, HABIT_KEY))); } catch (_) { return g.HabitModel.newState(); } })();
+    const hs = loadHabit(storage);
     const cards = sched ? sched.cards : {};
     const recs = readAllRecs(storage);
     const due = g.StatsModel.forecast(cards, recs, now, Number.isFinite(opts.tzOffsetMin) ? opts.tzOffsetMin : -new Date(now).getTimezoneOffset(), 1)[0].due;
@@ -613,9 +614,9 @@
     return { timer, flush, stop };
   }
 
-  // ---- v16 R22: B3's nested groups, limited to glyphs the app can draw on their own ----
+  // ---- v16 R22: nested groups, limited to glyphs the app can draw on their own ----
   // 140 of the group glyphs in nested-groups.js (252 of 4036 groups, e.g. 咅 in 倍) are neither app kanji nor
-  // drawable COMPONENT_GLYPHS entries, so a family tile or a practice step for them would have no drawing. Until B3
+  // drawable COMPONENT_GLYPHS entries, so a family tile or a practice step for them would have no drawing. Until the data
   // adds drawings for them they are left out here (families and diagnosis both use this filtered copy).
   let drawableMemo = { src: null, cat: null, glyphs: null, out: null };
   /**
@@ -632,7 +633,7 @@
     const m = drawableMemo;
     if (m.src === src && m.cat === cat && m.glyphs === gl) return m.out;
     // A glyph is drawable only with drawable === true, no open check, and real paths: the same test v16-views
-    // uses before it draws. B3 marks glyphs whose parents disagree on stroke shape drawable:false (a86b1a1).
+    // uses before it draws. The data marks glyphs whose parents disagree on stroke shape drawable:false (a86b1a1).
     const drawn = (e) => !!e && e.drawable === true && !e.check && Array.isArray(e.paths) && e.paths.length > 0;
     const ok = (g) => !!cat[g] || drawn(gl[g]);
     const out = {};
@@ -648,7 +649,7 @@
     return { catalog: catalog || (root && root.PRACTICE_CATALOG) || null,
              kanjiMap: kanjiMap || (root && root.KANJI_DATA && root.KANJI_DATA.kanji) || null,
              freqRank, cards: sched ? sched.cards : {}, recs: readAllRecs(storage),
-             // R22: B3's nested groups and drawing keywords, when their lazy files have loaded (else ignored)
+             // R22: nested groups and drawing keywords, when their lazy files have loaded (else ignored)
              groups: drawableGroups({ catalog }),
              glyphs: (root && root.COMPONENT_GLYPHS && root.COMPONENT_GLYPHS.glyphs) || null };
   }
@@ -714,48 +715,9 @@
   }
 
   /**
-   * "Continue anyway": start a gated kanji now. Stored per kanji (idempotent); the components keep their own ranks
-   * and are still offered first elsewhere. on=false removes it.
-   * @returns {string[]} the override list after the change
-   */
-  function overrideGate(storage, kanji, on = true) {
-    const list = gateOverrides(storage).filter((k) => k !== kanji);
-    if (on) list.push(kanji);
-    try { safeSet(storage, GATE_OVERRIDE_KEY, JSON.stringify(list)); } catch (_) { /* quota: override for this call only */ }
-    return list;
-  }
-
-  /**
-   * Gate state for the "Learn X first / continue anyway" prompt.
-   * @returns {{blockers: string[], overridden: boolean, unlocked: boolean}} blockers ignore the override
-   */
-  function gateStatus(storage, kanji, kanjiMap, opts = {}) {
-    const blockers = gateBlockers(storage, kanji, kanjiMap, Object.assign({}, opts, { ignoreOverride: true }));
-    const overridden = gateOverridden(storage, kanji);
-    return { blockers, overridden, unlocked: blockers.length === 0 || overridden };
-  }
-
-  /**
-   * v16 #6: mixed review set for the due kanji (#2 dueList, review phase, kanji keys only) with confusables.js
-   * look-alikes. A not-due partner may join unscored only when studied (rank > 0) and not in learning.
-   * @param {Storage} storage
-   * @param {{pairs: object[], now?: number, seed?: number, maxItems?: number, limit?: number}} opts
-   *   pairs = window.CONFUSABLES.pairs; limit = most overdue due kanji taken (default all)
-   * @returns {{queue, pairShare, pairShareMet, pairs}} (PracticeModel.mixedReview)
-   */
-  function mixedReviewQueue(storage, { pairs = [], now = Date.now(), seed = 1, maxItems, limit } = {}) {
-    const due = dueList(storage, now).filter((d) => d.phase === 'review' && !d.key.startsWith('w:')).map((d) => d.key);
-    const list = limit ? due.slice(0, limit) : due;
-    const state = loadRanks(storage);
-    const canPartner = (k) => RM.getKanji(state, k).rank > 0 && !g.SchedulerModel.isLearning(readRec(storage, k));
-    const opts = Object.assign({ pairs, canPartner, seed }, maxItems ? { maxItems } : {});
-    return g.PracticeModel.mixedReview(state, list, opts);
-  }
-
-  /**
    * v16 R30: a level check interleaved instead of blocked (LevelCheckModel.interleave): look-alikes back to back,
    * kanji sharing a component next to each other, reading/writing alternating. Order only; grading unchanged.
-   * Hook (Botfour, v15-ui.js checkStart): lc.items = V15.levelCheckOrder(LC.selectKanji(...), { pairs:
+   * Hook (v15-ui.js checkStart): lc.items = V15.levelCheckOrder(LC.selectKanji(...), { pairs:
    * (window.CONFUSABLES || {}).pairs, kanjiMap }). Without kanjiMap only look-alikes and kinds are used.
    */
   function levelCheckOrder(items, { pairs = [], kanjiMap = null } = {}) {
@@ -802,7 +764,7 @@
    */
   function recordReview(storage, now = Date.now(), { count = 1, tzOffsetMin } = {}) {
     // v16 R3: a review while on vacation ends the pause first (dates shifted, streak kept), then counts normally.
-    // UI hook (Botfour): listen for `v16:vacation-off` (detail {days, shifted}) → toast "Vacation mode is off".
+    // UI hook: listen for `v16:vacation-off` (detail {days, shifted}) → toast "Vacation mode is off".
     let vacationEnded = null;
     if (vacationStatus(storage, now).active) {
       vacationEnded = endVacation(storage, now, { tzOffsetMin });
@@ -824,18 +786,12 @@
     return st;
   }
 
-  /** v16 #7: grant one streak freeze (max HabitModel.MAX_FREEZES); returns the status. */
-  function addStreakFreeze(storage, now = Date.now(), { tzOffsetMin } = {}) {
-    const s = g.HabitModel.addFreeze(loadHabit(storage));
-    saveHabit(storage, s);
-    return g.HabitModel.status(s, now, dueCounts(storage, now), { tzOffsetMin });
-  }
 
-  /* ==================== v16 R5–R8 glue (Botfive) ====================
+  /* ==================== v16 R5–R8 glue ====================
    * Storage keys: `contrast` (ContrastModel state), `leech` (LeechModel state). Events on window:
    *   v16:contrast {target, lookalike, kind, weight}  — a look-alike mix-up was recorded ("Mixed up with 末" chip)
    *   v16:leech    {kanji, lapses}                    — a kanji was newly flagged as a leech (toast + home card)
-   * UI hooks for Botfour: scaffoldFor (writing guides), foldContrasts (call after each answer in an open review),
+   * UI hooks: scaffoldFor (writing guides), foldContrasts (call after each answer in an open review),
    * lessonPick (wrap the new-lesson picker), leechList / leechRestudy / completeLeechRestudy (home card).
    */
   const CONTRAST_KEY = 'contrast';
@@ -997,7 +953,7 @@
 
   /**
    * R6: writing-guide level for a kanji and its components, from FSRS stability, rank and the last grade.
-   * Botfour: level 0 → dots ('step'), 1 → first stroke only, 2 → blank; showPartKeywords for the equation.
+   * level 0 → dots ('step'), 1 → first stroke only, 2 → blank; showPartKeywords for the equation.
    * @returns {{kanji, parts, showPartKeywords}} (FadingScaffolds.forKanji)
    */
   function scaffoldFor(storage, kanji, kanjiMap = {}) {
@@ -1026,7 +982,7 @@
   }
 
   /**
-   * v16 R29 homophone spacing (Botfive; design kanji-team/R29-homophone-spacing.md). Kanji sharing a reading with
+   * v16 R29 homophone spacing . Kanji sharing a reading with
    * one introduced in the previous lesson(s) wait for a later lesson, so homophones are not introduced back to back
    * (in-lesson separation already existed in lessonPick). "Previous lesson(s)" = kanji whose FSRS card is still in
    * the 'learning' phase: introduced and not yet graduated (about the last day). Nothing is stored for this: it is
@@ -1036,18 +992,10 @@
    * the lesson short of `limit`, the lesson is picked without it (out.spacing = 'relaxed').
    */
   const HOMOPHONE_SPACING_KEY = 'v16:homophone-spacing';
-  function homophoneSpacingSetting(storage) {
-    try { const o = JSON.parse(storage.getItem(HOMOPHONE_SPACING_KEY)); if (o && o.on === false) return { on: false }; }
-    catch (e) { /* malformed -> default */ }
-    return { on: true };
-  }
-  function setHomophoneSpacing(storage, on) {
-    safeSet(storage, HOMOPHONE_SPACING_KEY, JSON.stringify({ on: !!on }));
-    return homophoneSpacingSetting(storage);
-  }
+  function homophoneSpacingSetting(storage) { return { on: g.V16Flags.on(storage, HOMOPHONE_SPACING_KEY, true) }; }
+  function setHomophoneSpacing(storage, on) { g.V16Flags.set(storage, HOMOPHONE_SPACING_KEY, on); return homophoneSpacingSetting(storage); }
   /*
-   * v16 R31 reading-font variety (Botfive; MARKET_RESEARCH backlog #15, V16_PLAN F3 varied practice; design in
-   * kanji-team/R31-reading-font.md). Kanji look different in textbook (kyokasho), Gothic and Mincho faces, and
+   * v16 R31 reading-font variety . Kanji look different in textbook (kyokasho), Gothic and Mincho faces, and
    * learners who only ever see one face can fail to recognise the others. This decides which face a READING prompt
    * shows. It is display only: it never changes items, order, grading, ranks or scheduling.
    * Setting 'v16:reading-font' = {mode, face}:
@@ -1056,7 +1004,7 @@
    *   mode 'vary': a kanji at Bronze or higher gets a face picked from its code point and the local day, so a prompt
    *                keeps one face for the whole day (no flicker on re-render) and moves to the next face the next
    *                day. New kanji (rank 0) stay in the app font, because a first lesson should not add a new face.
-   * Faces are system font stacks only (no font download; the app stays offline-first). B4 can use
+   * Faces are system font stacks only (no font download; the app stays offline-first). The UI can use
    * readingFontAvailable(face, document) to hide a face that the device does not have.
    */
   const READING_FONT_KEY = 'v16:reading-font';
@@ -1077,7 +1025,7 @@
   }
   /**
    * Save {mode, face} (each optional; missing fields keep the saved value). Returns the sanitized setting.
-   * RC17 F7 (B4 rc17 review): a face is only written when the caller passes one (the user picked it). A mode change
+   * RC17 F7: a face is only written when the caller passes one (the user picked it). A mode change
    * alone keeps the stored face exactly as stored (also a legacy value), or no face at all: the 'textbook' default of
    * readingFontSetting is a READ default and is never saved (same rule as P6 / RC16b in the views).
    */
@@ -1121,7 +1069,7 @@
   }
   /** True when the device has a real font for `face` (not only the generic fallback). document.fonts.check needs a DOM. */
   /*
-   * RC16 font fallback (Botfive; B4 P6 in kanji-review/B5-proposals.md c4071ac4, Botty: fall back to an available face).
+   * RC16 font fallback (fall back to an available face).
    * Availability is measured, not asked: document.fonts.check() returns true for a system font that is not installed
    * (nothing to load), so R31's check said every face was available. Here a named font counts as present when text
    * set in "<font>, <generic>" measures differently from <generic> alone, for any of three generics. No canvas -> false.
@@ -1155,7 +1103,7 @@
   const availableReadingFaces = (doc) => READING_FACE_ORDER.filter((f) => readingFontAvailable(f, doc));
 
   /*
-   * v16 R33 guess-the-meaning pretest (Botfive; design kanji-team/patches/R33-meaning-pretest.md). Before a new
+   * v16 R33 guess-the-meaning pretest . Before a new
    * kanji's first lesson the learner sees its components (with meanings) and guesses the kanji's meaning from 4
    * choices; then the lesson reveals it as usual. Generation and pretesting help later recall even when the guess
    * is wrong (V16_PLAN F3; components F9/F10). UNGRADED: it never touches stroke scoring, judging, the scheduler,
@@ -1164,15 +1112,8 @@
    */
   const PRETEST_KEY = 'v16:meaning-pretest';
   const PRETEST_STATS_KEY = 'v16:pretest-stats';
-  function meaningPretestSetting(storage) {
-    try { const o = JSON.parse(storage.getItem(PRETEST_KEY)); if (o && o.on === true) return { on: true }; }
-    catch (e) { /* malformed -> default */ }
-    return { on: false };
-  }
-  function setMeaningPretest(storage, on) {
-    safeSet(storage, PRETEST_KEY, JSON.stringify({ on: !!on }));
-    return meaningPretestSetting(storage);
-  }
+  function meaningPretestSetting(storage) { return { on: g.V16Flags.on(storage, PRETEST_KEY) }; }
+  function setMeaningPretest(storage, on) { g.V16Flags.set(storage, PRETEST_KEY, on); return meaningPretestSetting(storage); }
   /** The meaning shown for a kanji: data keyword, else its first dictionary meaning, else null. */
   function kanjiMeaningText(K) {
     if (!K) return null;
@@ -1237,6 +1178,121 @@
     return z;
   }
 
+  /*
+   * v16 R36 lesson parts preview . Before a new kanji's
+   * lesson, show its parts (components) with their meaning and up to 3 kanji the learner already studies that share
+   * the part ("亻 person: you know 休, 体"). Builds the new kanji on known pieces (MR gap #1, elaboration).
+   * READ-ONLY: writes nothing but its own setting; never touches stroke scoring, judging, box-settle, the scheduler,
+   * ranks or recs. Setting 'v16:parts-preview' = {"on": true}; default off. Needs the lazy 'components' bundle:
+   * returns null until ComponentModel is loaded (the UI calls V16Lazy.load('components') first).
+   */
+  const PARTS_PREVIEW_KEY = 'v16:parts-preview';
+  /** V17 #4: a new install (no app key stored yet) starts with R33 and R36 on; saved settings are never changed. */
+  function newInstallDefaults(storage) {
+    for (let i = 0; i < storage.length; i++) if (g.ExportModel.isAppKey(storage.key(i))) return false;
+    setMeaningPretest(storage, true); setPartsPreview(storage, true);
+    g.V16Flags.NEW_INSTALL_ON.forEach((k) => g.V16Flags.set(storage, k, true));   // kanji-team/BOTTY-defaults.md
+    return true;
+  }
+  const PARTS_PREVIEW_MAX_KNOWN = 3;
+  function partsPreviewSetting(storage) { return { on: g.V16Flags.on(storage, PARTS_PREVIEW_KEY) }; }
+  function setPartsPreview(storage, on) { g.V16Flags.set(storage, PARTS_PREVIEW_KEY, on); return partsPreviewSetting(storage); }
+  /**
+   * {kanji, parts:[{component, meaning|null, known:[kanji], knownCount}], knownParts} or null (off, components not
+   * loaded, unknown kanji, or no parts). "Known" = family kanji with status learning or mature (FSRS card / rec),
+   * the kanji itself excluded; mature first, then data order; at most 3 listed, knownCount gives the total.
+   * opts.newOnly (P-R36a): null unless the kanji is still unseen.
+   */
+  function partsPreview(storage, kanji, opts = {}) {
+    if (!partsPreviewSetting(storage).on) return null;
+    const CM = g.ComponentModel;
+    if (!CM || typeof kanji !== 'string') return null;
+    const data = componentData(storage, opts);
+    if (!data.kanjiMap || !data.kanjiMap[kanji]) return null;
+    // P-R36a: with opts.newOnly, only a kanji the learner has not met yet gets a parts card (same test as
+    // meaningPretest). Without the option the result is unchanged.
+    if (opts.newOnly && CM.statusOf(data.cards[kanji], data.recs[kanji]) !== 'unseen') return null;
+    let comps = [];
+    try { comps = CM.componentsOf(kanji, data); } catch (e) { comps = []; }
+    const parts = [];
+    for (const c of [...new Set(comps)]) {
+      if (c === kanji) continue;
+      const fam = CM.family(c, data);
+      const seen = fam.kanji.filter((e) => e.k !== kanji && e.status !== 'unseen');
+      const mature = seen.filter((e) => e.status === 'mature'), rest = seen.filter((e) => e.status !== 'mature');
+      const known = mature.concat(rest).slice(0, PARTS_PREVIEW_MAX_KNOWN).map((e) => e.k);
+      parts.push({ component: c, meaning: fam.meaning || null, known, knownCount: seen.length });
+    }
+    if (!parts.length) return null;
+    return { kanji, parts, knownParts: parts.filter((x) => x.knownCount > 0).length };
+  }
+
+  /*
+   * v16 R35 lesson recap . Right after a new-kanji lesson,
+   * a short ungraded round: for each kanji of the lesson, its meaning is shown and the learner picks the kanji from
+   * 4 choices. Immediate retrieval of what was just taught (V16_PLAN F3: test, don't re-read); the distractors are
+   * the other kanji of the same lesson first, then kanji sharing a component (look-alike pressure, F9/F10), then data
+   * order. UNGRADED: never touches stroke scoring, judging, the scheduler, ranks or recs; it only writes its own
+   * counters 'v16:recap-stats'. Setting 'v16:lesson-recap' = {"on": true}; default off, so nothing changes.
+   */
+  const RECAP_KEY = 'v16:lesson-recap';
+  const RECAP_STATS_KEY = 'v16:recap-stats';
+  function lessonRecapSetting(storage) { return { on: g.V16Flags.on(storage, RECAP_KEY) }; }
+  function setLessonRecap(storage, on) { g.V16Flags.set(storage, RECAP_KEY, on); return lessonRecapSetting(storage); }
+  /**
+   * The recap for a finished lesson `picks` (kanji strings), or null when the setting is off or no kanji qualifies.
+   * Returns {items: [{kanji, meaning, choices: [4 kanji], answer}]} in lesson order; kanji without a meaning or
+   * without 3 distinct distractors are left out. Read-only and deterministic (answer slot = codePoint % 4).
+   * Components come from ComponentModel when its lazy bundle is loaded, else from the kanji data parts.
+   */
+  function lessonRecap(storage, picks, opts = {}) {
+    if (!lessonRecapSetting(storage).on || !Array.isArray(picks)) return null;
+    const K = opts.kanjiMap || (root && root.KANJI_DATA && root.KANJI_DATA.kanji) || {};
+    const lesson = [...new Set(picks.filter((k) => typeof k === 'string' && K[k]))];
+    const CM = g.ComponentModel;
+    const data = CM ? componentData(storage, opts) : null;
+    const compsOf = (k) => {
+      let c = [];
+      try { if (CM) c = CM.componentsOf(k, data); } catch (e) { c = []; }
+      if (!c.length) c = (Array.isArray(K[k].parts) ? K[k].parts : []).map((p) => p && p.g).filter(Boolean);
+      return c;
+    };
+    // index: component -> kanji using it (over the loaded data), built once per call
+    const byComp = new Map();
+    for (const k in K) for (const c of compsOf(k)) { if (!byComp.has(c)) byComp.set(c, []); byComp.get(c).push(k); }
+    const items = [];
+    for (const k of lesson) {
+      const meaning = kanjiMeaningText(K[k]);
+      if (!meaning) continue;
+      const wrong = []; const used = new Set([k]);
+      const take = (x) => { if (wrong.length < 3 && x !== k && !used.has(x) && K[x] && kanjiMeaningText(K[x]) !== meaning) { used.add(x); wrong.push(x); } };
+      for (const x of lesson) take(x);
+      for (const c of compsOf(k)) for (const x of byComp.get(c) || []) take(x);
+      for (const x in K) { if (wrong.length >= 3) break; take(x); }
+      if (wrong.length < 3) continue;
+      const choices = wrong.slice(); choices.splice(k.codePointAt(0) % 4, 0, k);
+      items.push({ kanji: k, meaning, choices, answer: k });
+    }
+    return items.length ? { items } : null;
+  }
+  /** Record one recap answer (kanji string; null = skip). Counters {shown, right, skipped} only; emits 'v16:recap'. */
+  function recordRecapAnswer(storage, item, choice) {
+    const st = recapStats(storage);
+    const skipped = choice == null;
+    const correct = !skipped && !!item && choice === item.answer;
+    st.shown += 1; if (correct) st.right += 1; if (skipped) st.skipped += 1;
+    safeSet(storage, RECAP_STATS_KEY, JSON.stringify(st));
+    emit('v16:recap', { kanji: item ? item.kanji : null, correct, skipped });
+    return { correct, answer: item ? item.answer : null, stats: st };
+  }
+  /** Counters {shown, right, skipped}; zeros when missing or malformed. */
+  function recapStats(storage) {
+    const z = { shown: 0, right: 0, skipped: 0 };
+    try { const o = JSON.parse(storage.getItem(RECAP_STATS_KEY)); if (o) for (const k in z) if (Number.isInteger(o[k]) && o[k] >= 0) z[k] = o[k]; }
+    catch (e) { /* malformed -> zeros */ }
+    return z;
+  }
+
   /** Kanji introduced recently: FSRS cards still in 'learning' (word w: and context ctx: cards are not kanji). */
   function recentKanji(storage) {
     const s = readSched(storage);
@@ -1250,8 +1306,33 @@
     return m;
   }
 
+  // V17 #2 (on for new installs, BOTTY-defaults.md): end a lesson early once its strokes outside parts the learner knows pass `budget`.
+  const NOVELTY_SIZE_KEY = 'v16:novelty-size';
+  function noveltySizeSetting(storage) {
+    const o = readJson(storage, NOVELTY_SIZE_KEY) || {};
+    return { on: o.on === true, budget: Number.isInteger(o.budget) && o.budget > 0 ? o.budget : 40 };
+  }
+  function setNoveltySize(storage, patch) {
+    safeSet(storage, NOVELTY_SIZE_KEY, JSON.stringify(Object.assign(noveltySizeSetting(storage), patch)));
+    return noveltySizeSetting(storage);
+  }
+  /** Keeps picks while their new strokes add up to <= budget; the first pick always stays. */
+  function capByNovelty(picks, budget, introduced, kanjiMap) {
+    const known = new Set();
+    const learn = (k) => { known.add(k); for (const p of (kanjiMap[k] && kanjiMap[k].parts) || []) known.add(p.g); };
+    for (const k in kanjiMap) if (introduced(k)) learn(k);
+    const kept = []; let ink = 0;
+    for (const k of picks) {
+      const K = kanjiMap[k] || {};
+      ink += (K.parts || []).reduce((n, p) => (known.has(p.g) ? n - (p.to - p.from + 1) : n), K.strokes || 0);
+      if (kept.length && ink > budget) break;
+      kept.push(k); learn(k);
+    }
+    return kept;
+  }
+
   /**
-   * New-lesson picker (Botty): the next new kanji to introduce.
+   * New-lesson picker: the next new kanji to introduce.
    *  1. Component-first order over the planned list (GatingModel.order pulls missing components in first),
    *     skipping anything already introduced (rank > 0, an FSRS card, or a studied rec:).
    *  2. Lesson size = min(size, newAllowed). newAllowed comes from opts, else from the load budget
@@ -1262,7 +1343,7 @@
    * @param {{kanjiMap?, pairs?, size?: number, newAllowed?: number, now?: number, orderPlan?: function}} opts
    *   orderPlan (R27): reorders `planned` before gating; default window.V16StudyOrder.plan when loaded
    * @returns {{picks: string[], deferred: {k, reason, with}[], newAllowed: number|null, limit: number,
-   *            limitedBy: 'budget'|'size'|null}}  limitedBy says why fewer than `size` could be picked (null = ran out)
+   *            limitedBy: 'budget'|'size'|'novelty'|null}}  limitedBy says why fewer than `size` could be picked (null = ran out)
    */
   function pickNewLesson(storage, planned, opts = {}) {
     const { kanjiMap = {}, pairs = [], size = 5, newAllowed, now = Date.now(), mode, component, from, catalog } = opts;
@@ -1305,8 +1386,12 @@
         if (plain.lesson.length > r.lesson.length) { r = plain; spacing = 'relaxed'; }
       }
     }
+    const novelty = noveltySizeSetting(storage);
+    const kept = novelty.on ? capByNovelty(r.lesson, novelty.budget, introduced, kanjiMap) : r.lesson;
+    const cut = kept.length < r.lesson.length;
+    if (cut) r = Object.assign({}, r, { lesson: kept });
     const more = ordered.length > r.lesson.length + r.deferred.length;   // candidates left unexamined
-    const limitedBy = r.lesson.length < size && (allowed !== null && allowed < size) ? 'budget'
+    const limitedBy = cut ? 'novelty' : r.lesson.length < size && (allowed !== null && allowed < size) ? 'budget'
       : r.lesson.length === limit && more ? 'size' : null;
     const out = { picks: r.lesson, deferred: r.deferred, newAllowed: allowed, limit, limitedBy };
     if (family) Object.assign(out, { mode: 'family', family });
@@ -1315,9 +1400,9 @@
     return out;
   }
 
-  /* ==================== port of Botfive 03–05 (deploy) onto v16int ==================== */
+  /* ==================== port of the 03–05 deploy patches onto v16int ==================== */
   // ---- v16 R1: daily load budget (load-model.js). Keys `load:settings`, `load:today` = {day, newCount}. ----
-  // UI hooks (Botfour; not wired):
+  // UI hooks (not wired):
   //   1. Before starting a NEW kanji lesson: `V15.loadStatus(localStorage).newAllowed`; 0 → say "Today's budget is
   //      full: review first (N due)" and offer reviews; never a dead end (the learner may still continue).
   //      After a new kanji's first completion call `V15.noteNewIntroduced(localStorage)`.
@@ -1384,7 +1469,7 @@
 
 
   // ---- v16 R2: retention setting + load smoothing. Key `sched:settings` = {retention, smoothing}. ----
-  // UI hook (Botfour, Settings): "Target recall" slider 80–95% → `V15.setSchedSettings(localStorage, {retention})`.
+  // UI hook (Settings): "Target recall" slider 80–95% → `V15.setSchedSettings(localStorage, {retention})`.
   // Explain: higher = more reviews, fewer forgotten. Changing it affects future intervals only (no reshuffle).
   const SCHED_SETTINGS_KEY = 'sched:settings';
   const SCHED_DEFAULTS = Object.freeze({ retention: 0.9, smoothing: true });
@@ -1405,7 +1490,7 @@
   }
 
   // ---- v16 R3: vacation mode + backlog recovery. Key `vacation` = {since: ms} while paused. ----
-  // UI hooks (Botfour): Settings "Pause (vacation)" toggle → startVacation / endVacation; show
+  // UI hooks: Settings "Pause (vacation)" toggle → startVacation / endVacation; show
   // `vacationStatus().days`. When `backlogPlan().overdue > 0` show "N overdue · cleared in ~D days at your
   // daily budget" on the home card; new kanji stay paused meanwhile (loadStatus already returns newAllowed 0).
   const VACATION_KEY = 'vacation';
@@ -1552,7 +1637,7 @@
 
 
   // ---- v16 R10: component-level writing diagnosis (DiagnosisModel), read side only. ----
-  // R29-cleanup (Botfive, 18:10 JST): removed the write glue diagnoseWriting / diagnosisPractice /
+  // R29-cleanup (18:10 JST): removed the write glue diagnoseWriting / diagnosisPractice /
   // noteDiagnosisPractised. No app code ever called it, and the live per-attempt weak-part record is R24 weak-spot
   // (v16-weakspot.js, key v16:weakspot, which also fires 'v16:diagnosis'). Wiring R10 too would write a second
   // record of the same attempts. weakComponents stays: stats and study cards read the 'diagnosis' key, which old
@@ -1693,16 +1778,18 @@
 
   const api = { MIGRATION_KEY, CORRUPT_BACKUP_KEY, BORDERLINE_REASONS, MAX_BORDERLINE_PER_BOX, boxVerdict, loadRanks, saveRanks, snapshot, migrateOnce, classifyReject,
            onReadingResult, onWritingBox, onKanjiComplete, onOverride, applyPlacement, applyLevelCheck,
-           practiceQueue, tierOf, readRec, progressOf, recFinish, dueCounts, dueList, gateBlockers, mixedReviewQueue, levelCheckOrder,
-           GATE_OVERRIDE_KEY, gateOverrides, gateOverridden, overrideGate, gateStatus,
-           HABIT_KEY, habit, recordReview, setHabitGoal, addStreakFreeze,
+           practiceQueue, tierOf, readRec, progressOf, recFinish, dueCounts, dueList, gateBlockers, levelCheckOrder,
+           GATE_OVERRIDE_KEY, gateOverrides, gateOverridden,
+           HABIT_KEY, habit, recordReview, setHabitGoal,
            SCHED_KEY, SCHED_MIGRATED_KEY, SCHED_BACKUP_KEY, migrateScheduler,
            REC_CORRUPT_PREFIX, backupCorruptRecs, reseedFromNewerRecs, onReviewDone, onLapse, undoLastGrade, cardOf,
            // v16 R5–R8
            CONTRAST_KEY, LEECH_KEY, recordConfusion, dueContrasts, foldContrasts, completeContrast, lessonPick,
-           leechList, leechRestudy, HOMOPHONE_SPACING_KEY, homophoneSpacingSetting, setHomophoneSpacing,
+           leechList, leechRestudy, HOMOPHONE_SPACING_KEY, homophoneSpacingSetting, setHomophoneSpacing, NOVELTY_SIZE_KEY, noveltySizeSetting, setNoveltySize,
            READING_FONT_KEY, READING_FACES, readingFontSetting, setReadingFont, readingFontFor, readingFontAvailable, availableReadingFaces,   // R31 + RC16 fallback
            PRETEST_KEY, PRETEST_STATS_KEY, meaningPretestSetting, setMeaningPretest, meaningPretest, recordPretestGuess, pretestStats,   // R33
+           PARTS_PREVIEW_KEY, partsPreviewSetting, setPartsPreview, partsPreview, newInstallDefaults,   // R36, V17 #4
+           RECAP_KEY, RECAP_STATS_KEY, lessonRecapSetting, setLessonRecap, lessonRecap, recordRecapAnswer, recapStats,   // R35
            recentKanji, completeLeechRestudy, dismissLeech, undismissLeech, dismissedLeeches, scaffoldFor, pickNewLesson, STUDY_ORDER_KEY, studyOrderSetting,
            // port of 03–05: load budget, retention + smoothing, vacation + backlog
            LOAD_SETTINGS_KEY, LOAD_TODAY_KEY, loadStatus, loadSettings, setLoadSettings, noteNewIntroduced,
@@ -1715,5 +1802,6 @@
            stats, flushStudyTime, setupSessionTiming, componentFamily, componentFamilies, drawableGroups,
            // v16 R18 data safety
            backupReminder, markExported, snoozeBackupReminder, restoreFromSurvivingBackup, onLessonComplete, setupDataSafety };
+  if (root && root.document) { try { newInstallDefaults(root.localStorage); } catch (e) { /* storage blocked: defaults stay off */ } }
   return api;
 });

@@ -1,4 +1,4 @@
-/* Lazy-loaded data files (format: /workspace/kanji-data/SCHEMA.md).
+/* Lazy-loaded data files.
    Uses `self` (not `window`) so sw.js can importScripts() this list to precache it. */
 
 // Per-level kanji data, loaded when that level's tab is first opened.

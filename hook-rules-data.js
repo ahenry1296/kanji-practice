@@ -56,7 +56,7 @@ window.HOOK_RULES_DATA = {
    "partialFit": {
     "caught": 2,
     "of": 16,
-    "data": "kanji-qa wrong_shapes half-hook cases"
+    "data": "wrong-shape half-hook cases"
    }
   },
   "hookCurve": {
@@ -101,7 +101,7 @@ window.HOOK_RULES_DATA = {
    "partialFit": {
     "caught": 2,
     "of": 2,
-    "data": "kanji-qa wrong_shapes half-hook cases"
+    "data": "wrong-shape half-hook cases"
    }
   },
   "hookVertical": {
@@ -122,7 +122,7 @@ window.HOOK_RULES_DATA = {
    "partialFit": {
     "caught": 5,
     "of": 10,
-    "data": "kanji-qa wrong_shapes half-hook cases"
+    "data": "wrong-shape half-hook cases"
    }
   },
   "horizontal": {

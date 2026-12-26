@@ -47,7 +47,7 @@
    * v16 R30 (V16_PLAN #6, "interleaved sets ... in review and the level check"; F4 Rohrer & Taylor 2007):
    * reorder a selected check so it is interleaved instead of blocked. selectKanji sorts by rank then code point,
    * so a check is all reading items, then all writing items, in code-point order. Interleaving puts each item's
-   * look-alike right after it (contrast, like PracticeModel.mixedReview), then a kanji sharing a component with the
+   * look-alike right after it (contrast), then a kanji sharing a component with the
    * previous one (休 then 体), and otherwise alternates reading and writing. Ties keep selectKanji's order.
    * Order only: the same items (same objects, no new fields) and one item per kanji, so applyResults gives exactly
    * the same rank changes. Deterministic (no randomness), so a resumed check and tests are stable.

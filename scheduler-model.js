@@ -13,7 +13,7 @@
  *   - a review that needed hints is graded `hard`: stability grows less, it is NOT reset to 1 day;
  *   - a late but correct review earns more stability (lower retrievability R at review → larger gain);
  *   - there is no 30-day cap (only MAX_INTERVAL_DAYS, ~100 years, as a sanity bound).
- * Learning steps (v16 #2, Botthree 3c3522c, kept per Botty 10-26): a new card first walks LEARNING_STEPS_MS
+ * Learning steps (v16 #2): a new card first walks LEARNING_STEPS_MS
  * (10 min, 4 h, 1 day). Clean → next step, hints/again → step 0. Finishing the last step "graduates" the card:
  * FSRS takes over with stability 1 day (the old first interval), due 1 day later.
  * Ranks/tiers (rank-model.js) and component-first gating are untouched: this module only decides WHEN a
@@ -38,7 +38,7 @@
   const DEFAULT_RETENTION = 0.9;
   const MIN_STABILITY = 0.01;
   const MAX_INTERVAL_DAYS = 36500;
-  /** v16 #2 learning steps (same values as Botthree's 3c3522c), in ms. */
+  /** v16 #2 learning steps (same values as 3c3522c), in ms. */
   const LEARNING_STEPS_MS = Object.freeze([10 * 60e3, 4 * 3600e3, DAY_MS]);
   /** Grades as in FSRS/Anki. The app uses `good` (clean) and `hard` (needed hints); `again` = forgotten. */
   const GRADES = Object.freeze({ again: 1, hard: 2, good: 3, easy: 4 });
@@ -191,7 +191,7 @@
    *   due        = Date.parse(nextReview) (unchanged, so nobody's review queue moves on upgrade);
    *   last       = Date.parse(lastPracticed); reps = done (or 1).
    * Returns null for a record that was never completed (no lastPracticed AND no nextReview): that kanji stays new.
-   * A record with nextReview but no lastPracticed (older builds, Bottwo QA) keeps its due date exactly; its
+   * A record with nextReview but no lastPracticed (older builds) keeps its due date exactly; its
    * `last` is worked out as nextReview − intervalDays, or `now` when that cannot be worked out.
    */
   function cardFromRecord(rec, now, w = DEFAULT_W) {
@@ -234,7 +234,7 @@
   }
 
 
-  /* ==================== v16 #2 record API (Botthree 3c3522c), kept for v15-integration.js ====================
+  /* ==================== v16 #2 record API , kept for v15-integration.js ====================
    * These work on `rec:<k>` records, not FSRS cards. V15.recFinish uses finish() for the record's counters
    * (done / streak / hints at the v15 pace) and as the ladder fallback when FSRS is off or throws; then the
    * FSRS card (next(), above) sets nextReview. dueCounts / dueList / isLearning back V15.dueCounts, V15.dueList,

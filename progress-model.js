@@ -1,5 +1,5 @@
 /*
- * progress-model.js — v16 #4: one source of truth for a kanji's progress (spec: /workspace/kanji-team/V16_API.md).
+ * progress-model.js — v16 #4: one source of truth for a kanji's progress.
  *
  * Combines the rank state (rank-model.js, `ranks`) and the old per-kanji record (`rec:<k>`) into one view that
  * every screen reads: chip tint (tier), scaffold fading (fade), component skipping (known) and review (due).

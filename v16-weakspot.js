@@ -1,14 +1,14 @@
 /*
- * v16-weakspot.js — v16 R24 weak-spot glue (Botfive). Browser only; the logic is in weakspot-model.js.
+ * v16-weakspot.js — v16 R24 weak-spot glue. Browser only; the logic is in weakspot-model.js.
  * Loaded by v16-loader.js (group 'weakspot', first in DEFERRED, after the first paint). Design: kanji-team/R24-weakspot.md;
- * UI hook spec for Botfour: kanji-team/R24-weakspot-hooks.md.
+ * UI hook spec for kanji-team/R24-weakspot-hooks.md.
  *
  * GRADING IS NOT CHANGED. We wrap the page's global checkStroke (index.html) with an observer that calls the original
  * with the same arguments, returns its verdict object untouched (same reference), and only then records the stroke.
  * A recording error is caught and logged, never thrown into grading. Calls made inside the batch checkStrokes()
  * (used by re-checks / tools, not by a learner's pen) are not recorded.
  *
- * Per stroke we record: kanji, stroke index in that kanji, its component (top-level part + B3's nested group when
+ * Per stroke we record: kanji, stroke index in that kanji, its component (top-level part + nested group when
  * nested-groups.js is loaded; read-only), stroke type (HOOK_CATEGORIES, KanjiVG-derived) and, for a miss, the reason.
  * box.k forms handled (index.html partObj / wordObj):
  *   plain kanji entry   k.k = char, stroke i
@@ -95,7 +95,7 @@
     };
   }
 
-  // ---- read API for Botfour's UI (R24-weakspot-hooks.md) ----
+  // ---- read API for UI (R24-weakspot-hooks.md) ----
   /** Practice-set data: families from ComponentModel when the 'components' group is loaded, else none. */
   function practiceData() {
     const V = root.V15, store2 = store;

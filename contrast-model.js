@@ -9,7 +9,7 @@
  *    cross-association (learners' "all with reading かん" complaint). So new-kanji lessons keep them apart and
  *    the contrast comes later, once each is known on its own (then contrast drills help, not hurt).
  *
- * Data: pairs come only from confusables.js (`CONFUSABLES.pairs`, Botthree's kanji-data; read-only here).
+ * Data: pairs come only from confusables.js (`CONFUSABLES.pairs`, kanji-data; read-only here).
  * `acceptEither` pairs (ロ/口, ニ/二 …) are skipped: there is nothing to drill.
  *
  * API (window.ContrastModel / require):
@@ -31,12 +31,11 @@
  *       with a just-introduced one too: reason 'same-reading', with = that kanji, recent: true.
  *
  * Integration:
- *  - Botty (glue, v16int): index once from window.CONFUSABLES.pairs. On a failed writing/reading result call
+ *  - Glue: index once from window.CONFUSABLES.pairs. On a failed writing/reading result call
  *    detectConfusion; if it returns a char, scheduleContrast into storage key `contrast` (JSON state). Feed
  *    foldIntoSession when a drill comes due while a review session is open (check on each answer); otherwise
- *    feed dueContrasts into the next review (PracticeModel.mixedReview already places pairs side by side; or prepend
- *    drillItems). Wrap the new-lesson picker with lessonFilter (candidates = GatingModel.order output).
- *  - Botfour (UI): a contrast item shows both kanji with the pair `note` ("未: top stroke longer…") after the
+ *    feed dueContrasts into the next review (prepend drillItems). Wrap the new-lesson picker with lessonFilter (candidates = GatingModel.order output).
+ *  - UI: a contrast item shows both kanji with the pair `note` ("未: top stroke longer…") after the
  *    answer; hook event suggestion `v16:contrast` {target, lookalike} for a "Mixed up with 末" chip.
  */
 (function (root, factory) {
@@ -93,7 +92,7 @@
   }
 
   /**
-   * What a confusion means for scheduling (Botty's rule): a writing mix-up counts fully (weight 1, and the
+   * What a confusion means for scheduling (rule): a writing mix-up counts fully (weight 1, and the
    * failed answer is an FSRS 'again' as usual); a reading mix-up counts half (weight 0.5) and does NOT by
    * itself make the answer an FSRS 'again' (the glue grades the reading by its normal/partial-credit rule).
    */
@@ -143,13 +142,6 @@
       { kanji: drill.target, kind: 'contrast', pair: drill.lookalike, scored: true, note: drill.note },
       { kanji: drill.lookalike, kind: 'contrast', pair: drill.target, scored: false, contrast: true, note: drill.note },
     ];
-  }
-
-  /** Main reading (contrast-drill detection): first on'yomi, else first kun'yomi (hiragana). */
-  function mainReading(readings) {
-    const r = readings || {};
-    const first = (r.on && r.on[0]) || (r.kun && r.kun[0]) || '';
-    return kana(first);
   }
 
   /**
@@ -209,6 +201,6 @@
   }
 
   return { DRILL_DELAY_MS, MAX_PENDING, indexPairs, lookalikesOf, detectConfusion, emptyState, sanitizeState,
-           scheduleContrast, dueContrasts, completeContrast, drillItems, mainReading, lessonReadings, lessonFilter,
+           scheduleContrast, dueContrasts, completeContrast, drillItems, lessonReadings, lessonFilter,
            confusionOutcome, foldIntoSession };
 });

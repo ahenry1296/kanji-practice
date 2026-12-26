@@ -29,9 +29,9 @@
  *   forKanji(kanjiInput, partInputs[]) → {kanji: <levelFor>, parts: [<levelFor>...], showPartKeywords: boolean}
  *
  * Integration:
- *  - Botty (glue): build inputs from SchedulerModel card (stability, phase, last grade from undo/sched) and
+ *  - Glue: build inputs from SchedulerModel card (stability, phase, last grade from undo/sched) and
  *    RankModel rank (0..4). Suggest `V15.scaffoldFor(storage, kanji)` returning forKanji(...) for v16int.
- *  - Botfour (UI): map level → guide() mode in makeBox: 0 → 'step' (dots), 1 → first stroke only, 2 → 'blank'.
+ *  - UI: map level → guide() mode in makeBox: 0 → 'step' (dots), 1 → first stroke only, 2 → 'blank'.
  *    Use showPartKeywords for the part boxes/equation. Keep the "Hint" button at every level.
  *  - Relation to ProgressModel.fade (lesson flow length, 0..2): independent; this only controls per-box guides.
  */

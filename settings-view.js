@@ -1,5 +1,5 @@
 /*
- * settings-view.js — v16 R16 settings screen (new file; Botfour decides where to mount it).
+ * settings-view.js — v16 R16 settings screen (mounted by v16-views.js).
  *   const v = SettingsView.mount(el, { storage: localStorage });   → { update(), unmount(), loadImportText(text, name) }
  * Every setting goes through the existing V15 API (no new storage keys):
  *   retention + smoothing   → V15.schedSettings / setSchedSettings          (key sched:settings)
@@ -48,7 +48,7 @@
 .st-root a{color:var(--st-accent);display:inline-block;min-height:44px;line-height:44px}
 .st-root :focus-visible{outline:3px solid var(--st-accent);outline-offset:2px}`;
 
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = typeof require === 'function' ? require('./html-escape.js').esc : root.HtmlEscape.esc;
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
   function injectCss(doc) {
@@ -88,7 +88,7 @@
     const state = vs.active ? `On for ${plural(vs.days, 'day')}.` : 'Off.';
     return `<section aria-labelledby="st-h-vac"><h3 id="st-h-vac">Vacation mode</h3>
 <p aria-live="polite">Vacation mode: <strong id="st-vac-state">${state}</strong></p>
-<p class="st-note">While on, nothing new is scheduled. Doing any review ends it automatically and moves your review dates later by the days you were away, so you come back to no pile-up.${plan.overdue ? ` Right now ${plural(plan.overdue, 'review')} ${plan.overdue === 1 ? 'is' : 'are'} overdue: about ${plural(plan.daysToClear, 'day')} to clear at your daily budget.` : ''}</p>
+<p class="st-note">While on, nothing new is scheduled. Doing any review ends it automatically and moves your review dates later by the days you paused, so no pile builds up.${plan.overdue ? ` Right now ${plural(plan.overdue, 'review')} ${plan.overdue === 1 ? 'is' : 'are'} overdue: about ${plural(plan.daysToClear, 'day')} to clear at your daily budget.` : ''}</p>
 ${pending && pending.kind === 'vacation-off' ? '' : `<button type="button" data-act="${vs.active ? 'vacation-off' : 'vacation-on'}" aria-pressed="${vs.active}">${vs.active ? 'Turn vacation off' : 'Turn vacation on'}</button>`}</section>`;
   }
 
@@ -133,11 +133,11 @@ ${ui.message ? `<p role="status" aria-live="polite">${esc(ui.message)}</p>` : ''
   }
 
   /**
-   * RC16 reading-font settings (Botfive; R31-reading-font.md, B4 ORDER.rc16-reading-font.md). Mode select Off / Fixed /
+   * RC16 reading-font settings . Mode select Off / Fixed /
    * Vary; for Fixed a face picker that lists only the faces this device has (V15.readingFontAvailable). If it has none,
-   * a note says the app font is used. Display only: same setting as B4's Reading font box in v16-views.js (ids differ:
+   * a note says the app font is used. Display only: same setting as Reading font box in v16-views.js (ids differ:
    * st-rf-* here, v16-rf-* there). Labels come from V15.READING_FACES (app data, but escaped anyway).
-   * No duplicate controls: when B4's box (.v16-rfont, v16-views.js settingsWithFont) shares this view's parent pane, this
+   * No duplicate controls: when box (.v16-rfont, v16-views.js settingsWithFont) shares this view's parent pane, this
    * section is not rendered, so the in-app pane shows one Reading font control; standalone SettingsView shows this one.
    */
   const escHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -154,17 +154,21 @@ ${ui.message ? `<p role="status" aria-live="polite">${esc(ui.message)}</p>` : ''
 <p class="st-note">The font of the kanji in reading questions. Vary rotates fonts on review kanji. Answers and reviews stay the same.</p>
 <label for="st-rf-mode">Reading font <select id="st-rf-mode">${modes}</select></label>${faceRow}</section>`;
   }
-  /** True when B4's Reading font box is a direct child of this view or of its parent (B4's place() moves it between them). */
+  /** True when Reading font box is a direct child of this view or of its parent (place() moves it between them). */
   const hasB4ReadingFont = (el) => !!(el.querySelector(':scope > .v16-rfont') || (el.parentNode && el.parentNode.querySelector(':scope > .v16-rfont')));
   /** Faces available on this device, in READING_FACES order. */
   const readingFaces = (V, doc) => Object.keys(V.READING_FACES).filter((f) => V.readingFontAvailable(f, doc));
 
+  // Kanji data credits (NOTICE sections 1-2). Plain text, no links, so About never sends the learner out of the app.
+  const DATA_CREDITS = '<p class="st-note">Kanji readings, meanings and stroke counts: KANJIDIC2, Electronic Dictionary Research and Development Group (EDRDG), CC BY-SA 4.0. '
+    + 'Stroke shapes, stroke order and components: KanjiVG by Ulrich Apel, CC BY-SA 3.0.</p>';
+
   function aboutHtml(data, SM) {
-    if (!data || !data.meta || !Array.isArray(data.meta.sources)) return `<section aria-labelledby="st-h-about"><h3 id="st-h-about">About</h3><p class="st-note">Credits load with the example sentences.</p></section>`;
+    if (!data || !data.meta || !Array.isArray(data.meta.sources)) return `<section aria-labelledby="st-h-about"><h3 id="st-h-about">About</h3>${DATA_CREDITS}<p class="st-note">Credits load with the example sentences.</p></section>`;
     const credits = SM && SM.credits ? SM.credits(data) : '';
     const links = data.meta.sources.map((s) => `<li>${esc(s.name)}: <a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.url)}</a> — license <a href="${esc(s.licenseUrl)}" rel="noopener license" target="_blank">${esc(s.license)}</a></li>`).join('');
     return `<section aria-labelledby="st-h-about"><h3 id="st-h-about">About</h3>
-<p class="st-credits">${esc(credits)}</p><ul>${links}</ul></section>`;
+${DATA_CREDITS}<p class="st-credits">${esc(credits)}</p><ul>${links}</ul></section>`;
   }
 
   // ---------- mount ----------
@@ -186,7 +190,7 @@ ${ui.message ? `<p role="status" aria-live="polite">${esc(ui.message)}</p>` : ''
 
     function update() {
       const vs = V.vacationStatus(storage, now());
-      el.innerHTML = `<h2>Settings</h2>${confirmHtml(ui.pending)}${retentionHtml(V.schedSettings(storage))}
+      el.innerHTML = `${confirmHtml(ui.pending)}${retentionHtml(V.schedSettings(storage))}
 ${vacationHtml(vs, V.backlogPlan(storage, now(), tz), ui.pending)}${loadHtml(V.loadSettings(storage))}
 ${V.readingFontSetting && !hasB4ReadingFont(el) ? readingFontHtml(V, V.readingFontSetting(storage), readingFaces(V, doc)) : ''}
 ${dataHtml(ui, storage.getItem(EM ? EM.BACKUP_KEY : 'export:backup') !== null)}${aboutHtml(creditsData(), SM)}`;
@@ -204,7 +208,7 @@ ${dataHtml(ui, storage.getItem(EM ? EM.BACKUP_KEY : 'export:backup') !== null)}$
     /** Ask before a destructive action; `run` is called only on Confirm. */
     function ask(kind, title, text, okLabel, run) { ui.pending = { kind, title, text, okLabel, run }; update(); }
 
-    // B5 polish: file names use the learner's local (JST) day; toISOString() alone gives the UTC day, which is
+    // file names use the learner's local (JST) day; toISOString() alone gives the UTC day, which is
     // yesterday from 00:00 to 08:59 JST. tzOffsetMin (minutes east of UTC) overrides the runtime offset in tests.
     const day = () => {
       const t = now();

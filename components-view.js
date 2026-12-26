@@ -1,11 +1,11 @@
 /*
- * components-view.js — v16 R15 component explorer (new file; Botfour decides where to mount it).
+ * components-view.js — v16 R15 component explorer (mounted by v16-views.js).
  *   const v = ComponentsView.mount(el, { storage: localStorage, kanjiMap: DATA.kanji, pairs });
  *   → { update(), select(component), unmount() }
  * Grid of components (V15.componentFamilies) → family list for the chosen one (kanji + status) → "Learn this
  * family" calls V15.pickNewLesson(storage, [], {mode:'family', component, ...}) and dispatches on `el`:
  *   CustomEvent('kanji:family-lesson', {bubbles:true, detail:{component, lesson}})   // lesson = pickNewLesson result
- * Botfour decides how to start the lesson. The view itself never writes storage.
+ * The host decides how to start the lesson. The view itself never writes storage.
  * Styling: scoped to .cv-root, injected once as <style id="cv-style">; targets ≥ 44px; labels ≥ 12px.
  */
 (function (root, factory) {
@@ -39,7 +39,7 @@
 .cv-root .cv-learn:disabled{opacity:.6;cursor:default}
 .cv-root :focus-visible{outline:3px solid var(--cv-accent);outline-offset:2px}`;
 
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = typeof require === 'function' ? require('./html-escape.js').esc : root.HtmlEscape.esc;
   /** CDP codes have no glyph; show the meaning instead (never an invented one). */
   const glyphOf = (f) => (/^CDP-/.test(f.component) ? '?' : f.component);
 
@@ -63,7 +63,7 @@
 
   function gridHtml(fams, selected, opts) {
     return `<ul class="cv-grid">${fams.map((f) => {
-      const label = `${f.meaning || f.component}: ${f.kanji.length} kanji, ${f.counts.unseen} unseen`;
+      const label = `${glyphOf(f)}${f.kanji.length}: ${f.meaning || f.component}, ${f.kanji.length} kanji, ${f.counts.unseen} unseen`;   // starts with the visible text (WCAG 2.5.3)
       return `<li><button type="button" class="cv-comp" data-comp="${esc(f.component)}" aria-pressed="${f.component === selected}" aria-label="${esc(label)}">
   <span class="cv-glyph" aria-hidden="true">${opts && opts.renderGlyph ? glyphHtml(opts, f.component, { view: 'components', role: 'family' }) : esc(glyphOf(f))}</span><span class="cv-small" aria-hidden="true">${f.kanji.length}</span></button></li>`;
     }).join('')}</ul>`;

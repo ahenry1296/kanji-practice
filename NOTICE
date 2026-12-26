@@ -1,0 +1,288 @@
+NOTICE
+======
+
+Copyright (c) 2026 Alexander Henry. All rights reserved.
+
+This notice covers the third-party data, fonts and research that Kanji Practice
+ships or used to build its data. The app's own code is copyright Alexander Henry,
+all rights reserved. That statement does NOT extend to the third-party material
+below: each item keeps its own license, and the share-alike items (sections 1-3
+and 9) cannot be placed under "all rights reserved". See "License notes".
+
+Checked against each source's license page on Dec 16, 2026 (JST).
+
+------------------------------------------------------------------------------
+1. KANJIDIC2 and JMdict  (dictionary data)
+------------------------------------------------------------------------------
+Name:      KANJIDIC2 (kanji information) and JMdict (Japanese-English dictionary)
+Author:    James William Breen and the Electronic Dictionary Research and
+           Development Group (EDRDG)
+URL:       https://www.edrdg.org/wiki/index.php/KANJIDIC_Project
+           https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project
+           License: https://www.edrdg.org/edrdg/licence.html
+Obtained:  via jmdict-simplified (https://github.com/scriptin/jmdict-simplified,
+           itself CC BY-SA 4.0), releases 3.6.2+20261012204142 (data.js, N5) and
+           3.6.2+20261019180022 (data-N1..N4, sentences)
+License:   Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+           https://creativecommons.org/licenses/by-sa/4.0/
+Used in:   data.js, data-N1..N4.js, search-index-*.js, quiz-*.js, reading-words.js,
+           reading-tests.js, placement-pools.js, practice-catalog.js,
+           practice-sets.js, study-order-data.js (frequency rank, school grade,
+           stroke count), component-glyphs.js, phonetic-families.js (on readings),
+           links*.js (radical meanings), and the JMdict readings in
+           context-sentences-*.js and sentences-N*.js.
+Changes:   selected, reformatted, merged with other sources, and given
+           app-written keywords and lesson groupings.
+Required attribution wording. The EDRDG license page says, verbatim:
+  "The dictionary files are made available under a Creative Commons
+  Attribution-ShareAlike Licence (V4.0)."
+  "acknowledge the usage and source of the files in the documentation,
+  publicity material, WWW site of the package/server, etc."
+  "provide links to either local copies of the documentation and licence files
+  or to the locations of the files at Monash University or at the EDRDG site."
+  "For smartphone and tablet apps, acknowledgement must be made, e.g. on a
+  separate screen accessed from a menu, such as one labelled "About",
+  "Sources", etc. It is not sufficient just to mention it on a start-up/launch
+  page of the app."
+  "Users of material from the files must NOT claim copyright over that material."
+  The page also requires "a procedure for regular updating of the data from the
+  most recent versions available".
+
+------------------------------------------------------------------------------
+2. KanjiVG  (stroke shapes, stroke order, components)
+------------------------------------------------------------------------------
+Name:      KanjiVG (Kanji Vector Graphics)
+Author:    Ulrich Apel
+URL:       https://kanjivg.tagaini.net/
+Version:   commit 70a0b7ae (data.js, N5); release r20260714,
+           kanjivg-20260714-main.zip (data-N1..N4, kana.js, stroke-topology)
+License:   Creative Commons Attribution-Share Alike 3.0 (CC BY-SA 3.0)
+           https://creativecommons.org/licenses/by-sa/3.0/
+Used in:   stroke paths in data.js and data-N*.js, kana.js, stroke-topology-*.js,
+           nested-groups.js, component-glyphs.js, confusables.js,
+           proportion-rules-*.js, hook-rules-data.js, hook-categories.js,
+           prefix-lookalikes.js, phonetic-families.js (kvg:phon), the component
+           data behind search-index-*.js and practice-catalog.js, and the stroke
+           checker in index.html, which compares the user's strokes with KanjiVG.
+Changes:   paths converted to the app's data format; derived features computed.
+Copyright line, verbatim from the KanjiVG site:
+  "KanjiVG is copyright © 2009-2026 Ulrich Apel. It is released under the
+  Creative Commons Attribution-Share Alike 3.0 license."
+The license asks the user, verbatim from the deed, to:
+  "give appropriate credit, provide a link to the license, and indicate if
+  changes were made."
+  "If you remix, transform, or build upon the material, you must distribute
+  your contributions under the same license as the original."
+
+------------------------------------------------------------------------------
+3. Tatoeba  (example sentences)
+------------------------------------------------------------------------------
+Name:      Tatoeba sentence collection
+Author:    the Tatoeba contributors, named per sentence in the data
+           (jaAuthor / enAuthor; null = account no longer listed)
+URL:       https://tatoeba.org
+Version:   downloaded 2026-10-26 (see meta.sources in context-sentences-n5.js)
+License:   Creative Commons Attribution 2.0 France (CC BY 2.0 FR)
+           https://creativecommons.org/licenses/by/2.0/fr/
+Used in:   sentences-N1..N5.js, context-sentences-n1..n5.js
+Changes:   sentences selected per kanji and word; readings added from JMdict.
+The Tatoeba terms of use say, verbatim:
+  "Tatoeba's technical infrastructure uses the default Creative Commons
+  Attribution 2.0 France license (CC-BY 2.0 FR) for the use of textual
+  sentences. The BY mention implies a single restriction on the use, reuse,
+  modification and distribution of the sentence: a condition of attribution.
+  That is, using, reusing, modifying and distributing the sentence is only
+  allowed if the name of the author is cited."
+The license deed adds, verbatim:
+  "Vous devez créditer l'Œuvre, intégrer un lien vers la licence et indiquer
+  si des modifications ont été effectuées à l'Oeuvre."
+The app shows the per-sentence authors and the license link in Settings > About
+and beside the sentences.
+
+------------------------------------------------------------------------------
+4. JLPT level lists  (Jonathan Waller, tanos.co.uk)
+------------------------------------------------------------------------------
+Name:      JLPT Resources lists (old JLPT level 4 for N5; new JLPT levels for N4-N1)
+Author:    Jonathan Waller
+URL:       https://www.tanos.co.uk/jlpt/   Terms: https://www.tanos.co.uk/jlpt/sharing/
+Obtained:  N5 vocabulary via jamsinclair/open-anki-jlpt-decks (n5.csv);
+           N-levels via Jisho and github.com/davidluzgouveia/kanji-data
+           (commit 00fd7079c3890f430759536f91aa5e854ec0ca4f, field jlpt_new)
+License:   Creative Commons "BY" (the site names no version)
+Used in:   the level and lesson assignment in data.js and data-N*.js
+Required credit, verbatim from the tanos.co.uk sharing page:
+  "Everything on this site (that I'm not selling), is licenced under Creative
+  Commons "BY". Basically this means... use anything here however you like
+  (commercial or non-commercial), but credit my site. (A link would be nice.)"
+
+------------------------------------------------------------------------------
+5. Repackaged JLPT lists  (two MIT-licensed GitHub projects)
+------------------------------------------------------------------------------
+Name:      open-anki-jlpt-decks            Author: Jamie Sinclair (c) 2020
+URL:       https://github.com/jamsinclair/open-anki-jlpt-decks
+Name:      kanji-data                      Author: David Gouveia (c) 2019
+URL:       https://github.com/davidluzgouveia/kanji-data
+License:   MIT License (both)
+Used for:  the JLPT lists in item 4 (build time only; no file of either project
+           is shipped as-is)
+MIT condition, verbatim: "The above copyright notice and this permission notice
+shall be included in all copies or substantial portions of the Software."
+
+------------------------------------------------------------------------------
+6. Jisho.org  (radical numbers only)
+------------------------------------------------------------------------------
+Name:      Jisho.org
+Author:    Kim Ahlstrom, Miwa Ahlstrom and Andrew Plummer
+URL:       https://jisho.org/about
+Used in:   radical numbers, looked up at build time only. No Jisho.org text is
+           shipped: the 75 N5 component keywords that earlier builds took from
+           Jisho.org were replaced by the app's own keywords (see
+           "App-written content").
+
+----
+7. Japanese Wikipedia  (radical names)
+------------------------------------------------------------------------------
+Name:      Japanese Wikipedia, article on radicals (部首)
+Author:    Wikipedia contributors
+URL:       https://ja.wikipedia.org/wiki/部首
+License:   text dual-licensed CC BY-SA 4.0 and GFDL
+           https://creativecommons.org/licenses/by-sa/4.0/
+Used in:   component names marked nameSrc "ja.wikipedia 部首 article" across
+           data.js (53), data-N1.js (1,257), data-N2.js (403), data-N3.js (392),
+           and data-N4.js (168).
+
+------------------------------------------------------------------------------
+8. Unicode Unihan  (stroke-count tie-breaker)
+------------------------------------------------------------------------------
+Name:      Unihan database (kTotalStrokes)
+Author:    Unicode, Inc.
+URL:       https://www.unicode.org/charts/unihan.html
+License:   Unicode License V3   https://www.unicode.org/license.txt
+Used in:   component-glyphs.js notes that record which stroke count was kept.
+Required notice, verbatim from the license:
+  "Copyright © 1991-2026 Unicode, Inc."
+  "Permission is hereby granted, free of charge, to any person obtaining a
+  copy of data files and any associated documentation (the "Data Files") or
+  software and any associated documentation (the "Software") to deal in the
+  Data Files or Software without restriction, including without limitation
+  the rights to use, copy, modify, merge, publish, distribute, and/or sell
+  copies of the Data Files or Software, and to permit persons to whom the
+  Data Files or Software are furnished to do so, provided that either (a)
+  this copyright and permission notice appear with all copies of the Data
+  Files or Software, or (b) this copyright and permission notice appear in
+  associated Documentation."
+
+------------------------------------------------------------------------------
+9. Caladea  (the only bundled font)
+------------------------------------------------------------------------------
+Name:      Caladea (Regular, Bold, Italic), a metric-compatible substitute for
+           Cambria
+Author:    Copyright 2012 The Caladea Project Authors; designers Carolina
+           Giovagnoli and Andres Torresi (Huerta Tipografica)
+URL:       https://github.com/huertatipografica/Caladea
+License:   SIL Open Font License, Version 1.1 (OFL-1.1)
+           https://openfontlicense.org/
+Used in:   fonts/Caladea-Regular.ttf, fonts/Caladea-Bold.ttf,
+           fonts/Caladea-Italic.ttf, loaded by @font-face in index.html and
+           v16-theme.css for Latin text when Cambria is not installed.
+The font files carry their own copyright and license text in their metadata.
+OFL condition 2, verbatim: "Original or Modified Versions of the Font Software
+may be bundled, redistributed and/or sold with any software, provided that each
+copy contains the above copyright notice and this license."
+No other font is bundled. Other font names in the CSS (Cambria, Hiragino, Yu,
+Noto, UD Digi Kyokasho, Klee One and others) only name fonts already installed
+on the device.
+
+------------------------------------------------------------------------------
+10. FSRS-5  (spaced-repetition algorithm)
+------------------------------------------------------------------------------
+Name:      FSRS (Free Spaced Repetition Scheduler), version 5
+Author:    Jarrett Ye / Open Spaced Repetition
+URL:       https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm
+           https://github.com/open-spaced-repetition/ts-fsrs
+           https://github.com/open-spaced-repetition/py-fsrs
+License:   MIT License, "Copyright (c) 2026 Open Spaced Repetition"
+           (ts-fsrs; py-fsrs and fsrs4anki are MIT too)
+Used in:   scheduler-model.js, a re-implementation of the published FSRS-5
+           formulas using the published default weights (19 weights).
+
+------------------------------------------------------------------------------
+11. Research cited for the learning design and defaults
+------------------------------------------------------------------------------
+These works are cited, not copied: no text, figures or data from them ship in
+the app. They are listed because they informed the design and the defaults.
+Full references are in RESEARCH.md and kanji-team/ACQUISITION_RESEARCH.md.
+
+Spacing and retrieval
+- Cepeda et al. 2006, Psychological Bulletin, doi:10.1037/0033-2909.132.3.354
+- Cepeda et al. 2008, Psychological Science, doi:10.1111/j.1467-9280.2008.02209.x
+- Roediger & Karpicke 2006, Psychological Science, doi:10.1111/j.1467-9280.2006.01693.x
+- Dunlosky et al. 2013, Psychological Science in the Public Interest, doi:10.1177/1529100612453266
+- Rawson & Dunlosky 2011, doi:10.1037/a0023956; Rawson & Dunlosky 2022, Current Directions in Psychological Science
+- Bloom & Shuell 1981, Journal of Educational Research, doi:10.1080/00220671.1981.10885317
+Interleaving and contrast
+- Rohrer & Taylor 2007, Instructional Science, doi:10.1007/s11251-007-9015-8
+- Kornell & Bjork 2008, Psychological Science, doi:10.1111/j.1467-9280.2008.02127.x
+- Kang & Pashler 2012, Applied Cognitive Psychology, doi:10.1002/acp.1801
+Guessing before learning
+- Kornell, Hays & Bjork 2009, doi:10.1037/a0015729
+- Richland, Kornell & Kao 2009, doi:10.1037/a0016496
+- St. Hilaire, Chan & Ahn 2023, Psychonomic Bulletin & Review, doi:10.3758/s13423-023-02353-8
+Handwriting
+- Guan et al. 2011, Journal of Educational Psychology, doi:10.1037/a0023730
+- Longcamp et al. 2005, Acta Psychologica, doi:10.1016/j.actpsy.2004.10.019
+- Xu, Chang, Zhang & Perfetti 2013, Foreign Language Annals, doi:10.1111/flan.12040
+- Tan et al. 2005, PNAS, doi:10.1073/pnas.0503523102
+- Lu, Ostrow & Heffernan 2019, AERA Open, doi:10.1177/2332858419890326
+Components, radicals and phonetics
+- Taft & Chung 1999, Psychologia 42(4)
+- Flaherty & Noguchi 1998, JALT Journal 20(2)
+- Kuo et al. 2015, Frontiers in Psychology, PMC4550700
+- Toyoda, Firdaus & Kano 2013, Japanese Language and Literature 47(2)
+- Toyoda 2009, e-FLT 6(1)
+- Liu, Zhang & Li 2020, Language Teaching Research, doi:10.1177/1362168820933189
+- Zhang & Roberts 2019, System, doi:10.1016/j.system.2019.02.007
+Mnemonics and strategies
+- Kuo & Hooper 2004, ETR&D 52(3), doi:10.1007/bf02504673
+- Wang & Thomas 1992, Language Learning, doi:10.1111/j.1467-1770.1992.tb01340.x
+- Lee & Tse 2026, Reading and Writing, doi:10.1007/s11145-026-10851-z
+- Shen 2005, System, doi:10.1016/j.system.2004.11.001
+- "Kanji learning strategies and language background", APJSFL 2025, doi:10.1186/s40862-025-00379-0
+Words, context, frequency
+- Mori 2003, Modern Language Journal, doi:10.1111/1540-4781.00198
+- Nation, Learning Vocabulary in Another Language, Cambridge University Press, doi:10.1017/CBO9781139524759
+Difficulty, fading and feedback
+- Bjork & Bjork 2011, "Making things hard on yourself, but in a good way"
+- Renkl & Atkinson 2003, Educational Psychologist, doi:10.1207/S15326985EP3801_3
+- Butler, Karpicke & Roediger 2007, Journal of Experimental Psychology: Applied, doi:10.1037/1076-898X.13.4.273
+
+------------------------------------------------------------------------------
+App-written content
+------------------------------------------------------------------------------
+The memory links (links.js, links-N*.js, kana-links.js), the "original keyword
+table" component keywords (including all N5 component keywords), tips, UI text
+and code were written for this app.
+
+------------------------------------------------------------------------------
+License notes  (read before relying on "All rights reserved")
+------------------------------------------------------------------------------
+1. SHARE-ALIKE CONFLICT. The data files derived from KanjiVG (CC BY-SA 3.0) and
+   from KANJIDIC2/JMdict (CC BY-SA 4.0), and the Wikipedia radical names
+   (CC BY-SA 4.0), are adapted material. Share-alike requires adapted material
+   to be shared under the same or a compatible license, and forbids extra terms
+   that restrict the rights the license gives. "All rights reserved" on those
+   data files would be such a restriction. The copyright line at the top
+   therefore applies to the app's own code and original text only, not to the
+   derived data. EDRDG also says users "must NOT claim copyright over that
+   material". A plain statement in the repo or README that the derived data
+   stays under CC BY-SA 3.0 (KanjiVG) and CC BY-SA 4.0 (EDRDG, Wikipedia) is
+   needed. Alexander decides the wording; no LICENSE file is added here.
+2. The EDRDG terms ask tablet apps to show the acknowledgement on a separate
+   screen reached from a menu, such as "About". Settings > About names KANJIDIC2
+   (EDRDG, CC BY-SA 4.0) and KanjiVG (Ulrich Apel, CC BY-SA 3.0), and lists
+   Tatoeba and JMdict (from the sentence data).
+3. Jisho.org is used only to look up radical numbers at build time; no Jisho.org
+   text is shipped (item 6).
+4. Fonts: the OFL requires the font's copyright notice and license to accompany
+   each copy. They are inside the font files; this NOTICE repeats them.
+5. Tatoeba, Waller/tanos and MIT sources need attribution only, no share-alike.

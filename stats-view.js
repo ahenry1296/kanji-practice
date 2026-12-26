@@ -1,5 +1,5 @@
 /*
- * stats-view.js — v16 R15 progress screen (new file; Botfour decides where to mount it).
+ * stats-view.js — v16 R15 progress screen (mounted by v16-views.js).
  *   const v = StatsView.mount(el, { storage: localStorage });   // → { update(), unmount() }
  * Data: V15.stats(storage, {now, tzOffsetMin}) (read-only; see stats-model.js). This view never writes storage.
  * Styling: scoped to .sv-root, injected once as <style id="sv-style">; colours only from v16-theme / index.html
@@ -36,7 +36,7 @@
 .sv-root ul.sv-weak{padding-left:18px;margin:0}
 .sv-root .sv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}`;
 
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = typeof require === 'function' ? require('./html-escape.js').esc : root.HtmlEscape.esc;
   const pct = (x) => (x === null || x === undefined ? '—' : Math.round(x * 100) + '%');
 
   function injectCss(doc) {

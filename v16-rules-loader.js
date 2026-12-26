@@ -22,12 +22,12 @@
  *   isHeld(pad)              true while a stroke on that pad waits for rules (index.html blocks Undo/Clear then)
  *   retry()                  retry every failed file and grade the strokes that were waiting on it
  *                            (also automatic: backoff 1 s, 2 s, 4 s … max 30 s while strokes wait, and on 'online')
- *   loading                  true while any rule file is being fetched (the flag for Botfour's UI)
+ *   loading                  true while any rule file is being fetched (the flag for UI)
  *   error                    the last load Error, or null
- * Events on window (for Botfour's UI): 'v16:rules-loading' {levels}, 'v16:rules-ready' {levels},
+ * Events on window (for UI): 'v16:rules-loading' {levels}, 'v16:rules-ready' {levels},
  *   'v16:rules-error' {level, error}. While a held stroke waits on a failed file, a small
  *   alert bar (#v16-rules-error, role=alert) with a Retry button is shown; it goes away once the rules are in.
- *   R21-fix1: the bar is plain DOM with inline styles so it works without any B4 file; Botfour may restyle it.
+ *   R21-fix1: the bar is plain DOM with inline styles so it works without any view file; it may be restyled.
  */
 (function () {
   'use strict';

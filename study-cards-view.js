@@ -1,5 +1,5 @@
 /*
- * study-cards-view.js — v16 R17 study cards (new file; Botfour decides where to show them).
+ * study-cards-view.js — v16 R17 study cards (mounted by v16-views.js).
  * Four renderers, each  StudyCards.<name>.mount(el, data, opts) → { unmount() }  (opts.renderGlyph: see glyphHtml):
  *   weakSpot        (R10 diagnosis)  'Weak spot: 寺, stroke 4' + stroke highlight → event kanji:practise-component {component, kanji, stroke}
  *   contrastDrill   (R7 look-alikes) both kanji, "which one is …?" → feedback → event kanji:contrast-answer {pair, chosen, correct}
@@ -58,7 +58,7 @@
 .sc-root ol{margin:6px 0;padding-left:24px}
 .sc-root :focus-visible{outline:3px solid var(--sc-accent);outline-offset:2px}`;
 
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = typeof require === 'function' ? require('./html-escape.js').esc : root.HtmlEscape.esc;
   const lib = (opts, name) => (opts && opts[name]) || root[name] || null;
   const list = (a) => (Array.isArray(a) ? a.filter((x) => typeof x === 'string' && x) : []);
   /** "time, hour" / "ジ · とき" from the data, or '' when the data has none. */
@@ -234,7 +234,7 @@ ${done && d.note ? `<p class="sc-note">${esc(d.note)}</p>` : ''}`;
         if (r.verdict !== 'wrong' && r.readingCertain === false) fb += ' (Any reading of this word was accepted.)';
       }
       const a = p.attribution || { text: '', links: [] };
-      // fix2 (B2 QA): the source credit (.sc-attr) sits directly after the sentence it credits,
+      // fix2 (QA): the source credit (.sc-attr) sits directly after the sentence it credits,
       // before the English note, the form and the feedback.
       return `<h3>Read the highlighted word</h3>
 <p class="sc-sentence" lang="ja">${esc(p.before)}<mark>${esc(p.word)}</mark>${esc(p.after)}</p>

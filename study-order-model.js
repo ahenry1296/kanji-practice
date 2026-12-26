@@ -1,7 +1,7 @@
 /*
- * study-order-model.js — v16 R27 alternate study orders (Botfive). Exposes window.StudyOrder (pure logic) and
+ * study-order-model.js — v16 R27 alternate study orders. Exposes window.StudyOrder (pure logic) and
  * window.V16StudyOrder (thin storage wrapper); CommonJS for tests. Design: kanji-team/R27-study-order.md;
- * UI hooks for Botfour: kanji-team/R27-study-order-hooks.md.
+ * UI hooks: kanji-team/R27-study-order-hooks.md.
  *
  * Why (MARKET_RESEARCH.md §2 pain #2 "control over order and pace", backlog #11 "alternate study orders (JLPT,
  * Heisig/RTK, WaniKani, Genki)"; R26 did the "already know" half): the learner chooses the order in which a level's

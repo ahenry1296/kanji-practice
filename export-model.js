@@ -26,7 +26,10 @@
   const EXCLUDED = [BACKUP_KEY, 'sched:backup', 'ranks:corrupt'];
   const EXCLUDED_PREFIXES = ['rec:corrupt:'];   // byte-for-byte copies of corrupt rec: values (V16-RC fix 1)
   // Keys whose value must be valid JSON (an object) for the file to pass validation.
-  const JSON_KEYS = ['ranks', 'sched', 'sched:settings', 'habit', 'contrast', 'leech', 'vacation', 'settings', 'diagnosis', 'v16:weakspot', 'v16:notes', 'v16:known-import', 'v16:study-order', 'v16:unlock', 'v16:reading-font', 'v16:meaning-pretest', 'v16:pretest-stats'];   // R24: v16:weakspot is exported by the v16: prefix; listed here so import checks it is JSON; R25/R26/R27/R28/R31: same for v16:notes, v16:known-import, v16:study-order, v16:unlock, v16:reading-font; R33: v16:meaning-pretest, v16:pretest-stats
+  const JSON_KEYS = ['ranks', 'sched', 'sched:settings', 'habit', 'contrast', 'leech', 'vacation', 'settings', 'diagnosis',
+    // v16: keys are exported by prefix; listed so import checks they are JSON
+    'v16:weakspot', 'v16:notes', 'v16:known-import', 'v16:study-order', 'v16:unlock', 'v16:reading-font', 'v16:parts-preview',
+    'v16:sound', 'v16:mixed-review', 'v16:novelty-size', 'v16:lesson-recap', 'v16:recap-stats', 'v16:meaning-pretest', 'v16:pretest-stats'];
   const MAX_KEYS = 20000;               // sanity cap against a bogus/huge file
 
   function isAppKey(key) {

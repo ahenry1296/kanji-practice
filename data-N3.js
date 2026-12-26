@@ -25,16 +25,16 @@
       "jmdict": "1253900"
      },
      {
-      "w": "外米",
-      "r": "がいまい",
-      "m": "foreign rice",
-      "jmdict": "1204090"
+      "w": "米国",
+      "r": "べいこく",
+      "m": "(United States of) America; USA; US",
+      "jmdict": "1508900"
      },
      {
-      "w": "耳目",
-      "r": "じもく",
-      "m": "eyes and ears; seeing and hearing",
-      "jmdict": "1317320"
+      "w": "耳元",
+      "r": "みみもと",
+      "m": "close to the ear",
+      "jmdict": "1611820"
      }
     ]
    },
@@ -43,10 +43,10 @@
     "title": "Genius & stone",
     "words": [
      {
-      "w": "多才",
-      "r": "たさい",
-      "m": "talented",
-      "jmdict": "1407690"
+      "w": "天才",
+      "r": "てんさい",
+      "m": "genius; prodigy; natural gift",
+      "jmdict": "1439090"
      },
      {
       "w": "一石",
@@ -61,10 +61,10 @@
       "jmdict": "1234260"
      },
      {
-      "w": "余す",
-      "r": "あます",
-      "m": "to save; to leave over; to spare",
-      "jmdict": "1543860"
+      "w": "余地",
+      "r": "よち",
+      "m": "space; room; unused land",
+      "jmdict": "1544380"
      },
      {
       "w": "正直",
@@ -163,10 +163,10 @@
       "jmdict": "1260800"
      },
      {
-      "w": "未だ",
-      "r": "まだ",
-      "m": "still; as yet; only",
-      "jmdict": "1527110"
+      "w": "未来",
+      "r": "みらい",
+      "m": "(distant) future",
+      "jmdict": "1528060"
      },
      {
       "w": "安全",
@@ -175,10 +175,10 @@
       "jmdict": "1153930"
      },
      {
-      "w": "在る",
-      "r": "ある",
-      "m": "to be; to exist; to live",
-      "jmdict": "1296400"
+      "w": "不在",
+      "r": "ふざい",
+      "m": "absence",
+      "jmdict": "1492460"
      }
     ]
    },
@@ -211,10 +211,10 @@
       "jmdict": "1183880"
      },
      {
-      "w": "一助",
-      "r": "いちじょ",
-      "m": "(some small) help; an aid; some assistance",
-      "jmdict": "1163450"
+      "w": "助言",
+      "r": "じょげん",
+      "m": "advice; counsel; suggestion",
+      "jmdict": "1580230"
      }
     ]
    },
@@ -241,10 +241,10 @@
       "jmdict": "1370760"
      },
      {
-      "w": "官界",
-      "r": "かんかい",
-      "m": "bureaucratic world; government circles",
-      "jmdict": "1211640"
+      "w": "高官",
+      "r": "こうかん",
+      "m": "high official",
+      "jmdict": "1283330"
      },
      {
       "w": "果て",
@@ -259,10 +259,10 @@
     "title": "Wish & tool",
     "words": [
      {
-      "w": "通念",
-      "r": "つうねん",
-      "m": "common idea; common wisdom; generally accepted idea",
-      "jmdict": "1433500"
+      "w": "入念",
+      "r": "にゅうねん",
+      "m": "careful; elaborate; scrupulous",
+      "jmdict": "1466670"
      },
      {
       "w": "雨具",
@@ -271,10 +271,10 @@
       "jmdict": "1171940"
      },
      {
-      "w": "後妻",
-      "r": "ごさい",
-      "m": "second wife",
-      "jmdict": "1269650"
+      "w": "夫妻",
+      "r": "ふさい",
+      "m": "husband and wife; married couple",
+      "jmdict": "1496520"
      },
      {
       "w": "一昔",
@@ -301,10 +301,10 @@
       "jmdict": "1203940"
      },
      {
-      "w": "一首",
-      "r": "いっしゅ",
-      "m": "one tanka; one poem",
-      "jmdict": "1163190"
+      "w": "首相",
+      "r": "しゅしょう",
+      "m": "prime minister; chancellor (Germany, Austria, etc.); premier",
+      "jmdict": "1329300"
      },
      {
       "w": "一面",
@@ -337,10 +337,10 @@
       "jmdict": "1429700"
      },
      {
-      "w": "背く",
-      "r": "そむく",
-      "m": "to run counter to; to go against; to disobey",
-      "jmdict": "1472680"
+      "w": "背中",
+      "r": "せなか",
+      "m": "back (of the body)",
+      "jmdict": "1472800"
      },
      {
       "w": "気候",
@@ -379,10 +379,10 @@
       "jmdict": "1163870"
      },
      {
-      "w": "安眠",
-      "r": "あんみん",
-      "m": "sound sleep; good sleep; quiet sleep",
-      "jmdict": "1154270"
+      "w": "不眠",
+      "r": "ふみん",
+      "m": "sleeplessness; insomnia; wakefulness",
+      "jmdict": "1495010"
      },
      {
       "w": "恥じる",
@@ -415,10 +415,10 @@
       "jmdict": "1361650"
      },
      {
-      "w": "学術",
-      "r": "がくじゅつ",
-      "m": "science; learning; scholarship",
-      "jmdict": "1206870"
+      "w": "手術",
+      "r": "しゅじゅつ",
+      "m": "surgery; operation; procedure",
+      "jmdict": "1327790"
      },
      {
       "w": "訪日",
@@ -445,10 +445,10 @@
       "jmdict": "1232860"
      },
      {
-      "w": "探る",
-      "r": "さぐる",
-      "m": "to feel around for; to fumble for; to grope for",
-      "jmdict": "1418260"
+      "w": "手探り",
+      "r": "てさぐり",
+      "m": "fumbling; groping",
+      "jmdict": "1328100"
      },
      {
       "w": "景気",
@@ -481,10 +481,10 @@
       "jmdict": "1483190"
      },
      {
-      "w": "悪寒",
-      "r": "おかん",
-      "m": "chill; shakes; ague",
-      "jmdict": "1151510"
+      "w": "寒い",
+      "r": "さむい",
+      "m": "cold (e.g. weather)",
+      "jmdict": "1210360"
      },
      {
       "w": "空想",
@@ -553,16 +553,16 @@
       "jmdict": "1203460"
      },
      {
-      "w": "事由",
+      "w": "自由",
       "r": "じゆう",
-      "m": "reason; cause; whys and wherefores",
-      "jmdict": "1314510"
+      "m": "freedom; liberty",
+      "jmdict": "1318720"
      },
      {
-      "w": "上申",
-      "r": "じょうしん",
-      "m": "report to a superior",
-      "jmdict": "1353520"
+      "w": "申し出",
+      "r": "もうしで",
+      "m": "proposal; offer; request",
+      "jmdict": "1362920"
      },
      {
       "w": "一両",
@@ -625,22 +625,22 @@
       "jmdict": "1293700"
      },
      {
-      "w": "反る",
-      "r": "そる",
-      "m": "to warp; to curve; to arch",
-      "jmdict": "1480170"
+      "w": "反映",
+      "r": "はんえい",
+      "m": "reflection (of light)",
+      "jmdict": "1601160"
      },
      {
-      "w": "原画",
-      "r": "げんが",
-      "m": "original picture",
-      "jmdict": "1261250"
+      "w": "原子",
+      "r": "げんし",
+      "m": "atom",
+      "jmdict": "1261570"
      },
      {
-      "w": "お産",
-      "r": "おさん",
-      "m": "(giving) birth; childbirth; delivery",
-      "jmdict": "1001960"
+      "w": "生産",
+      "r": "せいさん",
+      "m": "production; manufacture",
+      "jmdict": "1378990"
      },
      {
       "w": "引く",
@@ -715,10 +715,10 @@
       "jmdict": "1532710"
      },
      {
-      "w": "ソ連",
-      "r": "ソれん",
-      "m": "Soviet Union; USSR",
-      "jmdict": "1075680"
+      "w": "連中",
+      "r": "れんちゅう",
+      "m": "company; lot; people",
+      "jmdict": "1559700"
      }
     ]
    },
@@ -733,10 +733,10 @@
       "jmdict": "1190370"
      },
      {
-      "w": "帰途",
-      "r": "きと",
-      "m": "(the) way home; return trip; (the) way back",
-      "jmdict": "1221450"
+      "w": "途中",
+      "r": "とちゅう",
+      "m": "on the way; en route",
+      "jmdict": "1582200"
      },
      {
       "w": "外交",
@@ -769,16 +769,16 @@
       "jmdict": "1320170"
      },
      {
-      "w": "市会",
-      "r": "しかい",
-      "m": "city council",
-      "jmdict": "1308150"
+      "w": "市場",
+      "r": "しじょう",
+      "m": "market (financial, stock, domestic, etc.); marketplace; exchange",
+      "jmdict": "1308305"
      },
      {
-      "w": "一件",
-      "r": "いっけん",
-      "m": "(one) matter; (one) item; (one) case",
-      "jmdict": "1162140"
+      "w": "事件",
+      "r": "じけん",
+      "m": "event; affair; incident",
+      "jmdict": "1313830"
      },
      {
       "w": "一位",
@@ -799,28 +799,28 @@
     "title": "Person group 2",
     "words": [
      {
-      "w": "供出",
-      "r": "きょうしゅつ",
-      "m": "obligatory supply (of goods to the government, e.g. during wartime); delivery (to the government at a fixed price, e.g. of rice)",
-      "jmdict": "1233700"
+      "w": "子供",
+      "r": "こども",
+      "m": "child; children",
+      "jmdict": "1307850"
      },
      {
-      "w": "外信",
-      "r": "がいしん",
-      "m": "external communication",
-      "jmdict": "1203840"
+      "w": "信用",
+      "r": "しんよう",
+      "m": "confidence; trust; faith",
+      "jmdict": "1359620"
      },
      {
-      "w": "大便",
-      "r": "だいべん",
-      "m": "feces; faeces; excrement",
-      "jmdict": "1415010"
+      "w": "便り",
+      "r": "たより",
+      "m": "news; tidings; information",
+      "jmdict": "1512410"
      },
      {
-      "w": "安値",
-      "r": "やすね",
-      "m": "low price",
-      "jmdict": "1154080"
+      "w": "値段",
+      "r": "ねだん",
+      "m": "price; cost",
+      "jmdict": "1600160"
      },
      {
       "w": "働き",
@@ -841,16 +841,16 @@
       "jmdict": "1151470"
      },
      {
-      "w": "外付",
-      "r": "そとづけ",
-      "m": "external (hard drive, disk drive, etc.)",
-      "jmdict": "1204060"
+      "w": "日付",
+      "r": "ひづけ",
+      "m": "date; dating",
+      "jmdict": "1464340"
      },
      {
-      "w": "相対",
-      "r": "あいたい",
-      "m": "involving only the parties concerned; tete-a-tete",
-      "jmdict": "1401100"
+      "w": "反対",
+      "r": "はんたい",
+      "m": "opposition; resistance; antagonism",
+      "jmdict": "1480670"
      },
      {
       "w": "他に",
@@ -859,10 +859,10 @@
       "jmdict": "1203280"
      },
      {
-      "w": "一任",
-      "r": "いちにん",
-      "m": "entrusting (everything to); leaving (a matter) entirely with",
-      "jmdict": "1165550"
+      "w": "新任",
+      "r": "しんにん",
+      "m": "newly appointed; inaugural",
+      "jmdict": "1362280"
      }
     ]
    },
@@ -931,10 +931,10 @@
       "jmdict": "1379940"
      },
      {
-      "w": "駅伝",
-      "r": "えきでん",
-      "m": "long-distance relay race",
-      "jmdict": "1175200"
+      "w": "お手伝い",
+      "r": "おてつだい",
+      "m": "maid; helper",
+      "jmdict": "1612810"
      }
     ]
    },
@@ -979,22 +979,22 @@
     "title": "Busy & nature",
     "words": [
      {
-      "w": "安打",
-      "r": "あんだ",
-      "m": "safe hit",
-      "jmdict": "1154060"
+      "w": "打者",
+      "r": "だしゃ",
+      "m": "batter",
+      "jmdict": "1408900"
      },
      {
-      "w": "元老",
-      "r": "げんろう",
-      "m": "elder statesman; doyen; old-timer",
-      "jmdict": "1261090"
+      "w": "老人",
+      "r": "ろうじん",
+      "m": "old person; senior citizen; the aged",
+      "jmdict": "1561090"
      },
      {
-      "w": "一曲",
-      "r": "いっきょく",
-      "m": "tune (melody, piece of music)",
-      "jmdict": "1161930"
+      "w": "作曲",
+      "r": "さっきょく",
+      "m": "composition (of music); setting; writing music",
+      "jmdict": "1297650"
      },
      {
       "w": "多忙",
@@ -1021,10 +1021,10 @@
       "jmdict": "1314010"
      },
      {
-      "w": "公判",
-      "r": "こうはん",
-      "m": "public hearing; trial",
-      "jmdict": "1274510"
+      "w": "判断",
+      "r": "はんだん",
+      "m": "judgment; judgement; decision",
+      "jmdict": "1478620"
      },
      {
       "w": "規制",
@@ -1033,16 +1033,16 @@
       "jmdict": "1223010"
      },
      {
-      "w": "学割",
-      "r": "がくわり",
-      "m": "student discount",
-      "jmdict": "1206630"
+      "w": "割引",
+      "r": "わりびき",
+      "m": "discount; reduction; rebate",
+      "jmdict": "1606950"
      },
      {
-      "w": "後列",
-      "r": "こうれつ",
-      "m": "back row; rear rank",
-      "jmdict": "1270170"
+      "w": "列車",
+      "r": "れっしゃ",
+      "m": "train; railway train",
+      "jmdict": "1558370"
      }
     ]
    },
@@ -1069,16 +1069,16 @@
       "jmdict": "1174720"
      },
      {
-      "w": "音程",
-      "r": "おんてい",
-      "m": "interval; step",
-      "jmdict": "1183970"
+      "w": "程度",
+      "r": "ていど",
+      "m": "degree; amount; grade",
+      "jmdict": "1436540"
      },
      {
-      "w": "好投",
-      "r": "こうとう",
-      "m": "good (nice) pitching",
-      "jmdict": "1277770"
+      "w": "投手",
+      "r": "とうしゅ",
+      "m": "pitcher",
+      "jmdict": "1447260"
      }
     ]
    },
@@ -1123,10 +1123,10 @@
     "title": "Role & light",
     "words": [
      {
-      "w": "悪役",
-      "r": "あくやく",
-      "m": "villain; baddie; the villain's part",
-      "jmdict": "1152540"
+      "w": "役割",
+      "r": "やくわり",
+      "m": "part; assigning (allotment of) parts; role",
+      "jmdict": "1538000"
      },
      {
       "w": "完全",
@@ -1141,10 +1141,10 @@
       "jmdict": "1263490"
      },
      {
-      "w": "画商",
-      "r": "がしょう",
-      "m": "picture dealer; commercial art gallery",
-      "jmdict": "1197280"
+      "w": "商品",
+      "r": "しょうひん",
+      "m": "commodity; article of commerce; goods",
+      "jmdict": "1347310"
      },
      {
       "w": "観光",
@@ -1207,10 +1207,10 @@
       "jmdict": "1253180"
      },
      {
-      "w": "寒冷",
-      "r": "かんれい",
-      "m": "cold; coldness; chilliness",
-      "jmdict": "1210560"
+      "w": "冷たい",
+      "r": "つめたい",
+      "m": "cold (to the touch); chilly; icy",
+      "jmdict": "1556730"
      },
      {
       "w": "戻す",
@@ -1237,10 +1237,10 @@
       "jmdict": "1231720"
      },
      {
-      "w": "医局",
-      "r": "いきょく",
-      "m": "medical office (esp. in a hospital); doctor's office",
-      "jmdict": "1159920"
+      "w": "当局",
+      "r": "とうきょく",
+      "m": "authorities; relevant authorities; authorities concerned",
+      "jmdict": "1449030"
      },
      {
       "w": "右折",
@@ -1267,16 +1267,16 @@
     "title": "Water group 1",
     "words": [
      {
-      "w": "意表",
-      "r": "いひょう",
-      "m": "surprise; something unexpected",
-      "jmdict": "1156790"
+      "w": "表現",
+      "r": "ひょうげん",
+      "m": "expression; representation; description",
+      "jmdict": "1489510"
      },
      {
-      "w": "工法",
-      "r": "こうほう",
-      "m": "method of construction",
-      "jmdict": "1278250"
+      "w": "方法",
+      "r": "ほうほう",
+      "m": "method; way; manner",
+      "jmdict": "1517090"
      },
      {
       "w": "治安",
@@ -1303,10 +1303,10 @@
     "title": "Water group 2",
     "words": [
      {
-      "w": "水洗",
-      "r": "すいせん",
-      "m": "washing with water; rinsing; flushing",
-      "jmdict": "1371760"
+      "w": "手洗い",
+      "r": "てあらい",
+      "m": "washing one's hands; water (or basin, etc.) for washing one's hands",
+      "jmdict": "1328020"
      },
      {
       "w": "消す",
@@ -1327,10 +1327,10 @@
       "jmdict": "1254220"
      },
      {
-      "w": "古参",
-      "r": "こさん",
-      "m": "senior; veteran; old-timer",
-      "jmdict": "1265410"
+      "w": "参加",
+      "r": "さんか",
+      "m": "participation; joining; entry",
+      "jmdict": "1302090"
      }
     ]
    },
@@ -1351,10 +1351,10 @@
       "jmdict": "1192100"
      },
      {
-      "w": "員数",
-      "r": "いんずう",
-      "m": "(total) number (of people or things); count; quota",
-      "jmdict": "1168630"
+      "w": "数学",
+      "r": "すうがく",
+      "m": "mathematics",
+      "jmdict": "1372980"
      },
      {
       "w": "若い",
@@ -1375,10 +1375,10 @@
     "title": "Grass group",
     "words": [
      {
-      "w": "起草",
-      "r": "きそう",
-      "m": "drafting (e.g. a bill); drawing up",
-      "jmdict": "1223850"
+      "w": "草原",
+      "r": "そうげん",
+      "m": "grassy field; grassland; meadow",
+      "jmdict": "1401970"
      },
      {
       "w": "守備",
@@ -1393,10 +1393,10 @@
       "jmdict": "1264540"
      },
      {
-      "w": "円満",
-      "r": "えんまん",
-      "m": "harmonious; peaceful; happy",
-      "jmdict": "1176200"
+      "w": "満足",
+      "r": "まんぞく",
+      "m": "satisfaction; contentment; gratification",
+      "jmdict": "1526860"
      },
      {
       "w": "医薬",
@@ -1489,10 +1489,10 @@
       "jmdict": "1184690"
      },
      {
-      "w": "開港",
-      "r": "かいこう",
-      "m": "opening a port (seaport, airport, etc.); starting operations at a port",
-      "jmdict": "1202680"
+      "w": "空港",
+      "r": "くうこう",
+      "m": "airport",
+      "jmdict": "1245570"
      },
      {
       "w": "到着",
@@ -1501,10 +1501,10 @@
       "jmdict": "1449870"
      },
      {
-      "w": "倒さ",
-      "r": "さかさ",
-      "m": "inverted; upside down; reversed",
-      "jmdict": "1226970"
+      "w": "倒産",
+      "r": "とうさん",
+      "m": "(corporate) bankruptcy; insolvency; commercial failure",
+      "jmdict": "1445890"
      },
      {
       "w": "怖い",
@@ -1555,10 +1555,10 @@
     "title": "Continue & smoke",
     "words": [
      {
-      "w": "後続",
-      "r": "こうぞく",
-      "m": "succeeding; following; trailing",
-      "jmdict": "1269870"
+      "w": "連続",
+      "r": "れんぞく",
+      "m": "continuation; succession; series",
+      "jmdict": "1559610"
      },
      {
       "w": "一緒",
@@ -1573,10 +1573,10 @@
       "jmdict": "1236580"
      },
      {
-      "w": "煙い",
-      "r": "けむい",
-      "m": "smoky",
-      "jmdict": "1177190"
+      "w": "煙突",
+      "r": "えんとつ",
+      "m": "chimney; smokestack; funnel (of a ship)",
+      "jmdict": "1177320"
      },
      {
       "w": "昨今",
@@ -1603,10 +1603,10 @@
       "jmdict": "1345210"
      },
      {
-      "w": "教祖",
-      "r": "きょうそ",
-      "m": "founder of a religious sect",
-      "jmdict": "1237240"
+      "w": "祖父",
+      "r": "そふ",
+      "m": "grandfather",
+      "jmdict": "1396840"
      },
      {
       "w": "福音",
@@ -1639,10 +1639,10 @@
       "jmdict": "1169610"
      },
      {
-      "w": "下限",
-      "r": "かげん",
-      "m": "lower limit",
-      "jmdict": "1184870"
+      "w": "制限",
+      "r": "せいげん",
+      "m": "restriction; restraint; limitation",
+      "jmdict": "1374700"
      },
      {
       "w": "除く",
@@ -1663,10 +1663,10 @@
     "title": "Shell group 1",
     "words": [
      {
-      "w": "家財",
-      "r": "かざい",
-      "m": "household belongings; household goods",
-      "jmdict": "1191950"
+      "w": "財産",
+      "r": "ざいさん",
+      "m": "property; fortune; assets",
+      "jmdict": "1296820"
      },
      {
       "w": "西側",
@@ -1675,22 +1675,22 @@
       "jmdict": "1380980"
      },
      {
-      "w": "一敗",
-      "r": "いっぱい",
-      "m": "one defeat",
-      "jmdict": "1165660"
+      "w": "失敗",
+      "r": "しっぱい",
+      "m": "failure; mistake; blunder",
+      "jmdict": "1320140"
      },
      {
-      "w": "引責",
-      "r": "いんせき",
-      "m": "taking responsibility",
-      "jmdict": "1169580"
+      "w": "責任",
+      "r": "せきにん",
+      "m": "duty; responsibility (incl. supervision of staff)",
+      "jmdict": "1383180"
      },
      {
-      "w": "貧相",
-      "r": "ひんそう",
-      "m": "poor-looking; impoverished-looking",
-      "jmdict": "1490860"
+      "w": "貧しい",
+      "r": "まずしい",
+      "m": "poor; needy",
+      "jmdict": "1490740"
      }
     ]
    },
@@ -1705,16 +1705,16 @@
       "jmdict": "1198860"
      },
      {
-      "w": "外資",
-      "r": "がいし",
-      "m": "foreign capital (e.g. in a company); foreign investment",
-      "jmdict": "1203730"
+      "w": "資金",
+      "r": "しきん",
+      "m": "funds; capital",
+      "jmdict": "1312700"
      },
      {
-      "w": "賛歌",
-      "r": "さんか",
-      "m": "song of praise; eulogy; paean",
-      "jmdict": "1304140"
+      "w": "賛同",
+      "r": "さんどう",
+      "m": "approval; endorsement",
+      "jmdict": "1304210"
      },
      {
       "w": "集積",
@@ -1735,10 +1735,10 @@
     "title": "All & desire",
     "words": [
      {
-      "w": "医科",
-      "r": "いか",
-      "m": "medical science; medical department",
-      "jmdict": "1159770"
+      "w": "科学",
+      "r": "かがく",
+      "m": "science",
+      "jmdict": "1192700"
      },
      {
       "w": "逃す",
@@ -1747,10 +1747,10 @@
       "jmdict": "1450430"
      },
      {
-      "w": "皆目",
-      "r": "かいもく",
-      "m": "entirely; (not) at all",
-      "jmdict": "1202250"
+      "w": "皆さん",
+      "r": "みなさん",
+      "m": "all; everyone; everybody",
+      "jmdict": "1202170"
      },
      {
       "w": "許容",
@@ -1819,10 +1819,10 @@
       "jmdict": "1175300"
      },
      {
-      "w": "休職",
-      "r": "きゅうしょく",
-      "m": "temporary retirement; leave of absence; suspension from office",
-      "jmdict": "1227840"
+      "w": "退職",
+      "r": "たいしょく",
+      "m": "retirement; resignation",
+      "jmdict": "1411420"
      },
      {
       "w": "意識",
@@ -1879,10 +1879,10 @@
     "title": "Claw group",
     "words": [
      {
-      "w": "在留",
-      "r": "ざいりゅう",
-      "m": "residing (esp. abroad); staying; living",
-      "jmdict": "1296620"
+      "w": "留守",
+      "r": "るす",
+      "m": "absence; being away from home",
+      "jmdict": "1552760"
      },
      {
       "w": "浮き",
@@ -1927,16 +1927,16 @@
       "jmdict": "1417030"
      },
      {
-      "w": "一戦",
-      "r": "いっせん",
-      "m": "battle; game; bout",
-      "jmdict": "1164260"
+      "w": "戦争",
+      "r": "せんそう",
+      "m": "war",
+      "jmdict": "1390360"
      },
      {
-      "w": "学徒",
-      "r": "がくと",
-      "m": "student; follower; students and pupils",
-      "jmdict": "1207000"
+      "w": "生徒",
+      "r": "せいと",
+      "m": "pupil; student; schoolchild",
+      "jmdict": "1379380"
      },
      {
       "w": "恐れ",
@@ -1951,10 +1951,10 @@
     "title": "Laugh & box",
     "words": [
      {
-      "w": "苦笑",
-      "r": "くしょう",
-      "m": "bitter smile; wry smile; strained laugh",
-      "jmdict": "1244500"
+      "w": "大笑い",
+      "r": "おおわらい",
+      "m": "great laughter; burst of laughter",
+      "jmdict": "1414120"
      },
      {
       "w": "一等",
@@ -2023,16 +2023,16 @@
     "title": "Difficult & sun",
     "words": [
      {
-      "w": "海難",
-      "r": "かいなん",
-      "m": "accident at sea; sea disaster; shipwreck",
-      "jmdict": "1201680"
+      "w": "難しい",
+      "r": "むずかしい",
+      "m": "difficult; hard; troublesome",
+      "jmdict": "1460850"
      },
      {
-      "w": "共済",
-      "r": "きょうさい",
-      "m": "mutual aid",
-      "jmdict": "1234410"
+      "w": "経済",
+      "r": "けいざい",
+      "m": "economy; economics",
+      "jmdict": "1251320"
      },
      {
       "w": "お得",
@@ -2071,10 +2071,10 @@
       "jmdict": "1218560"
      },
      {
-      "w": "客船",
-      "r": "きゃくせん",
-      "m": "passenger boat",
-      "jmdict": "1226770"
+      "w": "船長",
+      "r": "せんちょう",
+      "m": "ship's captain; skipper",
+      "jmdict": "1392060"
      },
      {
       "w": "婚約",
@@ -2083,10 +2083,10 @@
       "jmdict": "1289710"
      },
      {
-      "w": "開閉",
-      "r": "かいへい",
-      "m": "opening and shutting; opening and closing",
-      "jmdict": "1202940"
+      "w": "閉店",
+      "r": "へいてん",
+      "m": "closing up shop (for the day)",
+      "jmdict": "1508720"
      }
     ]
    },
@@ -2119,10 +2119,10 @@
       "jmdict": "1217820"
      },
      {
-      "w": "魚類",
-      "r": "ぎょるい",
-      "m": "fish; fishes",
-      "jmdict": "1233220"
+      "w": "書類",
+      "r": "しょるい",
+      "m": "document; papers",
+      "jmdict": "1344200"
      }
     ]
    },
@@ -2137,22 +2137,22 @@
       "jmdict": "1246250"
      },
      {
-      "w": "山猫",
-      "r": "やまねこ",
-      "m": "wildcat (European wildcat, Iriomote cat, Tsushima cat, etc.)",
-      "jmdict": "1303100"
+      "w": "子猫",
+      "r": "こねこ",
+      "m": "kitten",
+      "jmdict": "1593380"
      },
      {
-      "w": "共犯",
-      "r": "きょうはん",
-      "m": "complicity",
-      "jmdict": "1235110"
+      "w": "犯人",
+      "r": "はんにん",
+      "m": "offender; criminal; culprit",
+      "jmdict": "1481630"
      },
      {
-      "w": "一期",
-      "r": "いちご",
-      "m": "one's whole life; one's lifetime",
-      "jmdict": "1161690"
+      "w": "期待",
+      "r": "きたい",
+      "m": "expectation; anticipation; hope",
+      "jmdict": "1220570"
      },
      {
       "w": "幸い",
@@ -2167,16 +2167,16 @@
     "title": "Report & victory",
     "words": [
      {
-      "w": "会報",
-      "r": "かいほう",
-      "m": "bulletin (issued by a society); report; newsletter",
-      "jmdict": "1198870"
+      "w": "情報",
+      "r": "じょうほう",
+      "m": "information; news; report",
+      "jmdict": "1356370"
      },
      {
-      "w": "景勝",
-      "r": "けいしょう",
-      "m": "picturesque scenery; place of scenic beauty",
-      "jmdict": "1250850"
+      "w": "勝利",
+      "r": "しょうり",
+      "m": "victory; triumph; win",
+      "jmdict": "1346240"
      },
      {
       "w": "一過",
@@ -2251,16 +2251,16 @@
       "jmdict": "1244560"
      },
      {
-      "w": "予て",
-      "r": "かねて",
-      "m": "previously; already; for some time",
-      "jmdict": "1542850"
+      "w": "予定",
+      "r": "よてい",
+      "m": "plans; arrangement; schedule",
+      "jmdict": "1543240"
      },
      {
-      "w": "外遊",
-      "r": "がいゆう",
-      "m": "foreign travel",
-      "jmdict": "1204200"
+      "w": "遊歩",
+      "r": "ゆうほ",
+      "m": "walk; promenade",
+      "jmdict": "1826730"
      },
      {
       "w": "お腹",
@@ -2389,10 +2389,10 @@
       "jmdict": "1228870"
      },
      {
-      "w": "演歌",
-      "r": "えんか",
-      "m": "enka; traditional-style Japanese popular ballad",
-      "jmdict": "1176800"
+      "w": "演説",
+      "r": "えんぜつ",
+      "m": "speech; address",
+      "jmdict": "1176960"
      },
      {
       "w": "疑い",
@@ -2401,10 +2401,10 @@
       "jmdict": "1225490"
      },
      {
-      "w": "構う",
-      "r": "かまう",
-      "m": "to mind; to care about; to be concerned about",
-      "jmdict": "1279680"
+      "w": "構成",
+      "r": "こうせい",
+      "m": "composition; construction; formation",
+      "jmdict": "1279730"
      },
      {
       "w": "一種",
@@ -2461,10 +2461,10 @@
       "jmdict": "1243150"
      },
      {
-      "w": "互選",
-      "r": "ごせん",
-      "m": "election by mutual vote; election from within a committee (party, etc.); internal vote",
-      "jmdict": "1268920"
+      "w": "選手",
+      "r": "せんしゅ",
+      "m": "player (of a sport); athlete; team member",
+      "jmdict": "1392250"
      },
      {
       "w": "強調",
@@ -2497,10 +2497,10 @@
       "jmdict": "1190470"
      },
      {
-      "w": "音頭",
-      "r": "おんど",
-      "m": "lead (in a cheer, toast, song, etc.); (someone's) lead",
-      "jmdict": "1183980"
+      "w": "頭痛",
+      "r": "ずつう",
+      "m": "headache",
+      "jmdict": "1450890"
      },
      {
       "w": "登る",
@@ -2539,10 +2539,10 @@
       "jmdict": "1198360"
      },
      {
-      "w": "花形",
-      "r": "はながた",
-      "m": "floral pattern; flourish; ornament",
-      "jmdict": "1194640"
+      "w": "人形",
+      "r": "にんぎょう",
+      "m": "doll; puppet; marionette",
+      "jmdict": "1367120"
      },
      {
       "w": "一回",
@@ -2551,10 +2551,10 @@
       "jmdict": "1161310"
      },
      {
-      "w": "一因",
-      "r": "いちいん",
-      "m": "one cause; one reason; one factor",
-      "jmdict": "1161080"
+      "w": "原因",
+      "r": "げんいん",
+      "m": "cause; origin; source",
+      "jmdict": "1261190"
      }
     ]
    },
@@ -2569,28 +2569,28 @@
       "jmdict": "1289590"
      },
      {
-      "w": "園長",
-      "r": "えんちょう",
-      "m": "head of a garden; kindergarten principal; nursery school principal",
-      "jmdict": "1176280"
+      "w": "公園",
+      "r": "こうえん",
+      "m": "(public) park",
+      "jmdict": "1273270"
      },
      {
-      "w": "一式",
-      "r": "いっしき",
-      "m": "(complete) set; outfit; kit",
-      "jmdict": "1163080"
+      "w": "様式",
+      "r": "ようしき",
+      "m": "style; form; pattern",
+      "jmdict": "1545830"
      },
      {
-      "w": "寄席",
-      "r": "よせ",
-      "m": "entertainment hall (for rakugo, manzai, magic, music, etc.); vaudeville theater (theatre); music hall",
-      "jmdict": "1219790"
+      "w": "出席",
+      "r": "しゅっせき",
+      "m": "attendance; presence; appearance",
+      "jmdict": "1339460"
      },
      {
-      "w": "一座",
-      "r": "いちざ",
-      "m": "the whole company; the party; all those present",
-      "jmdict": "1162600"
+      "w": "座席",
+      "r": "ざせき",
+      "m": "seat (esp. in public places or places with assigned seating); seating",
+      "jmdict": "1291880"
      }
     ]
    },
@@ -2695,7 +2695,7 @@
      "pos": "left",
      "from": 0,
      "to": 4,
-     "name": "ただ",
+     "name": "ただ(しい)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "correct",
      "kwSrc": "KANJIDIC2",
@@ -2714,8 +2714,8 @@
      "pos": "right",
      "from": 5,
      "to": 8,
-     "name": null,
-     "nameSrc": null,
+     "name": "ぼくづくり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -2780,8 +2780,8 @@
      "pos": "left",
      "from": 0,
      "to": 6,
-     "name": "い",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ごんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -2952,8 +2952,8 @@
      "pos": "nyo",
      "from": 7,
      "to": 9,
-     "name": null,
-     "nameSrc": null,
+     "name": "しんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -3036,8 +3036,8 @@
      "pos": "right",
      "from": 4,
      "to": 6,
-     "name": null,
-     "nameSrc": null,
+     "name": "すん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -3051,7 +3051,7 @@
      ]
     }
    ],
-   "keyword": "vis-a-vis"
+   "keyword": "opposite"
   },
   "部": {
    "k": "部",
@@ -3102,8 +3102,8 @@
      "pos": "top",
      "from": 0,
      "to": 4,
-     "name": "た",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "たつ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -3137,8 +3137,8 @@
      "pos": "right",
      "from": 8,
      "to": 10,
-     "name": null,
-     "nameSrc": null,
+     "name": "おおざと",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -3221,8 +3221,8 @@
      "pos": null,
      "from": 2,
      "to": 2,
-     "name": "ひと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いち",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -3290,8 +3290,8 @@
      "pos": "top",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "なべぶた",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -3306,8 +3306,8 @@
      "pos": "bottom",
      "from": 2,
      "to": 4,
-     "name": "おお",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "はば",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -3364,8 +3364,8 @@
      "pos": null,
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "けいがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -3475,7 +3475,7 @@
      ]
     }
    ],
-   "keyword": "inter-"
+   "keyword": "mutual"
   },
   "定": {
    "k": "定",
@@ -3524,8 +3524,8 @@
      "pos": "top",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "うかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -3614,8 +3614,8 @@
      "pos": "kamae",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "くにがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -3647,8 +3647,8 @@
      "pos": "kamae",
      "from": 5,
      "to": 5,
-     "name": null,
-     "nameSrc": null,
+     "name": "くにがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -3660,7 +3660,7 @@
      ]
     }
    ],
-   "keyword": "-times"
+   "keyword": "round"
   },
   "選": {
    "k": "選",
@@ -3731,15 +3731,15 @@
      "pos": "nyo",
      "from": 12,
      "to": 14,
-     "name": null,
-     "nameSrc": null,
+     "name": "しんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
      "on": []
     }
    ],
-   "keyword": "elect"
+   "keyword": "select"
   },
   "米": {
    "k": "米",
@@ -3851,8 +3851,8 @@
      "pos": "top",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "うかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -3896,7 +3896,7 @@
      ]
     }
    ],
-   "keyword": "reality"
+   "keyword": "truth"
   },
   "関": {
    "k": "関",
@@ -3955,8 +3955,8 @@
      "pos": "kamae",
      "from": 0,
      "to": 7,
-     "name": "かど",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "もんがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -4034,7 +4034,7 @@
      "from": 0,
      "to": 2,
      "name": "さんずい",
-     "nameSrc": "KANJIDIC2 kun",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -4048,7 +4048,7 @@
      "pos": "right",
      "from": 3,
      "to": 6,
-     "name": "わ",
+     "name": "わ(ける)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "decide",
      "kwSrc": "KANJIDIC2",
@@ -4123,8 +4123,8 @@
      "pos": "bottom",
      "from": 2,
      "to": 5,
-     "name": null,
-     "nameSrc": null,
+     "name": "おう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": "king",
      "kwSrc": "KANJIDIC2",
      "meanings": [
@@ -4189,8 +4189,8 @@
      "pos": null,
      "from": 0,
      "to": 0,
-     "name": "ふた",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "に",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -4206,8 +4206,8 @@
      "pos": null,
      "from": 1,
      "to": 1,
-     "name": "すす",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "たてぼう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -4224,8 +4224,8 @@
      "pos": null,
      "from": 2,
      "to": 2,
-     "name": "ふた",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "に",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -4342,8 +4342,8 @@
      "pos": "right",
      "from": 9,
      "to": 12,
-     "name": "ほこ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ほこづくり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -4415,8 +4415,8 @@
      "pos": "left",
      "from": 0,
      "to": 5,
-     "name": "いと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いとへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -4615,8 +4615,8 @@
      "pos": "left",
      "from": 0,
      "to": 3,
-     "name": null,
-     "nameSrc": null,
+     "name": "おう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": "king",
      "kwSrc": "KANJIDIC2",
      "meanings": [
@@ -4652,8 +4652,8 @@
      "pos": "bottom",
      "from": 9,
      "to": 10,
-     "name": "がい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ひとあし",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -4727,8 +4727,8 @@
      "pos": "left",
      "from": 0,
      "to": 6,
-     "name": "い",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ごんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -4744,8 +4744,8 @@
      "pos": "right",
      "from": 7,
      "to": 8,
-     "name": null,
-     "nameSrc": null,
+     "name": "けいがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -4823,8 +4823,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -4837,8 +4837,8 @@
      "pos": "right",
      "from": 2,
      "to": 3,
-     "name": "さじ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "さじのひ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -4970,8 +4970,8 @@
      "pos": "left",
      "from": 0,
      "to": 5,
-     "name": "いと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いとへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -4986,8 +4986,8 @@
      "pos": "right",
      "from": 6,
      "to": 7,
-     "name": "つつ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "つつみがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -5003,8 +5003,8 @@
      "pos": "right",
      "from": 8,
      "to": 8,
-     "name": null,
-     "nameSrc": null,
+     "name": "てん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -5121,7 +5121,7 @@
      "from": 0,
      "to": 2,
      "name": "さんずい",
-     "nameSrc": "KANJIDIC2 kun",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -5154,8 +5154,8 @@
      "pos": "bottom",
      "from": 6,
      "to": 7,
-     "name": "わたくし",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "む",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -5168,7 +5168,7 @@
      ]
     }
    ],
-   "keyword": "method"
+   "keyword": "law"
   },
   "性": {
    "k": "性",
@@ -5212,8 +5212,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": "こころ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "りっしんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -5229,7 +5229,7 @@
      "pos": "right",
      "from": 3,
      "to": 7,
-     "name": "い",
+     "name": "い(きる)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -5243,7 +5243,7 @@
      ]
     }
    ],
-   "keyword": "sex"
+   "keyword": "gender"
   },
   "要": {
    "k": "要",
@@ -5291,8 +5291,8 @@
      "pos": "top",
      "from": 0,
      "to": 5,
-     "name": null,
-     "nameSrc": null,
+     "name": "にし",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -5373,8 +5373,8 @@
      "pos": null,
      "from": 3,
      "to": 5,
-     "name": "おお",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "はば",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -5392,8 +5392,8 @@
      "pos": "right",
      "from": 6,
      "to": 7,
-     "name": null,
-     "nameSrc": null,
+     "name": "りっとう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -5463,7 +5463,7 @@
      "from": 0,
      "to": 2,
      "name": "さんずい",
-     "nameSrc": "KANJIDIC2 kun",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -5477,8 +5477,8 @@
      "pos": "top",
      "from": 3,
      "to": 4,
-     "name": "わたくし",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "む",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -5570,8 +5570,8 @@
      "pos": "top",
      "from": 5,
      "to": 8,
-     "name": null,
-     "nameSrc": null,
+     "name": "ぼくづくり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -5603,7 +5603,7 @@
      ]
     }
    ],
-   "keyword": "task"
+   "keyword": "duties"
   },
   "成": {
    "k": "成",
@@ -5710,7 +5710,7 @@
      ]
     }
    ],
-   "keyword": "turn into"
+   "keyword": "become"
   },
   "期": {
    "k": "期",
@@ -5913,8 +5913,8 @@
      "pos": "left",
      "from": 0,
      "to": 3,
-     "name": null,
-     "nameSrc": null,
+     "name": "おいかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -5946,15 +5946,15 @@
      "pos": "right",
      "from": 8,
      "to": 10,
-     "name": null,
-     "nameSrc": null,
+     "name": "おおざと",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
      "on": []
     }
    ],
-   "keyword": "metropolis"
+   "keyword": "capital"
   },
   "和": {
    "k": "和",
@@ -6009,8 +6009,8 @@
      "pos": "left",
      "from": 0,
      "to": 4,
-     "name": "いね",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "のぎへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -6110,8 +6110,8 @@
      "pos": "right",
      "from": 4,
      "to": 6,
-     "name": "ちいさい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いとがしら",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -6126,8 +6126,8 @@
      "pos": "right",
      "from": 7,
      "to": 9,
-     "name": "ちいさい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いとがしら",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -6154,7 +6154,7 @@
      ]
     }
    ],
-   "keyword": "loom"
+   "keyword": "mechanism"
   },
   "平": {
    "k": "平",
@@ -6200,7 +6200,7 @@
      "pos": null,
      "from": 0,
      "to": 4,
-     "name": "たい",
+     "name": "たい(ら)",
      "nameSrc": "KANJIDIC2",
      "kw": "even",
      "kwSrc": "KANJIDIC2",
@@ -6213,7 +6213,7 @@
      "whole": true
     }
    ],
-   "keyword": "even"
+   "keyword": "flat"
   },
   "加": {
    "k": "加",
@@ -6340,8 +6340,8 @@
      "pos": null,
      "from": 0,
      "to": 3,
-     "name": null,
-     "nameSrc": null,
+     "name": "つめかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -6352,8 +6352,8 @@
      "pos": null,
      "from": 4,
      "to": 5,
-     "name": null,
-     "nameSrc": null,
+     "name": "わかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -6437,8 +6437,8 @@
      "pos": "left",
      "from": 0,
      "to": 5,
-     "name": "いと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いとへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -6453,7 +6453,7 @@
      "pos": "right",
      "from": 6,
      "to": 12,
-     "name": "う",
+     "name": "う(る)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "sell",
      "kwSrc": "KANJIDIC2",
@@ -6514,8 +6514,8 @@
      "pos": "nyoc",
      "from": 0,
      "to": 7,
-     "name": "とり",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ふるとり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -6531,8 +6531,8 @@
      "pos": "nyo",
      "from": 8,
      "to": 10,
-     "name": null,
-     "nameSrc": null,
+     "name": "しんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -6636,8 +6636,8 @@
      "pos": "right",
      "from": 9,
      "to": 12,
-     "name": null,
-     "nameSrc": null,
+     "name": "ぼくづくり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -6695,8 +6695,8 @@
      "pos": "left",
      "from": 0,
      "to": 6,
-     "name": "い",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ごんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -6724,7 +6724,7 @@
      ]
     }
    ],
-   "keyword": "scribe"
+   "keyword": "account"
   },
   "初": {
    "k": "初",
@@ -6777,8 +6777,8 @@
      "pos": "left",
      "from": 0,
      "to": 4,
-     "name": "ころも",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ころもへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -6857,8 +6857,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "てへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -6874,8 +6874,8 @@
      "pos": "right",
      "from": 3,
      "to": 4,
-     "name": "さじ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "さじのひ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -7018,8 +7018,8 @@
      "pos": "top",
      "from": 0,
      "to": 1,
-     "name": "とお",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "じゅう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -7104,8 +7104,8 @@
      "pos": null,
      "from": 0,
      "to": 4,
-     "name": "た",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "たつ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -7123,8 +7123,8 @@
      "pos": null,
      "from": 5,
      "to": 5,
-     "name": "かりがね",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "がんだれ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -7140,7 +7140,7 @@
      "pos": "tarec",
      "from": 6,
      "to": 10,
-     "name": "い",
+     "name": "い(きる)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -7154,7 +7154,7 @@
      ]
     }
    ],
-   "keyword": "products"
+   "keyword": "give birth"
   },
   "点": {
    "k": "点",
@@ -7212,7 +7212,7 @@
      "pos": "top",
      "from": 0,
      "to": 1,
-     "name": "うらな",
+     "name": "うらな(う)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -7246,8 +7246,8 @@
      "pos": "bottom",
      "from": 5,
      "to": 8,
-     "name": null,
-     "nameSrc": null,
+     "name": "れっか",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -7259,7 +7259,7 @@
      ]
     }
    ],
-   "keyword": "spot"
+   "keyword": "point"
   },
   "報": {
    "k": "報",
@@ -7307,7 +7307,7 @@
      "pos": "left",
      "from": 0,
      "to": 7,
-     "name": "さいわ",
+     "name": "さいわ(い)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "happiness",
      "kwSrc": "KANJIDIC2",
@@ -7325,8 +7325,8 @@
      "pos": null,
      "from": 8,
      "to": 9,
-     "name": "わりふ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ふしづくり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -7424,7 +7424,7 @@
      "from": 0,
      "to": 2,
      "name": "さんずい",
-     "nameSrc": "KANJIDIC2 kun",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -7438,7 +7438,7 @@
      "pos": "right",
      "from": 3,
      "to": 10,
-     "name": "そろ",
+     "name": "そろ(う)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -7503,7 +7503,7 @@
      "from": 0,
      "to": 2,
      "name": "さんずい",
-     "nameSrc": "KANJIDIC2 kun",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -7595,8 +7595,8 @@
      "pos": "tare",
      "from": 0,
      "to": 1,
-     "name": "かりがね",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "がんだれ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -7628,8 +7628,8 @@
      "pos": "tarec",
      "from": 7,
      "to": 9,
-     "name": "ちい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "しょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -7760,8 +7760,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": "たたず",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ぎょうにんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -7779,7 +7779,7 @@
      "pos": "top",
      "from": 3,
      "to": 7,
-     "name": "あき",
+     "name": "あき(らか)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "daybreak",
      "kwSrc": "KANJIDIC2",
@@ -7797,8 +7797,8 @@
      "pos": "bottom",
      "from": 8,
      "to": 10,
-     "name": null,
-     "nameSrc": null,
+     "name": "すん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -7992,8 +7992,8 @@
      "pos": "top",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "なべぶた",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -8068,8 +8068,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": "こおり",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "にすい",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -8084,8 +8084,8 @@
      "pos": "right",
      "from": 2,
      "to": 5,
-     "name": "か",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "あくび",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -8246,8 +8246,8 @@
      "pos": null,
      "from": 0,
      "to": 0,
-     "name": "えい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "の",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -8262,8 +8262,8 @@
      "pos": "kamae",
      "from": 1,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "けいがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -8290,7 +8290,7 @@
      ]
     }
    ],
-   "keyword": "yonder"
+   "keyword": "facing"
   },
   "際": {
    "k": "際",
@@ -8347,8 +8347,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "こざとへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -8359,7 +8359,7 @@
      "pos": "right",
      "from": 3,
      "to": 13,
-     "name": "まつ",
+     "name": "まつ(る)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "ritual",
      "kwSrc": "KANJIDIC2",
@@ -8460,7 +8460,7 @@
      ]
     }
    ],
-   "keyword": "victory"
+   "keyword": "win"
   },
   "面": {
    "k": "面",
@@ -8524,7 +8524,7 @@
      "whole": true
     }
    ],
-   "keyword": "mask"
+   "keyword": "face"
   },
   "告": {
    "k": "告",
@@ -8595,7 +8595,7 @@
      ]
     }
    ],
-   "keyword": "revelation"
+   "keyword": "tell"
   },
   "反": {
    "k": "反",
@@ -8643,8 +8643,8 @@
      "pos": null,
      "from": 0,
      "to": 1,
-     "name": "かりがね",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "がんだれ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -8719,7 +8719,7 @@
      "pos": "left",
      "from": 0,
      "to": 4,
-     "name": "なか",
+     "name": "なか(ば)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "half",
      "kwSrc": "KANJIDIC2",
@@ -8738,8 +8738,8 @@
      "pos": "right",
      "from": 5,
      "to": 6,
-     "name": null,
-     "nameSrc": null,
+     "name": "りっとう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -8805,8 +8805,8 @@
      "pos": "left",
      "from": 0,
      "to": 6,
-     "name": "い",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ごんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -8913,8 +8913,8 @@
      "pos": "top",
      "from": 0,
      "to": 1,
-     "name": "わたくし",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "む",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -8931,8 +8931,8 @@
      "pos": null,
      "from": 2,
      "to": 4,
-     "name": "おお",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "だい",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -8948,8 +8948,8 @@
      "pos": null,
      "from": 5,
      "to": 7,
-     "name": null,
-     "nameSrc": null,
+     "name": "さんづくり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -9004,8 +9004,8 @@
      "pos": "left",
      "from": 0,
      "to": 4,
-     "name": "いね",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "のぎへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -9020,8 +9020,8 @@
      "pos": "right",
      "from": 5,
      "to": 6,
-     "name": null,
-     "nameSrc": null,
+     "name": "りっとう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -9088,8 +9088,8 @@
      "pos": "left",
      "from": 0,
      "to": 5,
-     "name": "いと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いとへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -9121,8 +9121,8 @@
      "pos": "right",
      "from": 10,
      "to": 10,
-     "name": "ひと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いち",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -9175,8 +9175,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -9189,7 +9189,7 @@
      "pos": "right",
      "from": 2,
      "to": 8,
-     "name": "い",
+     "name": "い(う)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -9244,7 +9244,7 @@
      "pos": null,
      "from": 0,
      "to": 5,
-     "name": "あ",
+     "name": "あ(る)",
      "nameSrc": "KANJIDIC2",
      "kw": "exist",
      "kwSrc": "original keyword table",
@@ -9300,8 +9300,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -9377,8 +9377,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -9407,8 +9407,8 @@
      "pos": "right",
      "from": 9,
      "to": 10,
-     "name": null,
-     "nameSrc": null,
+     "name": "りっとう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -9465,8 +9465,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -9479,8 +9479,8 @@
      "pos": "right",
      "from": 2,
      "to": 2,
-     "name": "えい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "の",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -9510,7 +9510,7 @@
      ]
     }
    ],
-   "keyword": "responsibility"
+   "keyword": "duty"
   },
   "引": {
    "k": "引",
@@ -9572,8 +9572,8 @@
      "pos": "right",
      "from": 3,
      "to": 3,
-     "name": "すす",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "たてぼう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -9631,7 +9631,7 @@
      "pos": null,
      "from": 0,
      "to": 6,
-     "name": "もと",
+     "name": "もと(める)",
      "nameSrc": "KANJIDIC2",
      "kw": "request",
      "kwSrc": "KANJIDIC2",
@@ -9711,8 +9711,8 @@
      "pos": "right",
      "from": 4,
      "to": 7,
-     "name": null,
-     "nameSrc": null,
+     "name": "おのづくり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -9770,8 +9770,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": "こおり",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "にすい",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -9786,8 +9786,8 @@
      "pos": "right",
      "from": 2,
      "to": 5,
-     "name": "か",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "あくび",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -9859,7 +9859,7 @@
      "pos": "right",
      "from": 4,
      "to": 8,
-     "name": "なが",
+     "name": "たちま(ち)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -9923,8 +9923,8 @@
      "pos": "left",
      "from": 0,
      "to": 6,
-     "name": "い",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ごんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -9940,7 +9940,7 @@
      "pos": "right",
      "from": 7,
      "to": 14,
-     "name": "おも",
+     "name": "おも(う)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -10147,8 +10147,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -10161,8 +10161,8 @@
      "pos": "top",
      "from": 2,
      "to": 2,
-     "name": "えい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "の",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -10189,7 +10189,7 @@
      ]
     }
    ],
-   "keyword": "person in charge"
+   "keyword": "connection"
   },
   "感": {
    "k": "感",
@@ -10346,8 +10346,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": "こころ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "りっしんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -10388,7 +10388,7 @@
      ]
     }
    ],
-   "keyword": "feelings"
+   "keyword": "emotion"
   },
   "投": {
    "k": "投",
@@ -10438,8 +10438,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "てへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -10455,8 +10455,8 @@
      "pos": "top",
      "from": 3,
      "to": 4,
-     "name": "きにょう",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "つくえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -10530,7 +10530,7 @@
      "pos": null,
      "from": 0,
      "to": 4,
-     "name": "しめ",
+     "name": "しめ(す)",
      "nameSrc": "KANJIDIC2",
      "kw": "altar",
      "kwSrc": "original keyword table",
@@ -10609,8 +10609,8 @@
      "pos": "bottom",
      "from": 6,
      "to": 8,
-     "name": "しゅう",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ふゆがしら",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -10623,7 +10623,7 @@
      ]
     }
    ],
-   "keyword": "unusual"
+   "keyword": "change"
   },
   "打": {
    "k": "打",
@@ -10670,8 +10670,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "てへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -10687,8 +10687,8 @@
      "pos": "right",
      "from": 3,
      "to": 3,
-     "name": "ひと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いち",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -10704,8 +10704,8 @@
      "pos": "right",
      "from": 4,
      "to": 4,
-     "name": "かぎ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "はねぼう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -10774,7 +10774,7 @@
      "pos": null,
      "from": 0,
      "to": 7,
-     "name": "ただ",
+     "name": "ただ(ちに)",
      "nameSrc": "KANJIDIC2",
      "kw": "straight",
      "kwSrc": "original keyword table",
@@ -10832,8 +10832,8 @@
      "pos": null,
      "from": 0,
      "to": 0,
-     "name": "ひと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いち",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -10849,8 +10849,8 @@
      "pos": null,
      "from": 1,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "けいがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -10919,8 +10919,8 @@
      "pos": "kamae",
      "from": 0,
      "to": 0,
-     "name": "いぐるみ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "しきがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -10954,8 +10954,8 @@
      "pos": "kamae",
      "from": 4,
      "to": 5,
-     "name": "いぐるみ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "しきがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -10967,7 +10967,7 @@
      ]
     }
    ],
-   "keyword": "style"
+   "keyword": "ceremony"
   },
   "確": {
    "k": "確",
@@ -11041,8 +11041,8 @@
      "pos": "top",
      "from": 5,
      "to": 6,
-     "name": null,
-     "nameSrc": null,
+     "name": "うかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -11058,8 +11058,8 @@
      "pos": "bottom",
      "from": 7,
      "to": 14,
-     "name": "とり",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ふるとり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -11071,7 +11071,7 @@
      ]
     }
    ],
-   "keyword": "assurance"
+   "keyword": "firm"
   },
   "果": {
    "k": "果",
@@ -11204,8 +11204,8 @@
      "pos": "top",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "うかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -11292,8 +11292,8 @@
      "pos": null,
      "from": 1,
      "to": 1,
-     "name": "えい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "の",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -11371,7 +11371,7 @@
      "from": 0,
      "to": 2,
      "name": "さんずい",
-     "nameSrc": "KANJIDIC2 kun",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -11453,8 +11453,8 @@
      "pos": "top",
      "from": 0,
      "to": 3,
-     "name": "と",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "とめる",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -11488,8 +11488,8 @@
      "pos": null,
      "from": 7,
      "to": 9,
-     "name": "ちい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "しょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -11519,7 +11519,7 @@
      ]
     }
    ],
-   "keyword": "year-end"
+   "keyword": "age"
   },
   "争": {
    "k": "争",
@@ -11586,8 +11586,8 @@
      "pos": null,
      "from": 5,
      "to": 5,
-     "name": "かぎ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "はねぼう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -11644,8 +11644,8 @@
      "pos": "left",
      "from": 0,
      "to": 6,
-     "name": "い",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ごんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -11749,8 +11749,8 @@
      "pos": "top",
      "from": 6,
      "to": 7,
-     "name": "さじ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "さじのひ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -11766,8 +11766,8 @@
      "pos": "bottom",
      "from": 8,
      "to": 9,
-     "name": "さじ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "さじのひ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -11826,8 +11826,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -11840,8 +11840,8 @@
      "pos": "right",
      "from": 2,
      "to": 6,
-     "name": "た",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "たつ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -11911,7 +11911,7 @@
      "from": 0,
      "to": 4,
      "name": "あみがしら",
-     "nameSrc": "KANJIDIC2 kun",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -11926,7 +11926,7 @@
      "pos": "bottom",
      "from": 5,
      "to": 12,
-     "name": "ただ",
+     "name": "ただ(ちに)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -11941,7 +11941,7 @@
      ]
     }
    ],
-   "keyword": "placement"
+   "keyword": "put"
   },
   "流": {
    "k": "流",
@@ -11995,7 +11995,7 @@
      "from": 0,
      "to": 2,
      "name": "さんずい",
-     "nameSrc": "KANJIDIC2 kun",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -12085,8 +12085,8 @@
      "pos": "top",
      "from": 4,
      "to": 6,
-     "name": "しゅう",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ふゆがしら",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -12165,8 +12165,8 @@
      "pos": null,
      "from": 0,
      "to": 1,
-     "name": "さじ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "さじのひ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -12300,15 +12300,15 @@
      "pos": "nyo",
      "from": 9,
      "to": 11,
-     "name": null,
-     "nameSrc": null,
+     "name": "しんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
      "on": []
     }
    ],
-   "keyword": "overdo"
+   "keyword": "exceed"
   },
   "局": {
    "k": "局",
@@ -12355,8 +12355,8 @@
      "pos": "tare",
      "from": 0,
      "to": 1,
-     "name": "かたしろ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "しかばね",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -12373,8 +12373,8 @@
      "pos": "tarec",
      "from": 2,
      "to": 3,
-     "name": "つつ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "つつみがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -12459,8 +12459,8 @@
      "pos": "left",
      "from": 0,
      "to": 3,
-     "name": "かた",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ほう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -12477,8 +12477,8 @@
      "pos": "right",
      "from": 4,
      "to": 7,
-     "name": null,
-     "nameSrc": null,
+     "name": "ぼくづくり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -12491,7 +12491,7 @@
      ]
     }
    ],
-   "keyword": "set free"
+   "keyword": "release"
   },
   "常": {
    "k": "常",
@@ -12563,7 +12563,7 @@
      "pos": "bottom",
      "from": 8,
      "to": 10,
-     "name": "つ",
+     "name": "つ(る)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "suspend",
      "kwSrc": "KANJIDIC2",
@@ -12641,7 +12641,7 @@
      ]
     }
    ],
-   "keyword": "status quo"
+   "keyword": "conditions"
   },
   "球": {
    "k": "球",
@@ -12686,8 +12686,8 @@
      "pos": "left",
      "from": 0,
      "to": 3,
-     "name": null,
-     "nameSrc": null,
+     "name": "おう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": "king",
      "kwSrc": "KANJIDIC2",
      "meanings": [
@@ -12704,7 +12704,7 @@
      "pos": "right",
      "from": 4,
      "to": 10,
-     "name": "もと",
+     "name": "もと(める)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "request",
      "kwSrc": "KANJIDIC2",
@@ -12802,8 +12802,8 @@
      "pos": "right",
      "from": 15,
      "to": 17,
-     "name": "ほこ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ほこづくり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -12817,7 +12817,7 @@
      ]
     }
    ],
-   "keyword": "post"
+   "keyword": "employment"
   },
   "与": {
    "k": "与",
@@ -12867,7 +12867,7 @@
      "pos": null,
      "from": 0,
      "to": 2,
-     "name": "あた",
+     "name": "あた(える)",
      "nameSrc": "KANJIDIC2",
      "kw": "bestow",
      "kwSrc": "KANJIDIC2",
@@ -12933,8 +12933,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -12962,7 +12962,7 @@
      ]
     }
    ],
-   "keyword": "submit"
+   "keyword": "offer"
   },
   "役": {
    "k": "役",
@@ -13005,8 +13005,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": "たたず",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ぎょうにんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -13024,8 +13024,8 @@
      "pos": "top",
      "from": 3,
      "to": 4,
-     "name": "きにょう",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "つくえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -13142,7 +13142,7 @@
      "pos": "bottom",
      "from": 9,
      "to": 13,
-     "name": "ふたた",
+     "name": "ふたた(び)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -13231,8 +13231,8 @@
      "pos": "right",
      "from": 10,
      "to": 11,
-     "name": null,
-     "nameSrc": null,
+     "name": "りっとう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -13312,8 +13312,8 @@
      "pos": "top",
      "from": 3,
      "to": 3,
-     "name": "えい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "の",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -13328,8 +13328,8 @@
      "pos": "top",
      "from": 4,
      "to": 4,
-     "name": "すす",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "たてぼう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -13427,8 +13427,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -13441,8 +13441,8 @@
      "pos": "right",
      "from": 2,
      "to": 4,
-     "name": null,
-     "nameSrc": null,
+     "name": "すん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -13456,7 +13456,7 @@
      ]
     }
    ],
-   "keyword": "adhere"
+   "keyword": "attach"
   },
   "由": {
    "k": "由",
@@ -13518,8 +13518,8 @@
      "pos": null,
      "from": 2,
      "to": 2,
-     "name": "すす",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "たてぼう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -13551,7 +13551,7 @@
      ]
     }
    ],
-   "keyword": "wherefore"
+   "keyword": "reason"
   },
   "説": {
    "k": "説",
@@ -13602,8 +13602,8 @@
      "pos": "left",
      "from": 0,
      "to": 6,
-     "name": "い",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ごんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -13619,8 +13619,8 @@
      "pos": "top",
      "from": 7,
      "to": 8,
-     "name": "や",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "はち",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -13649,7 +13649,7 @@
      ]
     }
    ],
-   "keyword": "opinion"
+   "keyword": "explanation"
   },
   "難": {
    "k": "難",
@@ -13714,8 +13714,8 @@
      "pos": null,
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "くさかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -13762,8 +13762,8 @@
      "pos": "right",
      "from": 10,
      "to": 17,
-     "name": "とり",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ふるとり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -13835,8 +13835,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -13849,7 +13849,7 @@
      "pos": "right",
      "from": 2,
      "to": 16,
-     "name": "うれ",
+     "name": "うれ(える)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "melancholy",
      "kwSrc": "KANJIDIC2",
@@ -13962,7 +13962,7 @@
      "pos": null,
      "from": 0,
      "to": 3,
-     "name": "おさ",
+     "name": "おさ(める)",
      "nameSrc": "KANJIDIC2",
      "kw": "income",
      "kwSrc": "KANJIDIC2",
@@ -14033,7 +14033,7 @@
      "pos": null,
      "from": 0,
      "to": 10,
-     "name": "た",
+     "name": "た(つ)",
      "nameSrc": "KANJIDIC2",
      "kw": "severance",
      "kwSrc": "KANJIDIC2",
@@ -14155,7 +14155,7 @@
      "pos": "nyoc",
      "from": 0,
      "to": 9,
-     "name": "そむ",
+     "name": "そむ(く)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -14171,15 +14171,15 @@
      "pos": "nyo",
      "from": 10,
      "to": 12,
-     "name": null,
-     "nameSrc": null,
+     "name": "しんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
      "on": []
     }
    ],
-   "keyword": "difference"
+   "keyword": "differ"
   },
   "消": {
    "k": "消",
@@ -14229,7 +14229,7 @@
      "from": 0,
      "to": 2,
      "name": "さんずい",
-     "nameSrc": "KANJIDIC2 kun",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -14317,8 +14317,8 @@
      "pos": "left",
      "from": 0,
      "to": 3,
-     "name": null,
-     "nameSrc": null,
+     "name": "しめすへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -14353,8 +14353,8 @@
      "pos": "right",
      "from": 8,
      "to": 8,
-     "name": "すす",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "たてぼう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -14413,7 +14413,7 @@
      "pos": "top",
      "from": 0,
      "to": 6,
-     "name": "と",
+     "name": "と(る)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -14444,7 +14444,7 @@
      ]
     }
    ],
-   "keyword": "turn"
+   "keyword": "number in a series"
   },
   "規": {
    "k": "規",
@@ -14502,7 +14502,7 @@
      "pos": "right",
      "from": 4,
      "to": 10,
-     "name": "み",
+     "name": "み(る)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -14581,7 +14581,7 @@
      "whole": true
     }
    ],
-   "keyword": "art"
+   "keyword": "technique"
   },
   "備": {
    "k": "備",
@@ -14632,8 +14632,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -14646,8 +14646,8 @@
      "pos": null,
      "from": 2,
      "to": 4,
-     "name": null,
-     "nameSrc": null,
+     "name": "くさかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -14661,8 +14661,8 @@
      "pos": null,
      "from": 5,
      "to": 6,
-     "name": "かりがね",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "がんだれ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -14678,7 +14678,7 @@
      "pos": null,
      "from": 7,
      "to": 11,
-     "name": "もち",
+     "name": "もち(いる)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -14732,8 +14732,8 @@
      "pos": "top",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "うかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -14749,8 +14749,8 @@
      "pos": "bottom",
      "from": 3,
      "to": 3,
-     "name": "えい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "の",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -14817,8 +14817,8 @@
      "pos": "top",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "うかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -14904,8 +14904,8 @@
      "pos": "left",
      "from": 0,
      "to": 6,
-     "name": "とり",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "とりへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -14988,7 +14988,7 @@
      "pos": "left",
      "from": 0,
      "to": 7,
-     "name": "いやしく",
+     "name": "いやしく(も)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -15006,8 +15006,8 @@
      "pos": "right",
      "from": 8,
      "to": 11,
-     "name": null,
-     "nameSrc": null,
+     "name": "ぼくづくり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -15024,7 +15024,7 @@
      "pos": "bottom",
      "from": 12,
      "to": 18,
-     "name": "い",
+     "name": "い(う)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -15087,8 +15087,8 @@
      "pos": null,
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "なべぶた",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -15103,8 +15103,8 @@
      "pos": null,
      "from": 2,
      "to": 3,
-     "name": "わたくし",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "む",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -15180,8 +15180,8 @@
      "pos": "tare",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "まだれ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -15212,8 +15212,8 @@
      "pos": null,
      "from": 7,
      "to": 9,
-     "name": "おお",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "はば",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -15278,8 +15278,8 @@
      "pos": "left",
      "from": 0,
      "to": 6,
-     "name": "い",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ごんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -15295,8 +15295,8 @@
      "pos": "right",
      "from": 7,
      "to": 10,
-     "name": "かた",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ほう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -15309,7 +15309,7 @@
      ]
     }
    ],
-   "keyword": "call on"
+   "keyword": "visit"
   },
   "乗": {
    "k": "乗",
@@ -15363,7 +15363,7 @@
      "pos": null,
      "from": 0,
      "to": 8,
-     "name": "の",
+     "name": "の(る)",
      "nameSrc": "KANJIDIC2",
      "kw": "ride",
      "kwSrc": "KANJIDIC2",
@@ -15429,8 +15429,8 @@
      "pos": "left",
      "from": 0,
      "to": 3,
-     "name": null,
-     "nameSrc": null,
+     "name": "がつへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -15464,8 +15464,8 @@
      "pos": "right",
      "from": 6,
      "to": 9,
-     "name": "ほこ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ほこづくり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -15580,7 +15580,7 @@
      ]
     }
    ],
-   "keyword": "idea"
+   "keyword": "thought"
   },
   "声": {
    "k": "声",
@@ -15773,8 +15773,8 @@
      "pos": "left",
      "from": 4,
      "to": 4,
-     "name": "ひと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いち",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -15871,8 +15871,8 @@
      "pos": null,
      "from": 3,
      "to": 4,
-     "name": null,
-     "nameSrc": null,
+     "name": "わかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -15946,8 +15946,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -15979,8 +15979,8 @@
      "pos": "right",
      "from": 6,
      "to": 7,
-     "name": null,
-     "nameSrc": null,
+     "name": "りっとう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -16081,8 +16081,8 @@
      "pos": "bottom",
      "from": 8,
      "to": 11,
-     "name": null,
-     "nameSrc": null,
+     "name": "れっか",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -16094,7 +16094,7 @@
      ]
     }
    ],
-   "keyword": "sort of thing"
+   "keyword": "so"
   },
   "限": {
    "k": "限",
@@ -16142,8 +16142,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "こざとへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -16154,8 +16154,8 @@
      "pos": "right",
      "from": 3,
      "to": 8,
-     "name": "うしとら",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ねづくり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -16231,8 +16231,8 @@
      "pos": "nyo",
      "from": 6,
      "to": 8,
-     "name": null,
-     "nameSrc": null,
+     "name": "しんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -16286,8 +16286,8 @@
      "pos": "top",
      "from": 0,
      "to": 3,
-     "name": "た",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "たつ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -16305,8 +16305,8 @@
      "pos": "bottom",
      "from": 4,
      "to": 5,
-     "name": null,
-     "nameSrc": null,
+     "name": "けいがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -16321,8 +16321,8 @@
      "pos": "bottom",
      "from": 6,
      "to": 7,
-     "name": "がい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ひとあし",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -16349,7 +16349,7 @@
      ]
     }
    ],
-   "keyword": "make a deal"
+   "keyword": "selling"
   },
   "葉": {
    "k": "葉",
@@ -16402,8 +16402,8 @@
      "pos": "top",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "くさかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -16506,8 +16506,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -16520,8 +16520,8 @@
      "pos": "top",
      "from": 2,
      "to": 3,
-     "name": "ふた",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "に",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -16537,8 +16537,8 @@
      "pos": "bottom",
      "from": 4,
      "to": 5,
-     "name": "わたくし",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "む",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -16598,8 +16598,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -16695,8 +16695,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": "ほ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "かん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -16714,8 +16714,8 @@
      "pos": "left",
      "from": 3,
      "to": 3,
-     "name": "ほ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "かん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -16733,8 +16733,8 @@
      "pos": "right",
      "from": 4,
      "to": 6,
-     "name": null,
-     "nameSrc": null,
+     "name": "さんづくり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -16874,8 +16874,8 @@
      "pos": "top",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "くさかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -16890,7 +16890,7 @@
      "from": 3,
      "to": 5,
      "name": "さんずい",
-     "nameSrc": "KANJIDIC2 kun",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -17073,8 +17073,8 @@
      "pos": "nyo",
      "from": 6,
      "to": 8,
-     "name": null,
-     "nameSrc": null,
+     "name": "しんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -17157,8 +17157,8 @@
      "pos": "right",
      "from": 7,
      "to": 15,
-     "name": "ぺえじ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "おおがい",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -17303,7 +17303,7 @@
      "from": 0,
      "to": 2,
      "name": "さんずい",
-     "nameSrc": "KANJIDIC2 kun",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -17332,7 +17332,7 @@
      ]
     }
    ],
-   "keyword": "transit"
+   "keyword": "ferry"
   },
   "失": {
    "k": "失",
@@ -17376,8 +17376,8 @@
      "pos": null,
      "from": 0,
      "to": 0,
-     "name": "えい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "の",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -17471,8 +17471,8 @@
      "pos": null,
      "from": 6,
      "to": 6,
-     "name": "えい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "の",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -17501,7 +17501,7 @@
      ]
     }
    ],
-   "keyword": "distinction"
+   "keyword": "difference"
   },
   "末": {
    "k": "末",
@@ -17613,8 +17613,8 @@
      "pos": "top",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "うかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -17630,8 +17630,8 @@
      "pos": "bottom",
      "from": 3,
      "to": 5,
-     "name": null,
-     "nameSrc": null,
+     "name": "すん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -17645,7 +17645,7 @@
      ]
     }
    ],
-   "keyword": "guard"
+   "keyword": "protect"
   },
   "若": {
    "k": "若",
@@ -17703,8 +17703,8 @@
      "pos": "top",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "くさかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -17783,8 +17783,8 @@
      "pos": "left",
      "from": 0,
      "to": 4,
-     "name": "いね",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "のぎへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -17886,8 +17886,8 @@
      "pos": "bottom",
      "from": 6,
      "to": 8,
-     "name": "おお",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "だい",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -17899,7 +17899,7 @@
      ]
     }
    ],
-   "keyword": "beauty"
+   "keyword": "beautiful"
   },
   "命": {
    "k": "命",
@@ -17962,8 +17962,8 @@
      "pos": null,
      "from": 2,
      "to": 2,
-     "name": "ひと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いち",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -17995,8 +17995,8 @@
      "pos": "right",
      "from": 6,
      "to": 7,
-     "name": "わりふ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ふしづくり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -18007,7 +18007,7 @@
      ]
     }
    ],
-   "keyword": "fate"
+   "keyword": "life"
   },
   "福": {
    "k": "福",
@@ -18052,8 +18052,8 @@
      "pos": "left",
      "from": 0,
      "to": 3,
-     "name": null,
-     "nameSrc": null,
+     "name": "しめすへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -18069,8 +18069,8 @@
      "pos": "right",
      "from": 4,
      "to": 4,
-     "name": "ひと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いち",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -18115,7 +18115,7 @@
      ]
     }
    ],
-   "keyword": "blessing"
+   "keyword": "fortune"
   },
   "望": {
    "k": "望",
@@ -18167,7 +18167,7 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": "な",
+     "name": "な(い)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "deceased",
      "kwSrc": "KANJIDIC2",
@@ -18203,8 +18203,8 @@
      "pos": "bottom",
      "from": 7,
      "to": 10,
-     "name": null,
-     "nameSrc": null,
+     "name": "おう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": "king",
      "kwSrc": "KANJIDIC2",
      "meanings": [
@@ -18217,7 +18217,7 @@
      ]
     }
    ],
-   "keyword": "ambition"
+   "keyword": "hope"
   },
   "非": {
    "k": "非",
@@ -18262,7 +18262,7 @@
      "pos": null,
      "from": 0,
      "to": 7,
-     "name": "あら",
+     "name": "あら(ず)",
      "nameSrc": "KANJIDIC2",
      "kw": "wrong",
      "kwSrc": "original keyword table",
@@ -18333,7 +18333,7 @@
      "pos": null,
      "from": 0,
      "to": 17,
-     "name": "み",
+     "name": "み(る)",
      "nameSrc": "KANJIDIC2",
      "kw": "outlook",
      "kwSrc": "KANJIDIC2",
@@ -18394,8 +18394,8 @@
      "pos": "top",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "うかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -18411,7 +18411,7 @@
      "pos": "bottom",
      "from": 3,
      "to": 13,
-     "name": "まつ",
+     "name": "まつ(る)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "ritual",
      "kwSrc": "KANJIDIC2",
@@ -18480,7 +18480,7 @@
      "whole": true
     }
    ],
-   "keyword": "grade"
+   "keyword": "steps"
   },
   "横": {
    "k": "横",
@@ -18580,8 +18580,8 @@
      "pos": "right",
      "from": 13,
      "to": 14,
-     "name": "や",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "はち",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -18648,7 +18648,7 @@
      "pos": null,
      "from": 0,
      "to": 10,
-     "name": "ふか",
+     "name": "ふか(い)",
      "nameSrc": "KANJIDIC2",
      "kw": "deep",
      "kwSrc": "KANJIDIC2",
@@ -18726,8 +18726,8 @@
      "pos": null,
      "from": 4,
      "to": 4,
-     "name": "すす",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "たてぼう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -18827,8 +18827,8 @@
      "pos": null,
      "from": 10,
      "to": 13,
-     "name": null,
-     "nameSrc": null,
+     "name": "したみず",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -18839,7 +18839,7 @@
      ]
     }
    ],
-   "keyword": "Esq."
+   "keyword": "way"
   },
   "財": {
    "k": "財",
@@ -18963,7 +18963,7 @@
      "from": 0,
      "to": 2,
      "name": "さんずい",
-     "nameSrc": "KANJIDIC2 kun",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -19064,8 +19064,8 @@
      "pos": "left",
      "from": 0,
      "to": 6,
-     "name": "い",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ごんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -19098,8 +19098,8 @@
      "pos": "right",
      "from": 16,
      "to": 18,
-     "name": "ほこ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ほこづくり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -19113,7 +19113,7 @@
      ]
     }
    ],
-   "keyword": "discriminating"
+   "keyword": "know"
   },
   "呼": {
    "k": "呼",
@@ -19269,15 +19269,15 @@
      "pos": "nyo",
      "from": 9,
      "to": 11,
-     "name": null,
-     "nameSrc": null,
+     "name": "しんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
      "on": []
     }
    ],
-   "keyword": "accomplished"
+   "keyword": "reach"
   },
   "良": {
    "k": "良",
@@ -19325,7 +19325,7 @@
      "pos": null,
      "from": 0,
      "to": 6,
-     "name": "よ",
+     "name": "よ(い)",
      "nameSrc": "KANJIDIC2",
      "kw": "good",
      "kwSrc": "KANJIDIC2",
@@ -19452,8 +19452,8 @@
      "pos": "left",
      "from": 0,
      "to": 4,
-     "name": "いね",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "のぎへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -19484,8 +19484,8 @@
      "pos": "bottom",
      "from": 8,
      "to": 11,
-     "name": null,
-     "nameSrc": null,
+     "name": "おう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": "king",
      "kwSrc": "KANJIDIC2",
      "meanings": [
@@ -19552,7 +19552,7 @@
      "from": 0,
      "to": 2,
      "name": "さんずい",
-     "nameSrc": "KANJIDIC2 kun",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -19566,8 +19566,8 @@
      "pos": "top",
      "from": 3,
      "to": 5,
-     "name": null,
-     "nameSrc": null,
+     "name": "くさかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -19658,8 +19658,8 @@
      "pos": "right",
      "from": 7,
      "to": 10,
-     "name": null,
-     "nameSrc": null,
+     "name": "ぼくづくり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -19672,7 +19672,7 @@
      ]
     }
    ],
-   "keyword": "failure"
+   "keyword": "defeat"
   },
   "値": {
    "k": "値",
@@ -19719,8 +19719,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -19733,7 +19733,7 @@
      "pos": "right",
      "from": 2,
      "to": 9,
-     "name": "ただ",
+     "name": "ただ(ちに)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -19796,8 +19796,8 @@
      "pos": "top",
      "from": 0,
      "to": 4,
-     "name": "あな",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "あなかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -19815,8 +19815,8 @@
      "pos": "bottom",
      "from": 5,
      "to": 7,
-     "name": "おお",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "だい",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -19828,7 +19828,7 @@
      ]
     }
    ],
-   "keyword": "stab"
+   "keyword": "thrust"
   },
   "光": {
    "k": "光",
@@ -19882,8 +19882,8 @@
      "pos": "bottom",
      "from": 3,
      "to": 3,
-     "name": "ひと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いち",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -19899,8 +19899,8 @@
      "pos": "bottom",
      "from": 4,
      "to": 5,
-     "name": "がい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ひとあし",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -19911,7 +19911,7 @@
      ]
     }
    ],
-   "keyword": "ray"
+   "keyword": "light"
   },
   "路": {
    "k": "路",
@@ -19982,8 +19982,8 @@
      "pos": "top",
      "from": 7,
      "to": 9,
-     "name": "しゅう",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ふゆがしら",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -20052,8 +20052,8 @@
      "pos": "left",
      "from": 0,
      "to": 4,
-     "name": "いね",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "のぎへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -20083,7 +20083,7 @@
      ]
     }
    ],
-   "keyword": "department"
+   "keyword": "course"
   },
   "積": {
    "k": "積",
@@ -20145,8 +20145,8 @@
      "pos": "left",
      "from": 0,
      "to": 4,
-     "name": "いね",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "のぎへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -20225,8 +20225,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -20300,8 +20300,8 @@
      "pos": "nyo",
      "from": 0,
      "to": 2,
-     "name": "しゅう",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ふゆがしら",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -20318,8 +20318,8 @@
      "pos": "nyoc",
      "from": 3,
      "to": 4,
-     "name": "きにょう",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "つくえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -20374,8 +20374,8 @@
      "pos": "top",
      "from": 0,
      "to": 2,
-     "name": "おお",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "だい",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -20391,8 +20391,8 @@
      "pos": "bottom",
      "from": 3,
      "to": 3,
-     "name": null,
-     "nameSrc": null,
+     "name": "てん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -20446,8 +20446,8 @@
      "pos": "top",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "うかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -20463,8 +20463,8 @@
      "pos": "bottom",
      "from": 3,
      "to": 5,
-     "name": "しゅう",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ふゆがしら",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -20571,7 +20571,7 @@
      ]
     }
    ],
-   "keyword": "negate"
+   "keyword": "no"
   },
   "師": {
    "k": "師",
@@ -20634,7 +20634,7 @@
      "whole": true
     }
    ],
-   "keyword": "expert"
+   "keyword": "teacher"
   },
   "登": {
    "k": "登",
@@ -20686,8 +20686,8 @@
      "pos": "top",
      "from": 0,
      "to": 4,
-     "name": null,
-     "nameSrc": null,
+     "name": "はつがしら",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -20716,7 +20716,7 @@
      ]
     }
    ],
-   "keyword": "ascend"
+   "keyword": "climb up"
   },
   "易": {
    "k": "易",
@@ -20783,7 +20783,7 @@
      "pos": "bottom",
      "from": 4,
      "to": 7,
-     "name": "なか",
+     "name": "なか(れ)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "not",
      "kwSrc": "KANJIDIC2",
@@ -20898,15 +20898,15 @@
      "pos": "nyo",
      "from": 7,
      "to": 9,
-     "name": null,
-     "nameSrc": null,
+     "name": "しんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
      "on": []
     }
    ],
-   "keyword": "quick"
+   "keyword": "fast"
   },
   "存": {
    "k": "存",
@@ -20956,7 +20956,7 @@
      "pos": null,
      "from": 0,
      "to": 5,
-     "name": "ながら",
+     "name": "ながら(える)",
      "nameSrc": "KANJIDIC2",
      "kw": "suppose",
      "kwSrc": "original keyword table",
@@ -21018,7 +21018,7 @@
      "pos": null,
      "from": 0,
      "to": 8,
-     "name": "と",
+     "name": "と(ぶ)",
      "nameSrc": "KANJIDIC2",
      "kw": "fly",
      "kwSrc": "original keyword table",
@@ -21089,7 +21089,7 @@
      "pos": "top",
      "from": 0,
      "to": 1,
-     "name": "おさ",
+     "name": "おさ(める)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "mow",
      "kwSrc": "KANJIDIC2",
@@ -21124,8 +21124,8 @@
      "pos": "right",
      "from": 6,
      "to": 9,
-     "name": "また",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "るまた",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -21183,7 +21183,7 @@
      "pos": null,
      "from": 0,
      "to": 4,
-     "name": "さけ",
+     "name": "さけ(ぶ)",
      "nameSrc": "KANJIDIC2",
      "kw": "nickname",
      "kwSrc": "KANJIDIC2",
@@ -21197,7 +21197,7 @@
      "whole": true
     }
    ],
-   "keyword": "nickname"
+   "keyword": "number"
   },
   "単": {
    "k": "単",
@@ -21273,8 +21273,8 @@
      "pos": "bottom",
      "from": 7,
      "to": 7,
-     "name": "とお",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "じゅう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -21351,8 +21351,8 @@
      "pos": "tare",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "まだれ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -21367,7 +21367,7 @@
      "pos": "tarec",
      "from": 3,
      "to": 6,
-     "name": "したが",
+     "name": "したが(う)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "two people",
      "kwSrc": "KANJIDIC2",
@@ -21398,7 +21398,7 @@
      ]
     }
    ],
-   "keyword": "squat"
+   "keyword": "seat"
   },
   "破": {
    "k": "破",
@@ -21482,7 +21482,7 @@
      ]
     }
    ],
-   "keyword": "rend"
+   "keyword": "tear"
   },
   "除": {
    "k": "除",
@@ -21533,8 +21533,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "こざとへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -21545,7 +21545,7 @@
      "pos": "right",
      "from": 3,
      "to": 9,
-     "name": "あま",
+     "name": "あま(る)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -21598,8 +21598,8 @@
      "pos": "top",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "うかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -21615,8 +21615,8 @@
      "pos": "top",
      "from": 3,
      "to": 4,
-     "name": "ふた",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "に",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -21632,8 +21632,8 @@
      "pos": "bottom",
      "from": 5,
      "to": 6,
-     "name": "がい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ひとあし",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -21701,8 +21701,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "こざとへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -21713,8 +21713,8 @@
      "pos": "right",
      "from": 3,
      "to": 5,
-     "name": "しゅう",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ふゆがしら",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -21865,8 +21865,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "てへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -21882,7 +21882,7 @@
      "pos": "right",
      "from": 3,
      "to": 9,
-     "name": "はじ",
+     "name": "はじ(めて)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -21952,8 +21952,8 @@
      "pos": "tare",
      "from": 2,
      "to": 3,
-     "name": "かりがね",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "がんだれ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -21969,8 +21969,8 @@
      "pos": "tarec",
      "from": 4,
      "to": 5,
-     "name": "わりふ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ふしづくり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -22035,8 +22035,8 @@
      "pos": "left",
      "from": 0,
      "to": 5,
-     "name": "いと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いとへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -22051,7 +22051,7 @@
      "pos": "right",
      "from": 6,
      "to": 11,
-     "name": "あ",
+     "name": "あ(う)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "fit",
      "kwSrc": "KANJIDIC2",
@@ -22122,8 +22122,8 @@
      "pos": "top",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "くさかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -22137,8 +22137,8 @@
      "pos": "bottom",
      "from": 3,
      "to": 4,
-     "name": "とお",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "じゅう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -22207,7 +22207,7 @@
      "pos": "nyoc",
      "from": 0,
      "to": 3,
-     "name": "のぞ",
+     "name": "のぞ(む)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -22226,8 +22226,8 @@
      "pos": "nyo",
      "from": 4,
      "to": 6,
-     "name": null,
-     "nameSrc": null,
+     "name": "しんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -22283,8 +22283,8 @@
      "pos": "kamae",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "くにがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -22316,8 +22316,8 @@
      "pos": "kamae",
      "from": 12,
      "to": 12,
-     "name": null,
-     "nameSrc": null,
+     "name": "くにがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -22329,7 +22329,7 @@
      ]
     }
    ],
-   "keyword": "park"
+   "keyword": "garden"
   },
   "具": {
    "k": "具",
@@ -22377,7 +22377,7 @@
      "pos": null,
      "from": 0,
      "to": 7,
-     "name": "そな",
+     "name": "そな(える)",
      "nameSrc": "KANJIDIC2",
      "kw": "tool",
      "kwSrc": "KANJIDIC2",
@@ -22460,7 +22460,7 @@
      "pos": "right",
      "from": 6,
      "to": 12,
-     "name": "から",
+     "name": "から(い)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -22520,8 +22520,8 @@
      "pos": "kamae",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "くにがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -22537,8 +22537,8 @@
      "pos": null,
      "from": 2,
      "to": 4,
-     "name": "おお",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "だい",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -22554,8 +22554,8 @@
      "pos": "kamae",
      "from": 5,
      "to": 5,
-     "name": null,
-     "nameSrc": null,
+     "name": "くにがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -22683,8 +22683,8 @@
      "pos": "top",
      "from": 0,
      "to": 3,
-     "name": null,
-     "nameSrc": null,
+     "name": "つめかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -22695,8 +22695,8 @@
      "pos": null,
      "from": 4,
      "to": 5,
-     "name": null,
-     "nameSrc": null,
+     "name": "わかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -22730,8 +22730,8 @@
      "pos": null,
      "from": 10,
      "to": 12,
-     "name": "しゅう",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ふゆがしら",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -22794,8 +22794,8 @@
      "pos": "top",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "うかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -22811,8 +22811,8 @@
      "pos": "bottom",
      "from": 3,
      "to": 3,
-     "name": "ひと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いち",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -22904,8 +22904,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": "たたず",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ぎょうにんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -22988,7 +22988,7 @@
      "pos": null,
      "from": 0,
      "to": 4,
-     "name": "いま",
+     "name": "いま(だ)",
      "nameSrc": "KANJIDIC2",
      "kw": "not yet",
      "kwSrc": "original keyword table",
@@ -23002,7 +23002,7 @@
      "whole": true
     }
    ],
-   "keyword": "un-"
+   "keyword": "not yet"
   },
   "舞": {
    "k": "舞",
@@ -23057,7 +23057,7 @@
      "pos": null,
      "from": 0,
      "to": 14,
-     "name": "ま",
+     "name": "ま(う)",
      "nameSrc": "KANJIDIC2",
      "kw": "dance",
      "kwSrc": "KANJIDIC2",
@@ -23119,8 +23119,8 @@
      "pos": null,
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "なべぶた",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -23135,8 +23135,8 @@
      "pos": null,
      "from": 2,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "かくしがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -23203,8 +23203,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": "こおり",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "にすい",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -23304,8 +23304,8 @@
      "pos": "nyo",
      "from": 11,
      "to": 13,
-     "name": null,
-     "nameSrc": null,
+     "name": "しんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -23442,8 +23442,8 @@
      "pos": "top",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "うかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -23459,8 +23459,8 @@
      "pos": "top",
      "from": 3,
      "to": 5,
-     "name": "おお",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "だい",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -23476,7 +23476,7 @@
      "pos": "bottom",
      "from": 6,
      "to": 10,
-     "name": "べ",
+     "name": "べ(き)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -23538,8 +23538,8 @@
      "pos": "nyoc",
      "from": 0,
      "to": 1,
-     "name": "い",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いる",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -23555,8 +23555,8 @@
      "pos": "nyo",
      "from": 2,
      "to": 4,
-     "name": null,
-     "nameSrc": null,
+     "name": "しんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -23615,8 +23615,8 @@
      "pos": "left",
      "from": 0,
      "to": 4,
-     "name": "た",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "たつ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -23634,8 +23634,8 @@
      "pos": "left",
      "from": 5,
      "to": 5,
-     "name": "かりがね",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "がんだれ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -23651,8 +23651,8 @@
      "pos": "left",
      "from": 6,
      "to": 8,
-     "name": null,
-     "nameSrc": null,
+     "name": "さんづくり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -23669,8 +23669,8 @@
      "pos": "right",
      "from": 9,
      "to": 17,
-     "name": "ぺえじ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "おおがい",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -23755,8 +23755,8 @@
      "pos": null,
      "from": 6,
      "to": 8,
-     "name": "おお",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "だい",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -23772,8 +23772,8 @@
      "pos": "right",
      "from": 9,
      "to": 17,
-     "name": "ぺえじ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "おおがい",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -23785,7 +23785,7 @@
      ]
     }
    ],
-   "keyword": "sort"
+   "keyword": "kind"
   },
   "余": {
    "k": "余",
@@ -23835,7 +23835,7 @@
      "pos": null,
      "from": 0,
      "to": 6,
-     "name": "あま",
+     "name": "あま(る)",
      "nameSrc": "KANJIDIC2",
      "kw": "surplus",
      "kwSrc": "original keyword table",
@@ -23947,8 +23947,8 @@
      "pos": "nyoc",
      "from": 0,
      "to": 1,
-     "name": "かりがね",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "がんだれ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -23982,8 +23982,8 @@
      "pos": "nyo",
      "from": 4,
      "to": 6,
-     "name": null,
-     "nameSrc": null,
+     "name": "しんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -24180,7 +24180,7 @@
      "pos": "top",
      "from": 0,
      "to": 10,
-     "name": "う",
+     "name": "う(える)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -24196,8 +24196,8 @@
      "pos": "bottom",
      "from": 11,
      "to": 14,
-     "name": null,
-     "nameSrc": null,
+     "name": "れっか",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -24264,8 +24264,8 @@
      "pos": "top",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "うかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -24281,8 +24281,8 @@
      "pos": "bottom",
      "from": 3,
      "to": 4,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -24360,8 +24360,8 @@
      "pos": "top",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "くさかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -24375,7 +24375,7 @@
      "pos": "bottom",
      "from": 3,
      "to": 15,
-     "name": "たの",
+     "name": "たの(しい)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "music",
      "kwSrc": "KANJIDIC2",
@@ -24437,8 +24437,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "こざとへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -24561,8 +24561,8 @@
      "pos": "right",
      "from": 7,
      "to": 15,
-     "name": "ぺえじ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "おおがい",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -24574,7 +24574,7 @@
      ]
     }
    ],
-   "keyword": "trust"
+   "keyword": "request"
   },
   "覚": {
    "k": "覚",
@@ -24641,8 +24641,8 @@
      "pos": null,
      "from": 3,
      "to": 4,
-     "name": null,
-     "nameSrc": null,
+     "name": "わかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -24657,7 +24657,7 @@
      "pos": "bottom",
      "from": 5,
      "to": 11,
-     "name": "み",
+     "name": "み(る)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -24736,8 +24736,8 @@
      "pos": "right",
      "from": 6,
      "to": 7,
-     "name": "や",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "はち",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -24810,7 +24810,7 @@
      "pos": "nyoc",
      "from": 0,
      "to": 6,
-     "name": "あま",
+     "name": "あま(る)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -24829,8 +24829,8 @@
      "pos": "nyo",
      "from": 7,
      "to": 9,
-     "name": null,
-     "nameSrc": null,
+     "name": "しんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -24884,8 +24884,8 @@
      "pos": "left",
      "from": 0,
      "to": 6,
-     "name": "い",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ごんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -24974,8 +24974,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "てへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -25003,7 +25003,7 @@
      ]
     }
    ],
-   "keyword": "slip out"
+   "keyword": "extract"
   },
   "便": {
    "k": "便",
@@ -25051,8 +25051,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -25219,7 +25219,7 @@
      "from": 0,
      "to": 4,
      "name": "あみがしら",
-     "nameSrc": "KANJIDIC2 kun",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -25234,7 +25234,7 @@
      "pos": "bottom",
      "from": 5,
      "to": 12,
-     "name": "あら",
+     "name": "あら(ず)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -25504,7 +25504,7 @@
      "pos": null,
      "from": 0,
      "to": 11,
-     "name": "ち",
+     "name": "ち(る)",
      "nameSrc": "KANJIDIC2",
      "kw": "scatter",
      "kwSrc": "KANJIDIC2",
@@ -25589,7 +25589,7 @@
      "pos": "right",
      "from": 8,
      "to": 13,
-     "name": "あらそ",
+     "name": "あらそ(う)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "contend",
      "kwSrc": "KANJIDIC2",
@@ -25741,7 +25741,7 @@
      "pos": null,
      "from": 0,
      "to": 11,
-     "name": "よろこ",
+     "name": "よろこ(ぶ)",
      "nameSrc": "KANJIDIC2",
      "kw": "rejoice",
      "kwSrc": "KANJIDIC2",
@@ -25805,7 +25805,7 @@
      "from": 0,
      "to": 2,
      "name": "さんずい",
-     "nameSrc": "KANJIDIC2 kun",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -25819,8 +25819,8 @@
      "pos": "top",
      "from": 3,
      "to": 6,
-     "name": null,
-     "nameSrc": null,
+     "name": "つめかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -25846,7 +25846,7 @@
      ]
     }
    ],
-   "keyword": "floating"
+   "keyword": "float"
   },
   "絶": {
    "k": "絶",
@@ -25904,8 +25904,8 @@
      "pos": "left",
      "from": 0,
      "to": 5,
-     "name": "いと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いとへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -25944,7 +25944,7 @@
      ]
     }
    ],
-   "keyword": "discontinue"
+   "keyword": "sever"
   },
   "幸": {
    "k": "幸",
@@ -26027,8 +26027,8 @@
      "pos": "bottom",
      "from": 5,
      "to": 7,
-     "name": "ほ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "かん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -26101,8 +26101,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "てへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -26137,8 +26137,8 @@
      "pos": "right",
      "from": 7,
      "to": 7,
-     "name": "すす",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "たてぼう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -26208,8 +26208,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -26222,7 +26222,7 @@
      "pos": "left",
      "from": 2,
      "to": 7,
-     "name": "いた",
+     "name": "いた(る)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -26241,8 +26241,8 @@
      "pos": "right",
      "from": 8,
      "to": 9,
-     "name": null,
-     "nameSrc": null,
+     "name": "りっとう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -26254,7 +26254,7 @@
      ]
     }
    ],
-   "keyword": "overthrow"
+   "keyword": "fall"
   },
   "等": {
    "k": "等",
@@ -26308,8 +26308,8 @@
      "pos": "top",
      "from": 0,
      "to": 5,
-     "name": "たけ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "たけかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -26343,8 +26343,8 @@
      "pos": "bottom",
      "from": 9,
      "to": 11,
-     "name": null,
-     "nameSrc": null,
+     "name": "すん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -26401,8 +26401,8 @@
      "pos": "tare",
      "from": 0,
      "to": 3,
-     "name": null,
-     "nameSrc": null,
+     "name": "おいかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -26415,8 +26415,8 @@
      "pos": "tarec",
      "from": 4,
      "to": 5,
-     "name": "さじ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "さじのひ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -26500,8 +26500,8 @@
      "pos": null,
      "from": 2,
      "to": 4,
-     "name": "にじゅう",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "にじゅうあし",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -26580,8 +26580,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "てへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -26597,8 +26597,8 @@
      "pos": "right",
      "from": 3,
      "to": 4,
-     "name": "わたくし",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "む",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -26656,8 +26656,8 @@
      "pos": "tare",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "まだれ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -26688,8 +26688,8 @@
      "pos": "nyo",
      "from": 7,
      "to": 9,
-     "name": null,
-     "nameSrc": null,
+     "name": "えんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -26700,7 +26700,7 @@
      ]
     }
    ],
-   "keyword": "courtyard"
+   "keyword": "garden"
   },
   "徒": {
    "k": "徒",
@@ -26755,8 +26755,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": "たたず",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ぎょうにんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -26938,8 +26938,8 @@
      "pos": null,
      "from": 0,
      "to": 2,
-     "name": "かたしろ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "しかばね",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -26972,15 +26972,15 @@
      "pos": "nyo",
      "from": 9,
      "to": 11,
-     "name": null,
-     "nameSrc": null,
+     "name": "しんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
      "on": []
     }
    ],
-   "keyword": "slow"
+   "keyword": "late"
   },
   "居": {
    "k": "居",
@@ -27029,8 +27029,8 @@
      "pos": "tare",
      "from": 0,
      "to": 2,
-     "name": "かたしろ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "しかばね",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -27047,8 +27047,8 @@
      "pos": "top",
      "from": 3,
      "to": 4,
-     "name": "とお",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "じゅう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -27158,8 +27158,8 @@
      "pos": "right",
      "from": 6,
      "to": 13,
-     "name": "とり",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ふるとり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -27215,8 +27215,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "てへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -27262,7 +27262,7 @@
      ]
     }
    ],
-   "keyword": "beckon"
+   "keyword": "invite"
   },
   "困": {
    "k": "困",
@@ -27304,8 +27304,8 @@
      "pos": "kamae",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "くにがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -27338,8 +27338,8 @@
      "pos": "kamae",
      "from": 6,
      "to": 6,
-     "name": null,
-     "nameSrc": null,
+     "name": "くにがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -27351,7 +27351,7 @@
      ]
     }
    ],
-   "keyword": "quandary"
+   "keyword": "become distressed"
   },
   "欠": {
    "k": "欠",
@@ -27394,7 +27394,7 @@
      "pos": null,
      "from": 0,
      "to": 3,
-     "name": "か",
+     "name": "か(ける)",
      "nameSrc": "KANJIDIC2",
      "kw": "yawn",
      "kwSrc": "original keyword table",
@@ -27462,8 +27462,8 @@
      "pos": null,
      "from": 0,
      "to": 0,
-     "name": "ひと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いち",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -27498,7 +27498,7 @@
      "pos": null,
      "from": 5,
      "to": 6,
-     "name": "おさ",
+     "name": "おさ(める)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "mow",
      "kwSrc": "KANJIDIC2",
@@ -27579,8 +27579,8 @@
      "pos": "right",
      "from": 6,
      "to": 7,
-     "name": null,
-     "nameSrc": null,
+     "name": "りっとう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -27692,7 +27692,7 @@
      ]
     }
    ],
-   "keyword": "approve"
+   "keyword": "praise"
   },
   "抱": {
    "k": "抱",
@@ -27739,8 +27739,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "てへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -27756,8 +27756,8 @@
      "pos": "right",
      "from": 3,
      "to": 4,
-     "name": "つつ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "つつみがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -27917,7 +27917,7 @@
      "pos": "right",
      "from": 3,
      "to": 5,
-     "name": "およ",
+     "name": "およ(そ)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -27998,7 +27998,7 @@
      "pos": "top",
      "from": 0,
      "to": 5,
-     "name": "みずか",
+     "name": "みずか(ら)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -28093,8 +28093,8 @@
      "pos": "nyo",
      "from": 10,
      "to": 12,
-     "name": null,
-     "nameSrc": null,
+     "name": "しんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -28166,8 +28166,8 @@
      "pos": null,
      "from": 4,
      "to": 6,
-     "name": "おお",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "だい",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -28179,7 +28179,7 @@
      ]
     }
    ],
-   "keyword": "re-"
+   "keyword": "return"
   },
   "願": {
    "k": "願",
@@ -28237,8 +28237,8 @@
      "pos": "tare",
      "from": 0,
      "to": 1,
-     "name": "かりがね",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "がんだれ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -28266,8 +28266,8 @@
      "pos": "right",
      "from": 10,
      "to": 18,
-     "name": "ぺえじ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "おおがい",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -28324,8 +28324,8 @@
      "pos": "left",
      "from": 0,
      "to": 5,
-     "name": "いと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いとへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -28340,7 +28340,7 @@
      "pos": "right",
      "from": 6,
      "to": 11,
-     "name": "あ",
+     "name": "あ(う)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "meeting",
      "kwSrc": "KANJIDIC2",
@@ -28413,7 +28413,7 @@
      "pos": "nyo",
      "from": 0,
      "to": 6,
-     "name": "はし",
+     "name": "はし(る)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -28429,8 +28429,8 @@
      "pos": "nyoc",
      "from": 7,
      "to": 7,
-     "name": "かりがね",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "がんだれ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -28461,7 +28461,7 @@
      ]
     }
    ],
-   "keyword": "surpass"
+   "keyword": "cross over"
   },
   "欲": {
    "k": "欲",
@@ -28528,8 +28528,8 @@
      "pos": "right",
      "from": 7,
      "to": 10,
-     "name": "か",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "あくび",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -28597,8 +28597,8 @@
      "pos": "tare",
      "from": 0,
      "to": 4,
-     "name": "や",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "やまいだれ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -28626,7 +28626,7 @@
      "pos": "bottom",
      "from": 7,
      "to": 11,
-     "name": "もち",
+     "name": "もち(いる)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -28686,8 +28686,8 @@
      "pos": "top",
      "from": 0,
      "to": 5,
-     "name": "たけ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "たけかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -28702,8 +28702,8 @@
      "pos": "bottom",
      "from": 6,
      "to": 6,
-     "name": "えい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "の",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -28718,8 +28718,8 @@
      "pos": "bottom",
      "from": 7,
      "to": 9,
-     "name": "おお",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "だい",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -28772,8 +28772,8 @@
      "pos": null,
      "from": 0,
      "to": 0,
-     "name": "ふた",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "に",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -28945,8 +28945,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -28959,7 +28959,7 @@
      "pos": "right",
      "from": 2,
      "to": 6,
-     "name": "もっ",
+     "name": "もっ(て)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -28974,7 +28974,7 @@
      ]
     }
    ],
-   "keyword": "becoming"
+   "keyword": "resemble"
   },
   "列": {
    "k": "列",
@@ -29014,8 +29014,8 @@
      "pos": "left",
      "from": 0,
      "to": 3,
-     "name": null,
-     "nameSrc": null,
+     "name": "がつへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -29033,8 +29033,8 @@
      "pos": "right",
      "from": 4,
      "to": 5,
-     "name": null,
-     "nameSrc": null,
+     "name": "りっとう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -29046,7 +29046,7 @@
      ]
     }
    ],
-   "keyword": "file"
+   "keyword": "row"
   },
   "探": {
    "k": "探",
@@ -29094,7 +29094,7 @@
      "pos": null,
      "from": 0,
      "to": 10,
-     "name": "さぐ",
+     "name": "さぐ(る)",
      "nameSrc": "KANJIDIC2",
      "kw": "grope",
      "kwSrc": "KANJIDIC2",
@@ -29107,7 +29107,7 @@
      "whole": true
     }
    ],
-   "keyword": "grope"
+   "keyword": "search"
   },
   "逃": {
    "k": "逃",
@@ -29159,7 +29159,7 @@
      "pos": "nyoc",
      "from": 0,
      "to": 5,
-     "name": "きざ",
+     "name": "きざ(す)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "portent",
      "kwSrc": "KANJIDIC2",
@@ -29178,8 +29178,8 @@
      "pos": "nyo",
      "from": 6,
      "to": 8,
-     "name": null,
-     "nameSrc": null,
+     "name": "しんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -29234,8 +29234,8 @@
      "pos": "nyoc",
      "from": 0,
      "to": 3,
-     "name": "かた",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ほう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -29283,8 +29283,8 @@
      "pos": "nyo",
      "from": 9,
      "to": 11,
-     "name": null,
-     "nameSrc": null,
+     "name": "しんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -29356,8 +29356,8 @@
      "pos": "nyo",
      "from": 6,
      "to": 8,
-     "name": null,
-     "nameSrc": null,
+     "name": "しんにょう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -29417,8 +29417,8 @@
      "pos": null,
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "くさかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -29433,7 +29433,7 @@
      "from": 3,
      "to": 7,
      "name": "あみがしら",
-     "nameSrc": "KANJIDIC2 kun",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -29448,8 +29448,8 @@
      "pos": null,
      "from": 8,
      "to": 9,
-     "name": null,
-     "nameSrc": null,
+     "name": "わかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -29464,8 +29464,8 @@
      "pos": "bottom",
      "from": 10,
      "to": 12,
-     "name": "ゆう",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ゆうべ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -29533,8 +29533,8 @@
      "pos": "tare",
      "from": 3,
      "to": 3,
-     "name": "かたしろ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "しかばね",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -29563,7 +29563,7 @@
      ]
     }
    ],
-   "keyword": "mister"
+   "keyword": "you"
   },
   "閉": {
    "k": "閉",
@@ -29616,8 +29616,8 @@
      "pos": "kamae",
      "from": 0,
      "to": 7,
-     "name": "かど",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "もんがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -29703,8 +29703,8 @@
      "pos": "left",
      "from": 0,
      "to": 5,
-     "name": "いと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いとへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -29719,8 +29719,8 @@
      "pos": "right",
      "from": 6,
      "to": 9,
-     "name": null,
-     "nameSrc": null,
+     "name": "おいかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -29748,7 +29748,7 @@
      ]
     }
    ],
-   "keyword": "thong"
+   "keyword": "beginning"
   },
   "折": {
    "k": "折",
@@ -29802,8 +29802,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "てへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -29819,8 +29819,8 @@
      "pos": "right",
      "from": 3,
      "to": 6,
-     "name": null,
-     "nameSrc": null,
+     "name": "おのづくり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -29885,8 +29885,8 @@
      "pos": "top",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "くさかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -29919,8 +29919,8 @@
      "pos": "bottom",
      "from": 7,
      "to": 8,
-     "name": "とお",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "じゅう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -30065,7 +30065,7 @@
      "from": 0,
      "to": 2,
      "name": "さんずい",
-     "nameSrc": "KANJIDIC2 kun",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -30144,7 +30144,7 @@
      "pos": "top",
      "from": 0,
      "to": 7,
-     "name": "あら",
+     "name": "あら(ず)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -30178,7 +30178,7 @@
      ]
     }
    ],
-   "keyword": "grieve"
+   "keyword": "sad"
   },
   "晴": {
    "k": "晴",
@@ -30347,8 +30347,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "てへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -30383,7 +30383,7 @@
      "pos": "right",
      "from": 9,
      "to": 10,
-     "name": "うらな",
+     "name": "うらな(う)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -30442,7 +30442,7 @@
      "pos": "left",
      "from": 0,
      "to": 5,
-     "name": "いた",
+     "name": "いた(る)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -30461,8 +30461,8 @@
      "pos": "right",
      "from": 6,
      "to": 7,
-     "name": null,
-     "nameSrc": null,
+     "name": "りっとう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -30474,7 +30474,7 @@
      ]
     }
    ],
-   "keyword": "arrival"
+   "keyword": "reach"
   },
   "寝": {
    "k": "寝",
@@ -30532,7 +30532,7 @@
      "pos": null,
      "from": 0,
      "to": 12,
-     "name": "ね",
+     "name": "ね(る)",
      "nameSrc": "KANJIDIC2",
      "kw": "lie down",
      "kwSrc": "KANJIDIC2",
@@ -30620,8 +30620,8 @@
      "pos": "right",
      "from": 4,
      "to": 8,
-     "name": "た",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "たつ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -30702,8 +30702,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": "こおり",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "にすい",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -30718,8 +30718,8 @@
      "pos": "right",
      "from": 2,
      "to": 5,
-     "name": "か",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "あくび",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -30809,8 +30809,8 @@
      "pos": "right",
      "from": 3,
      "to": 3,
-     "name": "えい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "の",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -30889,8 +30889,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "こざとへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [],
@@ -30901,7 +30901,7 @@
      "pos": "top",
      "from": 3,
      "to": 7,
-     "name": "あき",
+     "name": "あき(らか)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "daybreak",
      "kwSrc": "KANJIDIC2",
@@ -30919,7 +30919,7 @@
      "pos": "bottom",
      "from": 8,
      "to": 11,
-     "name": "なか",
+     "name": "なか(れ)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "not",
      "kwSrc": "KANJIDIC2",
@@ -30986,8 +30986,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": "たたず",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ぎょうにんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -31005,7 +31005,7 @@
      "pos": "right",
      "from": 3,
      "to": 11,
-     "name": "おろ",
+     "name": "おろ(す)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "wholesale",
      "kwSrc": "KANJIDIC2",
@@ -31069,8 +31069,8 @@
      "pos": "top",
      "from": 0,
      "to": 3,
-     "name": "と",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "とめる",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -31104,8 +31104,8 @@
      "pos": null,
      "from": 10,
      "to": 11,
-     "name": null,
-     "nameSrc": null,
+     "name": "うけばこ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -31157,8 +31157,8 @@
      "pos": "top",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "なべぶた",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -31173,8 +31173,8 @@
      "pos": "top",
      "from": 2,
      "to": 2,
-     "name": null,
-     "nameSrc": null,
+     "name": "かくしがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -31248,8 +31248,8 @@
      "pos": "top",
      "from": 0,
      "to": 7,
-     "name": "あめ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "あめかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -31332,8 +31332,8 @@
      "pos": "right",
      "from": 3,
      "to": 6,
-     "name": "か",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "あくび",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -31410,7 +31410,7 @@
      "pos": "right",
      "from": 3,
      "to": 9,
-     "name": "よ",
+     "name": "よ(い)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "good",
      "kwSrc": "KANJIDIC2",
@@ -31476,8 +31476,8 @@
      "pos": "left",
      "from": 0,
      "to": 6,
-     "name": "い",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ごんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -31493,7 +31493,7 @@
      "pos": "right",
      "from": 7,
      "to": 13,
-     "name": "く",
+     "name": "く(れる)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "give",
      "kwSrc": "KANJIDIC2",
@@ -31552,7 +31552,7 @@
      "from": 0,
      "to": 2,
      "name": "さんずい",
-     "nameSrc": "KANJIDIC2 kun",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -31632,8 +31632,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": "こころ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "りっしんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -31719,8 +31719,8 @@
      "pos": "left",
      "from": 0,
      "to": 3,
-     "name": null,
-     "nameSrc": null,
+     "name": "しめすへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -31736,7 +31736,7 @@
      "pos": "right",
      "from": 4,
      "to": 4,
-     "name": "おと",
+     "name": "きのと",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -31751,7 +31751,7 @@
      ]
     }
    ],
-   "keyword": "salute"
+   "keyword": "bow"
   },
   "窓": {
    "k": "窓",
@@ -31801,8 +31801,8 @@
      "pos": "top",
      "from": 0,
      "to": 4,
-     "name": "あな",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "あなかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -31820,8 +31820,8 @@
      "pos": null,
      "from": 5,
      "to": 6,
-     "name": "わたくし",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "む",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -31956,8 +31956,8 @@
      "pos": "top",
      "from": 0,
      "to": 1,
-     "name": "や",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "はち",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -32003,7 +32003,7 @@
      ]
     }
    ],
-   "keyword": "poverty"
+   "keyword": "poor"
   },
   "怒": {
    "k": "怒",
@@ -32141,7 +32141,7 @@
      "from": 0,
      "to": 2,
      "name": "さんずい",
-     "nameSrc": "KANJIDIC2 kun",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -32155,8 +32155,8 @@
      "pos": "right",
      "from": 3,
      "to": 3,
-     "name": null,
-     "nameSrc": null,
+     "name": "てん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -32224,8 +32224,8 @@
      "pos": "left",
      "from": 0,
      "to": 3,
-     "name": null,
-     "nameSrc": null,
+     "name": "しめすへん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -32258,8 +32258,8 @@
      "pos": "right",
      "from": 8,
      "to": 8,
-     "name": "ひと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いち",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -32347,7 +32347,7 @@
      ]
     }
    ],
-   "keyword": "counter for cupfuls"
+   "keyword": "wine glass"
   },
   "疲": {
    "k": "疲",
@@ -32396,8 +32396,8 @@
      "pos": "tare",
      "from": 0,
      "to": 4,
-     "name": "や",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "やまいだれ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -32473,7 +32473,7 @@
      "pos": "top",
      "from": 0,
      "to": 3,
-     "name": "くら",
+     "name": "くら(べる)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -32686,8 +32686,8 @@
      "pos": "right",
      "from": 10,
      "to": 12,
-     "name": "しゅう",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "ふゆがしら",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -32700,7 +32700,7 @@
      ]
     }
    ],
-   "keyword": "abdomen"
+   "keyword": "belly"
   },
   "煙": {
    "k": "煙",
@@ -32766,8 +32766,8 @@
      "pos": "top",
      "from": 4,
      "to": 9,
-     "name": null,
-     "nameSrc": null,
+     "name": "にし",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -32925,8 +32925,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": "こころ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "りっしんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -32957,7 +32957,7 @@
      ]
     }
    ],
-   "keyword": "dreadful"
+   "keyword": "be frightened"
   },
   "耳": {
    "k": "耳",
@@ -33058,8 +33058,8 @@
      "pos": "left",
      "from": 0,
      "to": 0,
-     "name": "ひと",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いち",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -33075,8 +33075,8 @@
      "pos": "left",
      "from": 1,
      "to": 1,
-     "name": "かぎ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "はねぼう",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -33092,8 +33092,8 @@
      "pos": "right",
      "from": 2,
      "to": 10,
-     "name": "ぺえじ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "おおがい",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -33105,7 +33105,7 @@
      ]
     }
    ],
-   "keyword": "place on the head"
+   "keyword": "receive"
   },
   "箱": {
    "k": "箱",
@@ -33157,8 +33157,8 @@
      "pos": "top",
      "from": 0,
      "to": 5,
-     "name": "たけ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "たけかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -33266,7 +33266,7 @@
      "pos": "right",
      "from": 4,
      "to": 11,
-     "name": "まぬか",
+     "name": "まぬか(れる)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": "excuse",
      "kwSrc": "KANJIDIC2",
@@ -33324,7 +33324,7 @@
      "pos": null,
      "from": 0,
      "to": 11,
-     "name": "さむ",
+     "name": "さむ(い)",
      "nameSrc": "KANJIDIC2",
      "kw": "cold",
      "kwSrc": "KANJIDIC2",
@@ -33460,8 +33460,8 @@
      "pos": "left",
      "from": 0,
      "to": 2,
-     "name": "こころ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "りっしんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -33477,8 +33477,8 @@
      "pos": "right",
      "from": 3,
      "to": 4,
-     "name": null,
-     "nameSrc": null,
+     "name": "なべぶた",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -33493,8 +33493,8 @@
      "pos": "right",
      "from": 5,
      "to": 5,
-     "name": null,
-     "nameSrc": null,
+     "name": "かくしがまえ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -33617,8 +33617,8 @@
      "pos": "left",
      "from": 9,
      "to": 10,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -33631,8 +33631,8 @@
      "pos": "right",
      "from": 11,
      "to": 12,
-     "name": "さじ",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "さじのひ",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -33773,8 +33773,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -33869,8 +33869,8 @@
      "pos": "left",
      "from": 0,
      "to": 1,
-     "name": null,
-     "nameSrc": null,
+     "name": "にんべん",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -33883,7 +33883,7 @@
      "pos": "right",
      "from": 2,
      "to": 11,
-     "name": "そむ",
+     "name": "そむ(く)",
      "nameSrc": "KANJIDIC2 kun",
      "kw": null,
      "kwSrc": "original keyword table",
@@ -33951,8 +33951,8 @@
      "pos": "top",
      "from": 3,
      "to": 5,
-     "name": null,
-     "nameSrc": null,
+     "name": "くさかんむり",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -34033,8 +34033,8 @@
      "pos": null,
      "from": 0,
      "to": 2,
-     "name": "ちいさい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いとがしら",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -34049,8 +34049,8 @@
      "pos": null,
      "from": 3,
      "to": 5,
-     "name": "ちいさい",
-     "nameSrc": "KANJIDIC2 kun",
+     "name": "いとがしら",
+     "nameSrc": "ja.wikipedia 部首 article",
      "kw": null,
      "kwSrc": "original keyword table",
      "meanings": [
@@ -39351,6 +39351,211 @@
    "M48.25,51.3c2.62,0.57,4.37,0.29,6.51,0.07c10.63-1.1,24.29-2.6,35.11-3.27c2.25-0.14,4.41-0.26,6.62,0.23",
    "M52.89,67.85c1.21,0.32,3.45,0.45,4.66,0.32c9.71-1.05,22.21-2.55,31.44-3.17c2.02-0.13,3.24,0.15,4.25,0.32",
    "M70.02,51.63c1.05,1.05,1.59,2.49,1.59,4.21c0,4.85-0.1,24.66-0.14,35.28c-0.01,2.58-0.02,4.61-0.02,5.76"
+  ],
+  "天": [
+   "M21.63,24.83c1.81,0.46,5.14,0.4,6.94,0.21c14.55-1.53,35.18-4.16,50.1-5.25c3.01-0.22,4.83,0.22,6.34,0.45",
+   "M25.31,51.64c2.09,0.31,3.47,0.4,5.94,0.11c10.62-1.25,35.88-4.38,45.96-4.93c1.74-0.1,3.62,0.03,5.99,0.45",
+   "M50.32,26c0.68,1,1.3,3.43,1.29,5.37c-0.24,30.51-14.86,50.88-33.86,60.25",
+   "M50.1,51.39C58.71,60,75.07,78.48,86.59,87.05c2.33,1.73,4.41,3.08,7.91,4.2"
+  ],
+  "地": [
+   "M11.5,49.5c1.71,0.69,3.51,0.56,5.24,0.2c5.76-1.2,13.37-2.96,19.65-4.7c1.6-0.44,3.08-0.5,4.12-0.25",
+   "M25.37,26.25c1.09,0.5,1.74,2.25,1.96,3.25c0.18,0.82-0.18,43.4-0.22,44.5",
+   "M11,82.02c1.25,1.23,3.36,1.32,6-0.37c1.56-1,15.12-9.36,21.75-14.15",
+   "M41,53.06c2.12,0.69,4.88,0.69,7.38-0.04c11.34-3.34,29.47-9.63,37.12-12.26c3.51-1.21,5.25,0.75,4.76,3.61c-0.93,5.4-3.34,11.85-5.26,15.89c-2.5,5.25-5.62,2.75-7.75,0",
+   "M66.25,18c1.19,1.19,2,2.88,2,4.5c0,8.5,0.07,29.73-0.12,43.25c-0.04,2.91-0.09,4.64-0.13,5.75",
+   "M49.49,37.62c1.26,1.26,2.02,3.13,2.02,4.85c0,8.57-0.38,20.78-0.38,28.03c0,16.5,0.87,19,22.37,19c20,0,20.64-1.75,20.64-13.07"
+  ],
+  "来": [
+   "M25.54,28.33c1.61,0.39,4.58,0.53,6.19,0.39c16.32-1.46,27.01-3.46,43.69-3.67c2.69-0.03,4.31,0.18,5.65,0.38",
+   "M30.12,37.62c2.85,2.07,7.16,7.91,7.88,11.12",
+   "M74.52,33c0.08,0.98-0.11,1.9-0.58,2.77c-1.33,3.04-4.7,7.77-9.06,10.86",
+   "M16.62,57c2.28,0.5,4.9,0.74,8.42,0.5c14.81-1,39.08-3.5,58.03-4.25c3.54-0.14,6.33,0.25,8.55,0.5",
+   "M51.67,10.75c1.33,1,2.18,2.75,2.18,4.5c0,0.9,0.06,58.96-0.17,78c-0.03,2.77-0.07,4.71-0.1,5.5",
+   "M49.75,56.5c0,1.5-0.44,2.48-0.82,3.11C42.37,70.49,29,83.75,15.75,90.5",
+   "M55,56.25c4.38,3.88,19.75,19,29.73,26.28c2.82,2.06,6.52,4.5,10.02,5.22"
+  ],
+  "高": [
+   "M52.47,11.75c1.08,1.08,1.48,2.25,1.48,4.22c0,1.53-0.12,4.28-0.12,5.45",
+   "M22.9,25.7c2.68,0.3,4.96,0.26,7.47-0.04c14.76-1.78,35.83-4.16,49.3-5.17c2.89-0.22,4.99-0.12,6.81,0.33",
+   "M36.25,34.75c1,0.63,1.5,1.5,1.78,2.89c0.72,3.59,1.36,7.37,2.05,11.85c0.2,1.3,0.17,1.82,0.44,3.01",
+   "M39.05,36.33c9.95-1.71,23.99-3.65,29.61-4.1c2.96-0.23,3.83,1.02,3.14,3.31c-0.88,2.93-2.17,7.01-3.32,10.2",
+   "M41.28,49.94c6.57-0.42,16.36-1.87,25.72-2.71c1.3-0.12,2.59-0.22,3.85-0.31",
+   "M21,60.25c1.31,1.31,1.9,2.76,2.21,5c0.79,5.62,2.21,18.19,3.16,26.99c0.15,1.39,0.28,2.67,0.38,3.76",
+   "M24.06,64c16.08-1.51,58.63-6.55,60.19-6.75c3.75-0.5,6,1.5,5.25,6.25c-1.49,9.45-2.62,19.62-5.25,28.25c-2.05,6.75-5.38,2.5-7.8,0",
+   "M41.5,71.68c0.66,0.66,1.16,1.63,1.31,2.47c0.89,2.82,1.58,7.24,2.39,11.81c0.21,1.16,0.4,1.78,0.56,2.79",
+   "M44.02,73.08c6.79-1.36,17.1-2.86,20.92-3.35c1.81-0.23,3.31,1.02,3.13,2.5c-0.35,2.92-1.96,8.31-3.12,11.75",
+   "M46.44,87.05c4.61-0.4,11.01-1.31,17.32-1.94c0.88-0.09,1.77-0.17,2.65-0.26"
+  ],
+  "入": [
+   "M54.75,48.75c-0.5,2-1.1,3.2-2.07,4.62C44.22,65.8,27.98,81.44,14.5,88",
+   "M36.5,20c8.25,1.38,15.12,34,48.81,62.08c2.71,2.26,5.56,4.8,9.44,6.42"
+  ],
+  "中": [
+   "M19.89,36.87c1,1,1.74,2.25,2.01,3.65c1.13,5.71,2.58,13.06,4.17,22.97c0.27,1.68,0.55,4.43,0.83,6.26",
+   "M23.33,39.51C37.12,37.62,70.88,34,84,33.24c4.38-0.25,6,1.14,5.12,4.42c-1.53,5.7-5.61,20.18-6.12,22.09",
+   "M27.74,64.84C40.12,63.62,61.86,62.2,79,60.77c2.36-0.2,5.75-0.27,7.25-0.27",
+   "M52.5,11.5c1.44,1.44,2.25,3.5,2.25,5.06c0,0.9,0.06,56.6-0.15,76.69c-0.03,3.3-0.07,5.6-0.1,6.5"
+  ],
+  "手": [
+   "M61.48,11.5c0.02,1-0.61,1.88-1.67,2.9c-3.27,3.15-13.69,8.23-28.57,11.85",
+   "M26.38,42.92c1.8,0.46,3.61,0.67,5.68,0.38C46,41.38,58.4,39,71.37,37.75c1.92-0.19,4.62-0.38,7.25,0.04",
+   "M13.27,62.87c2.71,0.63,4.86,0.6,7.22,0.38c22.63-2.12,46.13-5.62,67.7-7c2.01-0.13,4.83,0,7.46,0.37",
+   "M48.88,23.55C60.38,31,62.73,63.66,57.83,89.87c-2.08,11.13-8.64,2.34-9.89,1.17"
+  ],
+  "映": [
+   "M12.77,28.5c0.81,0.81,1.27,2.15,1.27,3.62c0,1.21-0.16,29.47-0.16,39.88c0,1.43-0.01,3.12-0.01,4.29",
+   "M14.22,29.93c2.53-0.43,14.67-2.63,16-2.93c2.15-0.5,3.28,1,3.26,2.87c-0.02,1.77,0.02,29.21-0.06,40.63c-0.02,2.84-0.03,4.68-0.03,4.9",
+   "M14.99,51.09c3.39-0.47,14.01-1.97,17.29-2.2",
+   "M15.14,73.62c4.61-0.62,11.61-1.49,17.12-1.83",
+   "M45.21,35.97c0.91,0.91,1.39,1.97,1.62,3.28c0.23,1.31,1.42,15.37,1.89,19.06",
+   "M47.36,37.52c3.15-0.44,28.7-4.08,32.96-4.75c3.3-0.52,5.17,0.73,4.64,3.87c-0.34,1.99-2.78,15.44-3.15,17.86",
+   "M39.02,59.2c3.23,0.67,6.03,0.44,8.98,0.09c9.63-1.17,23.38-2.79,37.76-4.04c3.17-0.28,6.62-0.5,9.61,0.19",
+   "M63.59,14c0.95,0.95,1.1,2.25,1.14,3.69c1.39,47.19-4.98,60.06-27.06,75.06",
+   "M63.85,57.69C70.5,68.62,77.96,77.4,85.18,84.82c3.12,3.2,5.45,5.18,7.73,6.7"
+  ],
+  "場": [
+   "M14.75,41.17c1.33,0.52,2.75,0.44,4.13,0.29c5.78-0.62,11.92-2.14,17.63-3.21c1.58-0.3,3.33-0.32,4.14-0.13",
+   "M27.8,19.37c1.17,1.17,1.52,2.52,1.52,4.39c0,9.54-0.07,36.54-0.07,38.25",
+   "M13.5,68.6c1.75,1.4,3.14,1.36,5.67-0.05c1.49-0.84,15-7.27,21.33-11.29",
+   "M51,13.5c0.88,0.88,1.37,1.62,1.59,3.24c0.72,5.29,1.08,10.35,2.23,19.5c0.13,1,0.26,2.05,0.41,3.15",
+   "M53.53,14.93c6.23-0.83,18.68-2.8,24.51-3.17c2.22-0.14,4.34,1.33,4.17,3.24c-0.7,7.75-1.17,13.66-2.02,18.83c-0.13,0.83-0.54,1.9-0.54,2.47",
+   "M54.82,25.72c6.06-0.84,20.06-2.22,25.38-2.46",
+   "M56.17,36.55c4.1-0.55,17.42-1.97,22.53-2.45",
+   "M43.6,47.75c1.8,0.39,4.56,0.59,6.35,0.39C63,46.62,74,45,89.12,44.02c3-0.19,5.26,0.12,6.76,0.32",
+   "M55,50.38c0.11,1.15-0.23,2.25-0.86,3.26c-3.05,4.94-8.3,10.43-15.39,14.86",
+   "M54.87,58.05c2.13,0.33,3.68,0.08,5.42-0.04c6.96-0.5,23.33-3.25,27.59-3.74c3.27-0.37,4.98,1.05,4.45,4.29C91,66.75,86.15,83.96,78.92,92.78c-2.17,2.65-3.4-0.44-5.34-2.37",
+   "M61.75,61.12c0.12,1-0.08,1.67-0.51,2.56c-2.74,5.66-9.28,13.58-18.49,18.06",
+   "M75.88,59.39c0.1,0.92-0.04,2.36-0.45,3.67C73.04,70.8,63.03,85.12,50,93.5"
+  ],
+  "用": [
+   "M25.44,16.14c0.83,1.04,1.1,2.36,1.15,3.86C28.12,65.5,24.5,82,13.75,95",
+   "M27.8,18.84C43.75,17,71.5,14,81.92,13.47c4.07-0.21,5.75,2.03,5.75,5.18c0,6.1-0.32,50.35-0.32,71.37c0,14.98-8.09,2.23-9.84,1.34",
+   "M27.99,40.91c16.26-1.66,41.51-3.66,58.25-4.7",
+   "M27.25,62c14.88-1.38,43-3.25,59-4.25",
+   "M53.62,19.5c1.13,1,1.96,2.5,1.96,4.25c0,3.66,0,42.87-0.12,60.75c-0.03,4.11-0.06,7.09-0.1,8.25"
+  ],
+  "者": [
+   "M29.5,25.95c1.26,0.33,3.56,0.45,4.82,0.33c9.18-0.91,20.31-2.28,30.41-3c2.09-0.15,3.35,0.16,4.4,0.32",
+   "M51.17,10.12c0.79,0.79,1.52,2.13,1.52,3.64c0,12,0.06,25.45,0.06,28.5",
+   "M12.5,46.03c2.76,0.47,5.51,0.85,9.48,0.44c16.9-1.72,50.65-5.6,66.75-5.93c4.12-0.09,6.59,0.33,8.65,0.68",
+   "M82.75,15.25c0,1.5-0.57,4.02-1.89,5.61C63.81,41.23,47.5,56.38,16.25,74.12",
+   "M41.27,60.38c0.93,0.93,1.41,2.34,1.41,3.53c0,2.05-0.03,23.14-0.05,32.09c0,2.34-0.01,3.84-0.01,3.97",
+   "M43.68,61.53c2.31-0.13,23.39-3.17,29.2-3.89c3.03-0.38,4.39,0.78,4.24,3.73c-0.24,4.91-0.35,20.99-0.35,32.51c0,1.34-0.15,4.43-0.15,5.32",
+   "M44.13,78.14C52.62,77.25,70,75,75.57,74.7",
+   "M43.97,95.41c8.91-0.78,22.81-2.1,31.59-2.65"
+  ],
+  "作": [
+   "M35.5,14c0.23,2.23-0.06,4.15-0.8,6.06C30,32.24,24.03,43.68,13.25,58.5",
+   "M27.66,40.75c1.09,1.12,1.78,3.48,1.78,4.73c0,12.54-0.16,30.2-0.31,42.02c-0.03,2.58-0.05,4.87-0.05,6.75",
+   "M60.75,12c0.37,1.5,0.19,3.75-0.37,5.27C57.25,25.75,52.29,38.23,44.31,47",
+   "M56.86,32.42c2.21,0.08,4.42,0.04,5.97-0.13c8.04-0.91,15.67-2.29,25.6-4.09c2.81-0.51,5.28-0.45,7.4-0.08",
+   "M68.35,34.21c1.1,1.1,1.62,2.73,1.62,4.09c0,6.33-0.17,37.69-0.22,53.95c-0.01,2.99-0.02,5.41-0.02,7",
+   "M72.75,52.78c5.12-0.59,10.5-1.4,15.75-2.29c1.61-0.27,3.4-0.12,4.22,0.02",
+   "M73.04,72.51c6.55-0.75,11.75-1.42,18.9-2.27c1.87-0.22,3.07-0.12,4.03,0.02"
+  ],
+  "度": [
+   "M54.81,11.63c0.97,0.97,1.51,1.99,1.51,3.15c0,1.71-0.07,5.46-0.07,8.71",
+   "M21.63,26.73c2.75,0.4,5.81,0.21,7.86,0.04c15.39-1.27,37.89-3.64,52.47-4.73c3.4-0.25,5.47,0.01,7.17,0.28",
+   "M26.24,27.75c0.88,0.88,1.19,2,1.16,3.63c-0.53,29.74-5.53,50.12-16.6,65.09",
+   "M33,41.46c2.62,0.54,5.58,0.22,8.25-0.01c9.59-0.84,32.97-3.49,42-4.09c2.38-0.16,4.66-0.1,7,0.33",
+   "M46.35,31.39c1.03,0.86,1.59,2.29,1.65,3.13c0.21,2.95,0.7,11.1,1.07,17.85c0.07,1.19,0.13,2.33,0.19,3.38",
+   "M69.71,29.25c0.77,0.77,1.31,2.05,1.15,2.88c-0.73,3.87-1.61,10.62-2.63,18.32",
+   "M50.26,53.33c6.43-0.67,9.92-1.04,16.62-1.65c1.11-0.1,2.3-0.21,3.61-0.33",
+   "M42.11,64.16c1.89,0.47,3.2,0.41,6.22,0.01c3.02-0.4,17.29-3.9,19.33-4.47c2.97-0.83,4.47,1.05,3.08,3.15C59.9,79.33,44.38,92.88,26.68,98.75",
+   "M40.91,69.78c6.56,0.2,24.27,16.4,39.39,24.35c2.89,1.52,5.95,3.07,9.2,3.61"
+  ],
+  "品": [
+   "M31.25,18.63c1.12,0.9,1.84,1.63,2.17,3.11c1.34,6.06,2.95,14.39,4.27,22.02c0.23,1.36,0.46,2.69,0.67,3.99",
+   "M34.31,20.67c11.36-2.13,27.84-3.97,36.21-4.76c3.58-0.34,6.48,0.83,5.44,4.83c-1.51,5.84-2.91,12.77-5.2,20.62",
+   "M39.17,45.17c7.95-0.69,18.78-1.62,29.71-2.66c1.39-0.13,2.78-0.26,4.17-0.4",
+   "M14.25,63.88c0.92,1.02,1.24,1.7,1.57,3.08c1.25,5.11,2.39,15.01,3.33,23.15c0.18,1.54,0.35,3.02,0.52,4.4",
+   "M16.71,65.42c10.62-1.69,18.5-2.68,24.05-3.17c4.11-0.37,5.36,1.01,4.85,3.73c-1.12,5.95-2.51,13.41-4.21,21.38",
+   "M19.9,90.92c5.67-0.67,11.17-1.43,20.47-2.36c1.43-0.14,2.95-0.29,4.57-0.44",
+   "M58.75,61.88c1,1,1.54,1.84,1.77,3.12c1.11,6.25,2.07,14.89,2.93,22.87c0.15,1.42,0.31,2.81,0.47,4.13",
+   "M61.71,64.67c10.68-1.7,20.56-3.71,26.54-4.63c3.5-0.54,5.37,0.84,4.89,3.57c-1.09,6.13-2.53,15.22-4.23,23.25",
+   "M64.4,89.42c7.96-0.58,12.59-0.85,23.11-1.5c1.51-0.09,3.15-0.2,4.93-0.31"
+  ],
+  "た": [
+   "M24.38,35.38c1.38,0.62,3.88,1.51,6.38,1.12c6.5-1,16.25-2.88,24.88-4.75c2.64-0.57,5.38-1.5,7.62-2.38",
+   "M45,16.88c0.75,1.25,0.87,3.62,0.38,5.25c-6.35,20.94-12.75,36.37-18.88,52.37c-1.36,3.56-4.75,11.75-6,14.62",
+   "M56.38,53.25c12.38-2.75,18.25-3.7,23.62-3.12c15.12,1.62-1.12,2.25-4.25,4.88",
+   "M54.13,82.25c4.38,7,14.25,8.12,34.5,5.62"
+  ],
+  "方": [
+   "M52.86,12c1.07,1.07,1.73,2.5,1.73,4.41c0,4.84-0.15,7.84-0.15,11.65",
+   "M15.5,31.61c2.5,0.64,6.38,0.89,10.02,0.55C43.97,30.41,67.12,28,85.87,27.2c3.88-0.16,6.36,0.05,9.25,0.7",
+   "M53.48,47.2c6.64,1.17,13.39,0.92,18.51,0.41c3.41-0.34,5.18,1.75,4.67,4.36c-2.03,10.4-10.53,33.53-16.54,41.1c-4.79,6.04-7.12,1.17-10.09-2.07",
+   "M54.51,32.75c0.49,1.5,0.39,3.19-0.19,4.88C50.3,49.29,38.68,72.85,20.62,83.88"
+  ],
+  "足": [
+   "M29.75,18.99c0.82,0.82,1.43,1.68,1.66,2.33c1.15,3.39,3.44,13.48,4.61,18.68c0.34,1.51,0.59,2.61,0.68,3",
+   "M31.56,19.63c12.09-1.87,34.1-5.01,40.27-5.14c2.89-0.06,3.98,2.41,3.7,3.88c-0.73,3.84-3.94,15.23-4.51,17.27",
+   "M37.25,40.74c7.07-0.43,20.75-2.48,31.53-3.73c1.71-0.2,3.34-0.14,4.86-0.32",
+   "M52.75,41c0.81,0.81,1.4,1.75,1.4,3.62c0,5.11,0.37,32.49,0.35,33.88",
+   "M55.75,59.25C56.94,59.25,66.25,57.75,73.54,56.53C75.08,56.27,76.53,56.25,77.75,56.25",
+   "M36.49,55c0.13,1.5,0.14,3.05-0.2,4.35c-2.04,7.78-10.16,24.15-17.79,30.9",
+   "M33.25,70.75C41.75,72.12,67,87.38,82,92.5c2.94,1,6.85,1.68,9.75,2"
+  ],
+  "父": [
+   "M38.49,18.25c0.39,1.38,0.07,2.89-0.59,4.16C32,33.91,26.32,39.13,18.75,45.62",
+   "M69.38,19.5c7.25,4,14.29,9.68,18.88,15.5",
+   "M67.7,39.68c0.55,1.57,0.31,3.8-0.42,5.92C60.63,64.87,48,80.25,23,90.25",
+   "M34.25,47c4.83,0,29,25.38,45.99,37.02c3.54,2.43,7.39,4.55,11.51,5.77"
+  ],
+  "同": [
+   "M21.67,16.73c1.08,1.27,1.69,3.02,1.69,5.32c0,4.15-0.19,49.87-0.25,67.2c-0.01,3.37-0.02,5.63-0.02,6.25",
+   "M24.04,19.17c15.63-1.45,57.69-4.83,59.24-5c3.88-0.42,5.19,1.58,5.19,4.37c0,2.54-0.26,65.26-0.26,71.1c0,12.6-5.08,4.85-7.96,2.05",
+   "M37.38,33.92c1.35,0.38,3.82,0.54,5.16,0.38c6.96-0.8,18.96-2.05,25.62-2.63c2.23-0.2,3.59,0.18,4.71,0.37",
+   "M38.83,48.39c0.82,0.55,1.53,1.56,1.76,2.49c1.15,4.62,2.13,10.46,3.01,16.32c0.27,1.8,0.52,2.78,0.76,4.3",
+   "M41.44,49.72c9.31-1.22,20.85-2.46,26.25-3.06c2.2-0.24,3.53,1.44,3.21,2.87c-1.09,4.92-2.33,9.95-3.83,16.33",
+   "M45.09,69.33c5.52-0.48,12.6-1.51,20.15-2.26c1.19-0.12,2.51-0.07,3.84-0.1"
+  ],
+  "ん": [
+   "M56.35,16.5c0.75,1.75,1.13,5.83-0.38,8.25c-7,11.25-27.22,43.47-33.88,54.37c-9,14.75-7.62,16.25,1.5,1.25c17.86-29.36,32-23.76,32-6.75c0,25,19,26.5,34.25-5"
+  ],
+  "店": [
+   "M56.81,11.13c1.28,1.28,2.01,2.74,2.01,4.15c0,0.79,0.08,4.65-0.07,9.46",
+   "M25.63,27.23c2.62,0.77,4.72,0.67,6.39,0.54C48,26.5,63.11,24.75,84.3,23.04c2.76-0.22,4.44,0.26,5.83,0.53",
+   "M28.99,28.5c0.88,0.88,1.18,2,1.16,3.38C29.88,54.88,27.25,78.75,14.5,91",
+   "M57.87,32.88c0.93,0.93,1.62,2.62,1.62,4.09c0,3.03-0.21,27.9-0.21,32.77",
+   "M60.28,50.84c8.22-0.96,16.22-1.96,22.11-2.82c1.04-0.15,2.96,0,3.8,0.21",
+   "M39.49,71.71c1,0.98,1.37,1.56,1.64,3c1.24,6.54,2.21,13.16,3.22,20.24c0.17,1.21,0.33,2.37,0.48,3.45",
+   "M41.78,73.18c12.31-1.73,32.97-3.68,39.91-4.33c3.3-0.31,4.47,2.39,4.16,3.79c-1.04,4.67-3.04,13.25-4.41,18.9",
+   "M45.8,95.62C51.66,95,67.7,93.74,78,92.83c1.96-0.17,3.7-0.32,5.11-0.44"
+  ],
+  "書": [
+   "M30.74,20.63c2.01,0.49,3.84,0.58,5.91,0.39c9.45-0.89,28.54-2.97,37.54-3.64c2.92-0.22,4.18,1.24,3.66,3.55c-0.4,1.76-2.56,9.62-3.88,16.56",
+   "M11.89,32.34c3.17,0.66,5.87,0.47,9.58,0.19c20.16-1.52,48.41-3.9,67.91-4.64c4.08-0.16,7.07,0.26,8.91,0.59",
+   "M29.86,41.38c1.64,0.49,3.39,0.52,4.84,0.44c9.67-0.57,27.55-2.07,37.43-2.85c1.93-0.15,3.14-0.08,4.59,0.07",
+   "M30.04,52.06c1.47,0.26,3.65,0.54,5.12,0.43c12.34-0.98,25.59-2.23,36.78-3.31c2.43-0.23,4.41-0.19,5.63-0.07",
+   "M17,63.44c2,0.58,5.67,0.57,7.66,0.41c20.78-1.7,42.92-3.93,61.09-4.48c3.33-0.1,5.33,0.15,6.99,0.42",
+   "M52.69,9.52c1.33,1.33,1.95,2.98,1.95,4.71c0,5.67,0.22,33.72,0.31,45.77",
+   "M31.25,71.75c0.43,0.46,1.24,1.44,1.43,2.7c1.11,7.42,2.22,14.33,3.18,20.74c0.18,1.2,0.34,2.38,0.49,3.57",
+   "M33.75,73.75c14.98-2.05,36.1-3.71,44.41-4.26c3.33-0.22,5.09,1.76,4.6,4.33c-0.99,5.22-2.01,11.55-3.81,19.41c-0.3,1.31-0.74,2.55-1.15,3.72",
+   "M35.5,83.75C46.79,83.03,65.75,81.5,80.25,81",
+   "M37.25,95.25c10.7-0.68,26.5-1.38,40.5-2"
+  ],
+  "待": [
+   "M35.33,15.25c0.15,1.08-0.22,1.8-0.92,2.65c-3.3,4-9.9,10.35-18.79,15.35",
+   "M35.84,32.75c0.07,0.75-0.17,2.1-0.64,3.03c-3.32,6.54-11.54,17.41-23.7,28.47",
+   "M25.97,52c1.01,1.01,1.41,2.5,1.41,3.88c0,5.46,0,27.73-0.05,37.12c-0.01,2.05-0.02,3.49-0.03,4",
+   "M48.11,27.78c2.02,0.35,3.66,0.24,5.4,0.02c6.01-0.75,17.57-2.51,25.74-2.93c1.72-0.09,3.42-0.18,5.11,0.21",
+   "M64.35,11.87c1.14,1.14,1.51,2.32,1.51,4c0,8.76-0.06,22.88-0.06,25.35",
+   "M39.63,44.1c2.87,0.65,5.83,0.36,8.61,0.05c15.05-1.65,30.01-3.28,42.26-4.08c2.44-0.16,4.98-0.33,7.38,0.15",
+   "M40.03,60.99c2.22,0.51,4.77,0.43,6.99,0.25c10.69-0.9,30.7-3.37,41.36-4.03c2.47-0.15,4.91-0.3,7.34,0.29",
+   "M76.25,47.5c1,1.25,1.91,3,1.91,4.9c0,12.98-0.13,36.67-0.13,40.77c0,7.31-4.78,3.71-8.05-0.04",
+   "M54.03,70.38c2.91,1.83,7.51,7.53,8.24,10.38"
+  ],
+  "歩": [
+   "M54.39,10.75c1.37,1.12,2.13,2.5,2.13,4.14c0,4.86,0.22,13.86,0.22,22.97",
+   "M57.65,24.41c8.23-1.41,12.73-2.16,19.44-3.17c1.66-0.25,3.1-0.24,4.15-0.04",
+   "M32.24,21.98c0.76,0.77,1.81,1.92,1.91,2.81c0.35,3.2,0.6,9.08,0.77,15.17",
+   "M18,41.5c2.84,0.69,5.62,0.68,8.51,0.4c14.37-1.4,40.92-4.27,56.01-5.59c3.09-0.27,6.08-0.29,9.16,0.19",
+   "M56.13,42c0.75,0.75,1.22,1.99,1.22,3.5c0,8.5,0,18.47,0,20.94c0,7.06-3.73,3.18-7.1-0.19",
+   "M38.75,50.75c0.12,1.1-0.06,1.76-0.62,2.73C35.6,57.9,29.25,63.5,22,68.75",
+   "M77,45.5c5.88,2.29,11.62,6.88,14.5,11.51",
+   "M76.65,55.64c0.14,0.97-0.09,2.53-0.78,3.91C70.15,70.94,48.14,89.35,25.81,97"
   ]
  },
  "componentKw": {
@@ -39658,8 +39863,8 @@
   "links": "app-authored"
  },
  "links": {
-  "政": "correct the land like a taskmaster: politics",
-  "議": "speech about a sheep and one's ego: deliberation",
+  "政": "a taskmaster sets the land correct: politics",
+  "議": "speech weighs a sheep against one's ego: deliberation",
   "連": "a cart pulls others behind it down the road: take along",
   "対": "a pattern matched inch by inch to its twin: opposite",
   "部": "stand at the mouth of the city's ward: section",
@@ -39671,11 +39876,11 @@
   "回": "a mouth going round in an enclosure: round",
   "選": "southeast along the road, picking the best: select",
   "実": "under the roof, three persons find the truth: truth",
-  "関": "a gate at the frontier pass, a barrier: barrier",
+  "関": "a gate at the frontier pass where two roads make a connection: connection",
   "決": "water breaks the dam; now you must decide: decide",
   "全": "a person-shaped roof keeps the king whole: whole",
   "表": "two lines and two more stitched on clothes: surface",
-  "戦": "sparkle armor and a halberd at war: war",
+  "戦": "sparkle flashes off armor as a halberd swings: war",
   "経": "thread spun again and again across the earth: sutra",
   "最": "under the sun, grab the top ear again: utmost",
   "現": "the king's eye on legs appears in the present: present",
@@ -39685,10 +39890,10 @@
   "約": "a thread wrapped around a dot, tied as a pledge: promise",
   "法": "water flows over earth by its own private rules: law",
   "性": "the heart you are born with in life: gender",
-  "要": "a cover over a woman's waist, the main point: main point",
+  "要": "a cover over a woman's waist, the one thing she really needs: need",
   "制": "a cow and cloth cut by a knife to fixed rules: system",
   "治": "water channels, a private mouth calmly orders: reign",
-  "務": "a spear, a taskmaster, and power to do one's duties: duties",
+  "務": "a taskmaster drives a spear home with all his power: duties",
   "成": "a bent knife and a halberd forge something new: become",
   "期": "a basket of days marked by the moon: period",
   "取": "grabbing an ear again and again: take",
@@ -39700,7 +39905,7 @@
   "続": "thread you sell by the yard, never ending: continue",
   "進": "an old bird hops forward on the road: advance",
   "数": "counting rice, a woman driven by a taskmaster: number",
-  "記": "speech written down by yourself: account",
+  "記": "yourself writes the speech down: account",
   "初": "clothes cut with a knife for the first time: first time",
   "指": "a hand with a spoon points at the sun: finger",
   "支": "a hand grips ten twigs again: branch",
@@ -39709,26 +39914,26 @@
   "報": "happiness sealed with a seal and sent again: report",
   "済": "water smoothed into even rows, the account settled: settle",
   "活": "water bubbling for a thousand mouths, full of life: lively",
-  "原": "a cliff, white water, small streams: meadow",
-  "得": "a step at daybreak and an inch of gain: gain",
+  "原": "white water spills off a cliff into small streams: meadow",
+  "得": "take a step at daybreak and win an inch: gain",
   "解": "a horn cut by a knife from a cow: unravel",
   "交": "a lid of a hat on a father's crossed legs: mingle",
   "資": "ice melts, you yawn, and count your shells: assets",
-  "予": "a ma hook that is complete before you start: beforehand",
+  "予": "a ma hook is complete before you start: beforehand",
   "向": "a slash of light through a hood, onto a mouth: facing",
   "際": "the mound where the ritual is held at the edge: occasion",
   "勝": "the moon rises over those who toil: win",
   "告": "a cow brought before the mouth to tell the gods: tell",
   "反": "push back from the cliff again and again: anti-",
   "判": "cut in half with a knife to judge fairly: judgement",
-  "認": "speech with a blade at the heart, acknowledge: acknowledge",
+  "認": "my heart nods when speech lays a blade on it: acknowledge",
   "参": "a private big crowd, bristles on end: nonplussed",
   "利": "grain harvested with a knife brings profit: profit",
-  "組": "threads braided under the moon into one: braid",
+  "組": "threads braided under the moon into one cord, as members join one association: association",
   "信": "a person's speech you can trust: faith",
   "件": "a person leads a cow to court over a matter: affair",
   "側": "a person keeps the shell by the knife side: side",
-  "任": "a person hands a slash of a sword to a samurai on duty: duty",
+  "任": "a person hands a sword slash to a samurai on duty: duty",
   "引": "a hand draws the bow back in a straight line: pull",
   "所": "a door and an axe mark one's place: place",
   "次": "after the ice breaks, the next one yawns awake: next",
@@ -39741,14 +39946,14 @@
   "投": "a hand heaves the table again, throw: throw",
   "変": "you also walk a different path now: change",
   "打": "a hand drives one nail with a barb: strike",
-  "両": "one beam under a hood, a mountain on each side: both",
-  "式": "a stake, a craft, a stake, set out: ceremony",
+  "両": "one beam rests under a hood, a mountain on each side: both",
+  "式": "a craftsman sets out a stake, then another stake: ceremony",
   "確": "a stone roof where an old bird sits firm: firm",
   "果": "a tree over a rice field, bearing fruit: fruit",
   "容": "a roof as wide as a valley can contain anything: contain",
   "必": "a heart cut by a slash that will invariably scar: invariably",
   "演": "water and a tiger sign put on a show: performance",
-  "歳": "stop, a dog sign, small steps through the year: age",
+  "歳": "stop, as a dog sign takes small steps through the year: age",
   "争": "a bent knife and a snout fight over a barb, contend: contend",
   "談": "speech by one fire, then another fire: discuss",
   "能": "a bear body with spoon claws, able to do anything: ability",
@@ -39756,24 +39961,24 @@
   "置": "a net set down straight: put",
   "流": "water streaming like a flowing banner: current",
   "格": "a tree beam each must walk under, sorted by mouth: status",
-  "疑": "a spoon, an arrow, a ma hook, a bolt: which? doubt: doubt",
-  "過": "a crooked mouth that went too far down the road: exceed",
+  "疑": "is it a spoon, an arrow, a ma hook or a bolt? doubt: doubt",
+  "過": "a crooked mouth goes too far down the road: exceed",
   "局": "a corpse wrapped in red tape, a mouth orders: bureau",
   "放": "point in a direction and the taskmaster lets you go: release",
-  "常": "esteemed banners suspended as always: usual",
+  "常": "esteemed banners are suspended as always: usual",
   "状": "a plank bed where a dog sleeps: conditions",
   "球": "a king's jewel everyone would request: ball",
-  "職": "an ear for sound and a halberd for work: employment",
+  "職": "he lends an ear to a sound and grips a halberd: employment",
   "供": "a person and friends together carry gifts: offer",
   "役": "a step up to the table again to do one's part: duty",
   "構": "a tree frame of three beams set twice: posture",
   "割": "harm done with a knife, split into shares: proportion",
-  "費": "a bow, a slash, a line of shells spent: expense",
+  "費": "shells spent on a bow, a slash and a line of rope: expense",
   "付": "a person sticks on an inch of tape: attach",
   "由": "a line shoots up from the sun for a reason: a reason",
-  "説": "an elder brother's speech to eight kids: explanation",
+  "説": "an elder brother gives a speech to eight kids: explanation",
   "難": "a husband feeds grass to an old bird's mouth: difficult",
-  "優": "a person with melancholy shown gently: tenderness",
+  "優": "a person carries melancholy gently: tenderness",
   "違": "a tanned hide going the other way down the road: differ",
   "消": "water on a small moon-light flame puts it out: extinguish",
   "神": "an altar where the sun strikes down in a line: gods",
@@ -39782,7 +39987,7 @@
   "備": "a person stores grass by the cliff for later use: equip",
   "宅": "under a roof, a slash of light on seven asleep: home",
   "害": "under a roof, a life cut short by a mouthful of poison: harm",
-  "配": "a wine jar yourself hands out: distribute",
+  "配": "yourself hands out cups from a wine jar: distribute",
   "警": "be careful, says the taskmaster in speech: admonish",
   "育": "a lid over a private baby, its moon-flesh growing: bring up",
   "席": "a shelter with twenty spots of cloth to sit on: seat",
@@ -39809,51 +40014,51 @@
   "負": "a bent knife took the shell money; you lost: defeat",
   "渡": "water crossed by degrees, ferry: ferry",
   "失": "a slash of wind and the husband lets it slip: lose",
-  "差": "a sheep, a slash, a craft, all differ: difference",
+  "差": "a sheep, a slash and a craft look nothing alike: difference",
   "守": "a roof guarded by a hand an inch from the sword: protect",
   "若": "grass picked by the right hand while still young: young",
-  "種": "grain seed, a thousand for the hamlet: species",
-  "美": "a sheep grown big and fat: beautiful",
-  "命": "one person's mouth speaks and the seal obeys: command",
-  "福": "an altar gift for one mouth, a full rice field: fortune",
+  "種": "grain seed is sown by the thousand in the hamlet: species",
+  "美": "a sheep has grown big and fat: beautiful",
+  "命": "one person's mouth speaks under the seal, swearing on his life: life",
+  "福": "an altar gift feeds one mouth from a big rice field: fortune",
   "望": "the deceased look up to the moon and the king, a hope: hope",
   "察": "under the roof, the ritual lets you guess: guess",
   "横": "tree on sprouting rows for a reason, eight wide: sideways",
   "申": "a sun pierced by a line, lightning speaks: have the honor to",
-  "様": "a tree, a sheep, water, each in its own way: way",
+  "様": "a tree, a sheep and water each grow their own way: way",
   "財": "shell money and a genius for keeping it: property",
   "港": "water where boats sit together with yourself: harbor",
-  "識": "speech, sound, a halberd, learning to tell them apart: know",
-  "呼": "a mouth that cries out an exclaim: call",
+  "識": "speech and sound clash as a halberd falls: know",
+  "呼": "a mouth cries out an exclaim: call",
   "達": "over the earth a sheep trots down the road to arrive: reach",
   "程": "grain measured by mouth for the king: extent",
   "満": "water rising over grass on both banks: full",
   "敗": "the shell smashed by the taskmaster, defeat: defeat",
   "値": "a person looks straight at the tag to see the price: price",
   "突": "out of a hole something big bursts: thrust",
-  "光": "small sparks over one pair of legs, a torch bearer: light",
+  "光": "small sparks fly over one runner's legs: light",
   "路": "a foot must walk each mouth of the path: path",
   "科": "grain measured by the dipper, sorted into classes: course",
   "積": "grain grown with life stacked into shell heaps: volume",
   "他": "a person meets a snake, another kind of creature: other",
   "処": "I walk to the cluttered table and deal with it: dispose",
-  "太": "big with an extra dot of belly: plump",
+  "太": "a big man pats an extra dot of belly: plump",
   "客": "under a roof, someone walks in, mouth open: guest",
   "否": "a negative shake from the mouth: no",
   "登": "footsteps climb up to the bean on the altar: climb up",
   "易": "the sun breaks through, not hard at all: easy",
   "速": "tree bundles tied at the mouth race down the road: fast",
   "殺": "mow down a tree and hurl a missile: kill",
-  "単": "sparkle over a sun shield, ten studs, armor: simple",
+  "単": "sparkle glints on a sun shield with ten armor studs: simple",
   "座": "under a shelter, two people sit on the earth, a seat: seat",
-  "破": "a stone rips the skin, tear: tear",
+  "破": "a stone rips through the skin: tear",
   "除": "a mound of surplus cleared away: exclude",
   "完": "a roof on two legs, the house is complete: perfect",
   "降": "from the mound, walk down pace by step: descend",
   "責": "life weighed in shell coins: blame",
   "捕": "a hand grabs a sprout from the seedbed: catch",
   "危": "a bent knife at the cliff where a seal kneels: dangerous",
-  "給": "thread that will fit your pay packet: salary",
+  "給": "thread is sewn to fit your pay packet: salary",
   "苦": "ten mouths chew bitter grass and wince: suffering",
   "迎": "look up the road to welcome a guest: welcome",
   "園": "an enclosure wearing a robe of flowers, the garden: garden",
@@ -39864,7 +40069,7 @@
   "彼": "a step away, wrapped in skin and furs: he",
   "亡": "a lid closes over a hidden box, the deceased: deceased",
   "冷": "ice orders everyone to stay still: cool",
-  "適": "the stalk that fits the road: suitable",
+  "適": "a stalk lies neatly along the road: suitable",
   "婦": "a woman sweeping the floor with a broom: lady",
   "寄": "under a roof, something big you can stop at: draw near",
   "込": "enter from the road into a crowded room: crowded",
@@ -39882,7 +40087,7 @@
   "途": "surplus goods carried along the road: route",
   "許": "speech at noon giving the go-ahead: permit",
   "抜": "a hand helps a friend slip out of a trap: extract",
-  "便": "a person who can renew things easily: convenience",
+  "便": "a person can renew things with ease: convenience",
   "留": "a rabbit sign kept in the rice field, detain: detain",
   "罪": "a net thrown over the wrongdoer: guilt",
   "努": "a woman using her power again and again: toil",
@@ -39891,19 +40096,19 @@
   "婚": "a woman joins a clan under a new sun: marriage",
   "浮": "water lifts a claw holding a child: float",
   "絶": "a thread cut by a bent knife into a swirl: sever",
-  "幸": "earth, horns, dry grass, and a happy herd: happiness",
+  "幸": "a herd with horns grazes dry grass on the earth: happiness",
   "押": "a hand presses the sun down along a line: push",
-  "倒": "a person who arrives at the knife falls: fall",
-  "等": "bamboo on the earth, an inch apart, all equal: etc.",
+  "倒": "a person arrives just as the knife drops: fall",
+  "等": "bamboo stakes stand on the earth an inch apart: etc.",
   "老": "old age bends a man like a spoon: old man",
   "曲": "two hands bend a sun-bright rod into a curve: bend",
   "払": "a hand brushes off what is private, paying it off: pay",
-  "庭": "a shelter, a load, a long stride across the garden: garden",
-  "徒": "a step on the earth then a foot, on foot: on foot",
+  "庭": "under a shelter, a load is carried at a long stride: garden",
+  "徒": "a step on the earth, then a foot goes on: on foot",
   "勤": "clay worked with power every day: diligence",
   "遅": "a corpse-slow sheep blocking the road: late",
   "居": "a corpse sits ten years, mouth shut: reside",
-  "雑": "nine kinds of tree full of old birds: miscellaneous",
+  "雑": "nine kinds of tree teem with noisy old birds: miscellaneous",
   "招": "a hand waves a knife by its mouth to beckon: invite",
   "困": "a tree stuck in an enclosure cannot grow: become distressed",
   "更": "one more sun rises as you mow on: grow late",
@@ -39911,72 +40116,72 @@
   "賛": "a husband and a husband offer shells in praise: praise",
   "抱": "a hand wraps around your self: embrace",
   "犯": "a dog forced to kneel, caught in a crime: crime",
-  "恐": "a craft worker with an ordinary heart, afraid: fear",
+  "恐": "a craft worker's ordinary heart trembles: fear",
   "息": "oneself and the heart rising and falling: breath",
   "遠": "a robe trailing far down the road: distant",
   "戻": "a door slams and something big goes back: return",
   "願": "at the cliff, the spring source, bowing the head: petition",
-  "絵": "thread, a person, and what you say, woven: picture",
+  "絵": "a person weaves thread into what you say: picture",
   "越": "soldiers run with a halberd over the steep cliff: cross over",
-  "欲": "a valley that yawns for more: longing",
-  "痛": "sickness that hooks like a ma hook wherever you use it: pain",
+  "欲": "a valley yawns wide for more: longing",
+  "痛": "sickness digs like a ma hook wherever you use it: pain",
   "笑": "a big man doubles over like bamboo in a slash of wind: laugh",
   "互": "two hooks gripping each other: mutually",
-  "束": "sticks of tree tied at the mouth into one: bundle",
-  "似": "a person who acts by means of copying another: resemble",
+  "束": "sticks of tree are tied at the mouth into one: bundle",
+  "似": "a person gets by by means of copying another: resemble",
   "列": "bones laid out by decay, cut into rows by a knife: row",
   "逃": "a portent on the road sends you running: escape",
   "遊": "in every direction, hat flying, a child on the road: play",
   "迷": "rice spilled all over the road and you go astray: astray",
-  "夢": "grass, a net, a crown resting on an evening pillow: dream",
+  "夢": "a crown rests on an evening pillow of grass and net: dream",
   "君": "a snout scepter, a corpse bow, a mouth that rules: you",
   "閉": "the gate shuts on the genius, closed: closed",
   "緒": "a thread tied by an old age hand in the sun: beginning",
   "折": "a hand with an axe snaps the branch: fold",
-  "草": "grass under the sun for ten days: weeds",
+  "草": "grass grows under the sun for ten days: grass",
   "暮": "dusk swallows the sun, evening: evening",
   "酒": "pour water into the old wine jar and let it brew: sake",
-  "悲": "a wrong done to the heart, sad: sad",
+  "悲": "the heart aches from a wrong done to it: sad",
   "晴": "the sun and fresh life after the moon sets: clear up",
   "掛": "a hand hangs a jade tablet on a divining rod, hang: hang",
   "到": "arrive with a knife drawn, reach: reach",
   "暗": "stand waiting for the sun in the dark: darkness",
   "盗": "ice-cold, you yawn and pocket the dish: steal",
   "吸": "a mouth draws in a slash of air again and again: suck",
-  "陽": "on the mound at daybreak, not a cloud: sunshine",
-  "御": "a step toward the wholesale lord: honorable",
+  "陽": "at daybreak on the mound, not a cloud drifts by: sunshine",
+  "御": "a step brings you before the wholesale lord: honorable",
   "歯": "stop chewing rice in an open box mouth: tooth",
   "忘": "the lid shuts on the hidden box in the heart, forget: forget",
   "雪": "rain swept by a snout-shaped broom into snow: snow",
-  "吹": "a mouth that yawns out air: blow",
-  "娘": "a woman who is good to her parents, the daughter: daughter",
+  "吹": "a mouth yawns and puffs out air: blow",
+  "娘": "a woman is good to her parents: daughter",
   "誤": "speech you give wrongly: mistake",
   "洗": "water poured before the meal: wash",
-  "慣": "a heart that says do not fret over shells: accustomed",
+  "慣": "a heart learns do not fret over shells: accustomed",
   "礼": "an altar and a hooked bow: bow",
   "窓": "a hole in the wall where a private heart looks out: window",
   "貧": "eight pieces cut by a knife from one shell, not enough: poor",
   "怒": "a woman slapped again with a heart on fire: angry",
   "泳": "a dot of a head bobs through the water: swim",
-  "祖": "an altar for the moon of one family's first: ancestor",
+  "祖": "at the altar, one family bows under the moon: ancestor",
   "杯": "a tree-wood cup that is negatively never dry: wine glass",
-  "疲": "sickness that wears the skin thin: exhausted",
-  "皆": "compare heads, white hair on all: all",
+  "疲": "sickness wears the skin thin: exhausted",
+  "皆": "white hair covers every head you compare: all",
   "鳴": "a bird opens its mouth at dawn: chirp",
   "腹": "moon-flesh under a hat and the sun on a slow walk: belly",
   "煙": "fire under a cover of earth sends up smoke: smoke",
   "眠": "the tired eyes of the common people close: sleep",
   "怖": "a heart hiding under the linen, frightened: be frightened",
-  "頂": "one barb of a nail on the head, the very top: receive",
+  "頂": "one nail barb is hammered into the head: receive",
   "箱": "bamboo and tree wood an eye looks into: box",
   "晩": "the sun offers an excuse and sets: nightfall",
   "髪": "long hair on a friend's head: hair of the head",
-  "忙": "a heart under a lid in a hidden box, no time: busy",
+  "忙": "my heart lies buried under a lid in a hidden box: busy",
   "靴": "leather a person wears on a spoon-shaped foot: shoes",
   "恥": "ears burning, heart sinking: shame",
   "偶": "a person under the sun happens upon a track: accidentally",
   "偉": "a person in a tanned hide cloak, admirable: admirable",
-  "猫": "a dog-like pet in the grass of the rice field: cat",
+  "猫": "a dog-like pet prowls the grass of the rice field: cat",
   "幾": "tiny threads, tiny more, a guard counting: how many"
  }
 };
