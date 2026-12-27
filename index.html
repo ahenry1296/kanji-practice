@@ -598,6 +598,7 @@ body:has(#v15ovr:not([hidden])) #v15.lend { padding-bottom: calc(var(--v15-bar-h
 <script src="sound-family.js"></script>
 <script src="mixed-review.js"></script>
 <script src="v16-views.js"></script>
+<script src="continuous-path.js"></script>
 <script>window.V15_DATA_SCRIPTS = ["reading-answer.js", "placement-model.js", "unit-test-model.js", "level-check-model.js", "practice-model.js", "reading-tests.js", "placement-pools.js", "practice-catalog.js", "practice-sets.js"];</script>
 <script>
 /* ============================================================================================
@@ -3663,11 +3664,19 @@ function endButton(cls, japanese, english, action) {
   return `<button class="${cls}" onclick="closeEnd();${action}"><span>${japanese}</span><small>${english}</small></button>`;
 }
 
-/** Show the lesson-complete card after the last seal: 次へ (next lesson) or 復習 (when due) first, then 繰り返す (repeat). */
+/** v20: in continuous-path mode the path continues instead of showing the lesson-complete card. */
 function lessonEnd() {
   if (window.V15UI && V15UI.onLessonEnd()) {
     return; // a v15 writing item ended; the v15 screen continues
   }
+  if (window.PathRun && PathRun.onLessonEnd()) {
+    return;
+  }
+  lessonEndCard();
+}
+
+/** Show the lesson-complete card after the last seal: 次へ (next lesson) or 復習 (when due) first, then 繰り返す (repeat). */
+function lessonEndCard() {
   const next = nextSet();
   const dueCount = dueWords().length;
   const reviewButton = (cls) => endButton(cls, '復習', `Review ${dueCount}`, 'openReview()');
@@ -4385,9 +4394,8 @@ function setTier(s) {
     M = CONFIG.MASTERY;
   return T.some((t) => !t) ? '' : M[Math.min(...T.map((t) => M.indexOf(t)))];
 }
-/** Picker state: expanded lessons and the level tabs. */
-const openSets = new Set(),
-  LEVELS = ['あ', 'ア', '部首', 'N5', 'N4', 'N3', 'N2', 'N1'];
+/** Level tabs, in picker order. */
+const LEVELS = ['あ', 'ア', '部首', 'N5', 'N4', 'N3', 'N2', 'N1'];
 /** Level tab currently shown in the picker (remembered in localStorage "lv"). */
 // v16 R18b (QA #3): a tab tapped this session is shown even when empty ("coming soon"); the DEFAULT (stored "lv",
 // startup) is the first level that actually has lessons: stored lv → current lesson's level → N5…N1 → kana/部首.
@@ -5434,8 +5442,6 @@ function loadLesson(L, opts = {}, wi = 0) {
   curSet = L;
   lessonOpts = opts;
   if (!L.custom) {
-    openSets.clear();
-    openSets.add(L.id);
     prefSet('set', L.id);
   }
   D = L.words.map((w) => ({ k: w.w, w }));
@@ -5460,6 +5466,218 @@ function loadSet(id, wi = 0) {
   const L = SETS.find((s) => s.id === id) || SETS[0];
   loadLesson(L, { kana: !!L.kana }, wi);
 }
+
+/* ==================== v20 CONTINUOUS PATH — "Continue from here" (continuous-path.js has the pure rules) ==================== */
+/**
+ * Drives the continuous path: due reviews first, then the earliest not-yet-learned character on
+ * Hiragana → Katakana → N5 → N4 → N3 → N2 → N1, one character at a time, crossing lessons and levels.
+ * Each path character is its own one-character lesson, so finishing it ends the lesson and lessonEnd()
+ * hands control back here (PathRun.onLessonEnd).
+ */
+const PathRun = window.PathRun = (() => {
+  const CP = window.ContinuousPath;
+  // N5 kanji keys before any lazy N4–N1 data is merged into DATA.kanji (later merges would leak into N5).
+  const N5_KANJI = Object.keys(DATA.kanji);
+  let active = false; // continuous-path mode is on
+  let internal = false; // the path itself is loading a lesson (so the loadLesson wrapper keeps the mode)
+  let phase = null; // 'review' while the due-review lesson is open, 'char' on a path character
+  let current = null; // path item being practised
+  const finished = new Set(); // characters finished in this run: never offered again straight away
+
+  const readJSON = (key) => {
+    try {
+      const v = JSON.parse(localStorage.getItem(key));
+      return v && typeof v === 'object' ? v : null;
+    } catch (_) {
+      return null;
+    }
+  };
+
+  /** Lessons + kanji data of one path level, loading the lazy N4–N1 files when needed. */
+  async function levelData(level) {
+    if (CP.isKanaLevel(level) || level === 'N5') {
+      const sets = SETS.filter((s) => s.level === level);
+      return { sets, kanji: level === 'N5' ? N5_KANJI : [] };
+    }
+    await ensureLevel(level);
+    const reg = (window.KANJI_LEVELS || {})[level] || {};
+    return { sets: (reg.level && reg.level.sets) || [], kanji: Object.keys(reg.kanji || {}) };
+  }
+
+  /**
+   * Stored `rec:` records that look due (same test as dueWords: lastPracticed set and nextReview passed).
+   * Reads storage only, so no level data is needed. Recovery copies (`rec:corrupt:`) are not progress.
+   */
+  function dueRecordIds() {
+    const now = Date.now();
+    const ids = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key || !key.startsWith('rec:') || key.startsWith('rec:corrupt:')) continue;
+      const rec = readJSON(key);
+      if (rec && !Array.isArray(rec) && rec.lastPracticed && Date.parse(rec.nextReview) <= now) ids.push(key.slice(4));
+    }
+    return ids;
+  }
+
+  /**
+   * True when a due record could make a lesson word of a not-yet-loaded level due, so that level must be loaded
+   * before counting. dueWords() reads a word's `w:` record, or for a one-character word its own record when
+   * there is no `w:` record. A record no loaded lesson word uses may belong to a lazy level.
+   */
+  function mayBeInUnloadedLevel(id, loadedWords) {
+    if (id.startsWith('w:')) return !loadedWords.has(id.slice(2));
+    if (id.length !== 1) return false; // reviewRecord() never reads rec:<multi-character text>
+    if (recGet('w:' + id)) return false; // shadowed: dueWords() reads the word's own w: record, checked on its own
+    return !loadedWords.has(id);
+  }
+
+  /**
+   * Number of due reviews. Lazy N4–N1 data (7.6 MB) is loaded only when a due record is not covered by the
+   * lessons already loaded; with nothing due, or only due Hiragana/Katakana/N5 reviews, nothing extra loads.
+   */
+  async function dueCount() {
+    const due = dueRecordIds();
+    if (due.length) {
+      const loadedWords = new Set(SETS.flatMap((set) => set.words.map((word) => word.w)));
+      if (due.some((id) => mayBeInUnloadedLevel(id, loadedWords))) {
+        for (const level of CP.PATH_LEVELS) if (!CP.isKanaLevel(level)) await ensureLevel(level);
+      }
+    }
+    return dueWords().length;
+  }
+
+  /**
+   * Earliest not-yet-learned character, loading lazy levels only as far as needed.
+   * @param {boolean} ignoreRun also skip characters finished in this run
+   */
+  async function nextItem(ignoreRun = true) {
+    // `ranks` is read and parsed once per call, not once per character checked (up to ~2,374 parses).
+    const ranks = readJSON('ranks');
+    const rankOf = (ch) => {
+      const r = ranks && ranks.kanji && ranks.kanji[ch];
+      return r ? Number(r.rank) || 0 : 0;
+    };
+    const learnedNow = (ch) => CP.isLearned(ch, { rec: recGet, rank: rankOf });
+    const seen = new Set();
+    for (const level of CP.PATH_LEVELS) {
+      const { sets, kanji } = await levelData(level);
+      const items = CP.levelItems(level, sets, new Set(kanji), kanji, seen);
+      const hit = CP.earliestUnlearned(items, learnedNow, ignoreRun ? finished : null);
+      if (hit) return hit;
+    }
+    return null;
+  }
+
+  /** Load a lesson on behalf of the path without leaving path mode. */
+  function loadInternal(fn) {
+    internal = true;
+    try {
+      fn();
+    } finally {
+      internal = false;
+    }
+  }
+
+  /** Open one path character as a one-character lesson. */
+  async function openItem(item) {
+    current = item;
+    phase = 'char';
+    if (item.kana) {
+      const set = SETS.find((s) => s.id === item.setId);
+      const word = set && set.words[item.wi];
+      if (!word) return false;
+      loadInternal(() =>
+        loadLesson({ id: 'path:' + item.ch, title: item.ch, words: [word], level: item.level, custom: true, kana: true }, { kana: true })
+      );
+    } else {
+      if (item.level !== 'N5') await ensureLevel(item.level); // kana never reach this branch
+      if (!DATA.kanji[item.ch]) return false;
+      loadInternal(() => practiceKanji(item.ch));
+    }
+    document.body.dataset.continuousPath = item.level + ':' + item.ch; // state only; no layout change
+    return true;
+  }
+
+  /** Open the due-review lesson as part of the path. */
+  function openPathReview() {
+    phase = 'review';
+    current = null;
+    loadInternal(() => openReview());
+    document.body.dataset.continuousPath = 'review';
+  }
+
+  /** Completion card when every kana and kanji is learned and nothing is due. */
+  function showAllDone() {
+    phase = null;
+    current = null;
+    delete document.body.dataset.continuousPath;
+    const card = $('lend');
+    card.innerHTML =
+      '<div class="lcard"><div class="lt">All kana and kanji mastered<small>Come back when reviews are due, or pick any lesson from the menu.</small></div>' +
+      '<div class="lb"><button class="pri" onclick="closeEnd();V15UI.openMenu()"><span>Menu</span></button></div></div>';
+    card.classList.add('show');
+  }
+
+  /** Next step of the path: due reviews if any, else the earliest unlearned character, else the all-done card. */
+  async function advance() {
+    if (!active) return;
+    if (await dueCount()) {
+      if (!active) return;
+      openPathReview();
+      return;
+    }
+    let item = await nextItem(true);
+    if (!active) return; // the learner left the path while levels were loading
+    while (item && !(await openItem(item))) {
+      finished.add(item.ch); // cannot be opened (missing data): skip it rather than stall
+      item = await nextItem(true);
+      if (!active) return;
+    }
+    if (!item) showAllDone();
+  }
+
+  return {
+    /** Menu primary button: start (or restart) the continuous path. */
+    async start() {
+      active = true;
+      finished.clear();
+      await advance();
+    },
+    /** Leave path mode (the learner chose a lesson or review themselves). */
+    exit() {
+      if (internal) return;
+      active = false;
+      phase = null;
+      current = null;
+      delete document.body.dataset.continuousPath;
+    },
+    isInternal: () => internal,
+    active: () => active,
+    /** lessonEnd hook. True when the path took over. */
+    onLessonEnd() {
+      if (!active) return false;
+      if (phase === 'char' && current) finished.add(current.ch);
+      if (phase !== 'char' && phase !== 'review') return false;
+      advance().catch((e) => console.warn('continuous path', e));
+      return true;
+    },
+    /** Subtitle for the Menu primary button (does not change path state). */
+    async menuSubtitle(fresh) {
+      if (fresh) return CP.subtitle({ fresh: true, due: 0, next: null }); // fixed text: no storage scan, no level loads
+      const due = await dueCount();
+      const next = await nextItem(false);
+      return CP.subtitle({ fresh, due, next });
+    },
+  };
+})();
+
+// Any lesson the learner opens themselves (drawer, Lessons, Next lesson, search, review) leaves path mode.
+const loadLessonBeforePath = loadLesson;
+loadLesson = function (L, opts = {}, wi = 0) {
+  if (!PathRun.isInternal()) PathRun.exit();
+  return loadLessonBeforePath(L, opts, wi);
+};
 
 /* ==================== SERVICE WORKER + INIT ==================== */
 if (window.V15) V15.migrateOnce(localStorage, new Date().toISOString()); // v15: ranks from the old tint (rec:w:<k>.done), once

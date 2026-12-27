@@ -4,7 +4,7 @@
 // the fetch handler below caches them when a page first asks for one.
 importScripts('levels.js');
 
-const VERSION = 'kanji-v19';
+const VERSION = 'kanji-v20';
 
 const FILES = [
   './', 'index.html', 'favicon.ico', 'fonts/Caladea-Regular.ttf', 'fonts/Caladea-Bold.ttf', 'fonts/Caladea-Italic.ttf', 'data.js', 'links.js', 'kana.js', 'kana-links.js', 'confusables.js', 'proportion_metrics.js', 'levels.js',
@@ -30,7 +30,7 @@ const FILES = [
   'v15-integration.js', 'v15-ui.js',
   // v16 theme + views: provided by V16-RC2-ui.patch (listed here so that patch adds no precache lines)
   'v16-theme.css', 'v16-views.js',
-  'v16-flags.js', 'phonetic-families.js', 'sound-family.js', 'mixed-review.js',
+  'v16-flags.js', 'phonetic-families.js', 'sound-family.js', 'mixed-review.js', 'continuous-path.js',
   // component drawings (~204 KB), lazy-loaded by V16-glyphs-ui.patch; precached so drawings work offline
   'component-glyphs.js',
   // nested KanjiVG groups (~283 KB, R22), lazy-loaded with the 'components' group; precached for offline

@@ -738,12 +738,12 @@
     const html = card('<header class="v19-hero v15-welcome-more">'
       + '<p class="v19-brand"><span lang="ja">漢字練習</span><small>Kanji Practice</small></p>'
       + '<h1 tabindex="-1">' + line + '</h1>'
-      + (fresh ? '<p class="v15-muted v19-lesson">Start with the first N5 lesson (' + esc(lesson) + ').</p>' : '')
+      + (fresh ? '<p class="v15-muted v19-lesson">One path through every kana and kanji: Hiragana, Katakana, then N5 to N1.</p>' : '')
       + '</header>'
       + '<div class="v19-menu">' + options + '</div>',
     fresh
-      ? bottomBar([{ en: 'Start first lesson', act: 'welcomeStart', pri: true }])
-      : '<div class="v15-bar"><div class="lb"><button class="pri" data-v15="menuContinue" data-arg=""><span>Continue from here</span><small>' + esc(lesson) + '</small></button></div></div>');
+      ? '<div class="v15-bar"><div class="lb"><button class="pri" data-v15="welcomeStart" data-arg=""><span>Start first lesson</span><small data-path-sub>Hiragana → Katakana → N5–N1</small></button></div></div>'
+      : '<div class="v15-bar"><div class="lb"><button class="pri" data-v15="menuContinue" data-arg=""><span>Continue from here</span><small data-path-sub>' + esc(lesson) + '</small></button></div></div>');
     return html.replace('class="lcard v15-card"', 'class="lcard v15-card v19-start' + (fresh ? '' : ' v19-returning') + '"');
   }
 
@@ -1777,12 +1777,16 @@
   const ACTIONS = {
     quit: closeView,
     undoDrop(k) { undoDrop(k); },
-    welcomeStart() { markWelcomed(); closeView(); setTimeout(showCoach, 450); },
+    welcomeStart() {
+      markWelcomed();
+      closeView();
+      setTimeout(showCoach, 450);
+      if (window.PathRun) PathRun.start();   // v20: the continuous path, starting at Hiragana あ
+    },
     menuContinue() {
       markWelcomed();
       closeView();
-      const due = typeof dueWords === 'function' ? dueWords().length : 0;
-      if (due && typeof openReview === 'function') openReview();
+      if (window.PathRun) PathRun.start();   // v20: due reviews first, then the earliest unlearned character
     },
     welcomePlacement() { markWelcomed(); ACTIONS.openPlacement(); },
     welcomeKnown() { if (root.V16KnownUI) root.V16KnownUI.open(); },   // RC9-known-import-ui (R26): the import dialog; the welcome stays behind it
@@ -1990,6 +1994,11 @@
     const wasKey = !hadFocus ? '' : was.dataset.v15 ? `[data-v15="${was.dataset.v15}"][data-arg="${CSS.escape(was.dataset.arg || '')}"]` : (was.id ? `#${was.id}` : '*');
     host().innerHTML = views[S.view]() + modalHTML();
     applyReadingFont();   // RC16-reading-font-ui (R31)
+    if (S.view === 'welcome' && window.PathRun) {   // v20: say what the primary button will do right now
+      const sub = host().querySelector('[data-path-sub]');
+      const fresh = isFirstRun();
+      if (sub) PathRun.menuSubtitle(fresh).then((text) => { if (sub.isConnected) sub.textContent = text; }).catch(() => {});
+    }
     const key = screenKey();
     restoreFocus(key !== lastScreen, wasKey);
     lastScreen = key;
