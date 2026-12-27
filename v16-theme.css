@@ -303,7 +303,7 @@ html[data-kfont="gothic"]{--mincho:"Cambria Latin",Cambria,Georgia,"Hiragino Kak
 #v16coach .cc-a{stroke:#a5465c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
 #v16coach .cc-d{fill:#a5465c}
 #v16coach .cc-p{transform-box:fill-box;transform-origin:center;animation:v16nudge 1s ease-in-out infinite}
-#v16coach button{min-height:44px;min-width:96px;margin-left:auto;display:flex;justify-content:center}
+#v16coach button{min-height:44px;min-width:96px;margin-left:auto;display:flex;align-items:center;justify-content:center}
 @media (prefers-color-scheme: dark){#v16coach{background:#26291f;color:#ecebe4}#v16coach .cc-d{fill:#f0a3b3}#v16coach .cc-a{stroke:#f0a3b3}#v16coach .cc-l{stroke:#77736a}}
 @media (prefers-reduced-motion: reduce){#v16coach .cc-p{animation:none}}
 @media (max-height:520px){#v16coach{font-size:13px;padding:8px 12px;line-height:1.25}#v16coach h2{font-size:14px;margin-bottom:4px}#v16coach ul{gap:2px;margin-bottom:4px}#v16coach svg{flex-basis:24px;width:24px;height:24px}}

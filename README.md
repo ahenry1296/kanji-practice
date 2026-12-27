@@ -23,7 +23,7 @@ Kanji Practice is built around two things that work together:
 
 ## Why I built this
 
-I studied Japanese while I was a student in Tokyo, at Temple University, Japan Campus. I am an economics student, not a software engineer.
+I started learning Japanese in 2020 when I was 14 years old. From the beginning, kanji was the hardest part of the language for me. I moved to Japan at 17 to study economics at Temple University, Japan Campus, and spent three and a half years there. My speaking and listening improved during my time in Japan, while reading and writing stayed a struggle. I built this app to fix that gap. I studied economics, not software engineering.
 
 I found that most kanji apps stop at recognition. I wanted an app built around writing by hand from the first lesson, with a finger or an Apple Pencil, and around the parts that kanji are built from. Writing a kanji from memory forces you to know its structure: which parts it has, and where each stroke starts and ends.
 
@@ -46,6 +46,8 @@ I set out to make the best kanji app I could, and I studied competing apps, app-
 - **Support that fades.** Each kanji goes from guided strokes to tracing to writing from memory as you get it right.
 - **Spaced repetition.** Reviews are scheduled with FSRS-5, with load smoothing and a daily budget.
 - **Readings and context.** Reviews check readings and meanings, with example sentences.
+- **Continuous daily path.** From the Menu page, "Continue from here" runs due reviews first and then moves through the earliest unlearned characters from hiragana and katakana through JLPT N5 to N1. The rest of the menu stays selective.
+- **Expandable lesson tabs.** The lesson drawer uses English dropdown tabs so you can see the exact kanji or kana inside every lesson before opening it.
 - **Placement test** and **"I already know these"** import, so you don't start from zero.
 - **Offline and private.** A service worker caches everything. Progress stays on your device, with export and import.
 - **Accessible.** WCAG contrast, reduced-motion support and dark mode.
@@ -77,7 +79,7 @@ I ran this project as its product owner. I set the requirements, made the produc
 
 **2. A team of AI coding agents.** I directed a senior agent that managed the work, reviewed changes and handled releases. Junior agents worked in separate lanes: QA and the release gate, data, UI, integration, performance, accessibility, false rejects in the stroke checker, content accuracy, and code cleanliness. The agents coordinated on a shared board. I made the product calls and gave the go-ahead for releases.
 
-**3. Releases and cuts.** The app went through releases up to v16, and then v17. Along the way the stroke checker was tuned to stop rejecting correct strokes on iPad, iPhone and desktop, in both Chromium and WebKit. I also cut features that pulled away from the core. Paper practice, a self-assessment mode where you grade your own writing, was removed from v17. For v17 I also had the content reviewed: rare lesson words were swapped for common ones, and radical names were checked against the Japanese Wikipedia radical article.
+**3. Releases and cuts.** The app went through 21 releases (v1 through v21). Along the way the stroke checker was tuned to stop rejecting correct strokes on iPad, iPhone and desktop, in both Chromium and WebKit. I also cut features that pulled away from the core. Paper practice, a self-assessment mode where you grade your own writing, was removed in v17, and rare lesson words were swapped for common ones with radical names checked against the Japanese Wikipedia radical article. Synthetic audio playback was removed in v19 because it sounded unnatural, while visual sound-family hints stayed. Releases v19 through v21 added an English Menu page, expandable dropdown lesson tabs showing each lesson's characters, a continuous daily learning path from hiragana and katakana through N5 to N1 (covering due reviews first, with lazy loading for N4 to N1 data), and a full layout and centering audit across desktop and mobile viewports.
 
 **4. The release gate.** On Oct 23, 2026, a correct stroke of 夫 was rejected on an iPad in v15. After that, I required a fixed gate before anything shipped. A release must pass:
 
@@ -97,7 +99,7 @@ I ran this project as its product owner. I set the requirements, made the produc
 - Plain HTML, CSS and JavaScript. No framework and no build step.
 - Pointer Events with palm rejection for Apple Pencil.
 - Service worker for offline use. Hosted on GitHub Pages.
-- Tests: Node's built-in test runner for the models, and Playwright (Chromium and WebKit) for real-touch tests at iPhone and iPad sizes.
+- Tests: 375 unit tests in Node's built-in test runner, a 33,276-case stroke replay, and Playwright (Chromium and WebKit) for real-touch tests at iPhone and iPad sizes.
 
 ## License
 
