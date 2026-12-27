@@ -55,7 +55,7 @@
       body: 'A kanji you miss comes back at least 5 items later, up to 2 more times. These retries are practice only, so they do not change its review schedule.' },
     { id: 'part-writing', when: ['component-write'],
       title: 'Writing one part on its own',
-      body: 'After you answer a kanji you are still learning, you may be asked to write its least-practised part on its own. This step is practice only; tap Skip to go straight on.' },
+      body: 'After you answer a kanji you are still learning, you may be asked to write its least-practiced part on its own. This step is practice only; tap Skip to go straight on.' },
     { id: 'context-sentences', when: ['sentence'],
       title: 'Example sentences',
       body: 'Some kanji come with a short example sentence so you see the word in use. Each sentence shows its source and license next to it.' },
@@ -86,7 +86,7 @@
     { id: 'fading-scaffolds',
       text: 'Writing guides fade as you get stronger, so you write more from memory.' },
     { id: 'look-alikes',
-      text: 'Look-alike kanji you mix up are practised side by side.' },
+      text: 'Look-alike kanji you mix up are practiced side by side.' },
     { id: 'leech',
       text: 'Kanji you keep forgetting are rebuilt from their parts.' },
     { id: 'export',
@@ -102,7 +102,7 @@
     { id: 'retry-requeue',
       text: 'Missed items come back later in the same session.' },
     { id: 'part-writing',
-      text: 'Practise writing a single part of a kanji on its own.' },
+      text: 'Practice writing a single part of a kanji on its own.' },
   ];
 
   return { TIPS, WHATS_NEW, LIMITS: { title: 40, body: 320, sentences: 3, whatsNew: 120 } };

@@ -736,7 +736,7 @@
       ? 'Learn to write Japanese kanji by hand, stroke by stroke.'
       : 'Pick up where you left off, or choose where to go.';
     const html = card('<header class="v19-hero v15-welcome-more">'
-      + '<p class="v19-brand"><span lang="ja">漢字練習</span><small>Kanji Practice</small></p>'
+      + '<p class="v19-brand"><span lang="ja">漢字練習</span><small>Radical Kanji</small></p>'
       + '<h1 tabindex="-1">' + line + '</h1>'
       + (fresh ? '<p class="v15-muted v19-lesson">One path through every kana and kanji: Hiragana, Katakana, then N5 to N1.</p>' : '')
       + '</header>'
@@ -1101,7 +1101,7 @@
     const hasNext = Boolean(UT.getUnit(root.READING_TESTS, ut.level, ut.unit + 1));
     const buttons = r.passed
       ? [{ ja: '次へ', en: hasNext ? 'Next unit' : 'Units', act: 'unitNextUnit', pri: true }, { ja: '繰り返す', en: 'Retry', act: 'unitRetry' }]
-      : [{ ja: '繰り返す', en: 'Retry', act: 'unitRetry', pri: true }, { ja: '練習', en: 'Practise misses', act: 'practiceMisses' }];
+      : [{ ja: '繰り返す', en: 'Retry', act: 'unitRetry', pri: true }, { ja: '練習', en: 'Practice misses', act: 'practiceMisses' }];
     return card(`<p class="v15-headline" tabindex="-1" data-announce>${r.passed ? 'Passed!' : 'Not yet'}</p>
       <p class="v15-score" data-announce>Score: ${r.score} / ${r.total} (${Math.round(r.ratio * 100)}%)</p>
       <p class="v15-small v15-muted">${r.passed ? 'Pass mark: 80%' : 'Failed · pass mark: 80%'}</p>
@@ -1278,7 +1278,7 @@
         ${changeGroupsHTML(groupChanges(lc.changes))}${unlockSlot(lc.changes)}`,
       // offer weak practice only when there is something weak to practise
       bottomBar(anyWeak()
-        ? [{ ja: '練習', en: 'Practise weak kanji', act: 'practiceWeak', pri: true }, { ja: '終わる', en: 'Done', act: 'quit' }]
+        ? [{ ja: '練習', en: 'Practice weak kanji', act: 'practiceWeak', pri: true }, { ja: '終わる', en: 'Done', act: 'quit' }]
         : [{ ja: '終わる', en: 'Done', act: 'quit', pri: true }]));
     }
     const item = lc.items[lc.index];
@@ -1548,7 +1548,7 @@
     } else if (plan.state === 'noStudied') {
       body = '<p>No studied kanji yet. Finish a lesson or take Placement first.</p><div class="v15-pills"><button class="v15-pill on" data-v15="openPlacement"><span lang="ja">診断</span> Placement</button></div>';
     } else if (plan.state === 'noWeak') {
-      body = '<p>Nothing weak right now — nice. Choose kanji to practise instead.</p><div class="v15-pills"><button class="v15-pill on" data-v15="practiceMode" data-arg="choose">Choose</button></div>';
+      body = '<p>Nothing weak right now — nice. Choose kanji to practice instead.</p><div class="v15-pills"><button class="v15-pill on" data-v15="practiceMode" data-arg="choose">Choose</button></div>';
     } else if (pr.mode === 'choose') {
       const chosen = new Set(pr.chosen);
       const hint = chosen.size ? '' : '<p class="v15-empty-hint">Tap kanji below to choose them, or Select all.</p>';
@@ -1557,7 +1557,7 @@
     }
     const summary = plan.state === 'ok' ? `<p class="v15-score" data-announce>${plan.kanji.length} kanji · ${plan.queue.length} items</p>` : '';
     return card(`<h1 tabindex="-1"><span class="ja" lang="ja">練習</span>Practice</h1>
-      <div class="v15-seg" role="group" aria-label="Kanji to practise">
+      <div class="v15-seg" role="group" aria-label="Kanji to practice">
         <button class="${pr.mode === 'weak' ? 'on' : ''}" aria-pressed="${pr.mode === 'weak'}" data-v15="practiceMode" data-arg="weak">Weak</button>
         <button class="${pr.mode === 'choose' ? 'on' : ''}" aria-pressed="${pr.mode === 'choose'}" data-v15="practiceMode" data-arg="choose">Choose</button>
       </div>

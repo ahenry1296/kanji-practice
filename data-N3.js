@@ -597,7 +597,7 @@
      {
       "w": "努力",
       "r": "どりょく",
-      "m": "effort; exertion; endeavour",
+      "m": "effort; exertion; endeavor",
       "jmdict": "1445130"
      },
      {
@@ -825,7 +825,7 @@
      {
       "w": "働き",
       "r": "はたらき",
-      "m": "work; labor; labour",
+      "m": "work; labor",
       "jmdict": "1451040"
      }
     ]
@@ -1005,7 +1005,7 @@
      {
       "w": "悪性",
       "r": "あくせい",
-      "m": "malignant (cancer); virulent; pernicious (anemia, anaemia)",
+      "m": "malignant (cancer); virulent; pernicious (anemia, anemia)",
       "jmdict": "1152070"
      }
     ]
@@ -1023,7 +1023,7 @@
      {
       "w": "判断",
       "r": "はんだん",
-      "m": "judgment; judgement; decision",
+      "m": "judgment; decision",
       "jmdict": "1478620"
      },
      {
@@ -1293,7 +1293,7 @@
      {
       "w": "活気",
       "r": "かっき",
-      "m": "energy; vigour; vigor",
+      "m": "energy; vigor",
       "jmdict": "1208270"
      }
     ]
@@ -1383,7 +1383,7 @@
      {
       "w": "守備",
       "r": "しゅび",
-      "m": "defense; defence",
+      "m": "defense",
       "jmdict": "1327180"
      },
      {
@@ -2115,7 +2115,7 @@
      {
       "w": "顔色",
       "r": "かおいろ",
-      "m": "complexion; skin tone; skin colour",
+      "m": "complexion; skin tone; skin color",
       "jmdict": "1217820"
      },
      {
@@ -3759,7 +3759,7 @@
    "meanings": [
     "rice",
     "USA",
-    "metre"
+    "meter"
    ],
    "strokes": 6,
    "jlptOld": 2,
@@ -3791,7 +3791,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [],
      "whole": true
@@ -6608,7 +6608,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [
       "ベイ"
@@ -8689,7 +8689,6 @@
     "わか(る)"
    ],
    "meanings": [
-    "judgement",
     "judgment",
     "signature",
     "stamp",
@@ -8751,7 +8750,7 @@
      ]
     }
    ],
-   "keyword": "judgement"
+   "keyword": "judgment"
   },
   "認": {
    "k": "認",
@@ -14002,7 +14001,7 @@
     "dismiss",
     "prohibit",
     "decision",
-    "judgement",
+    "judgment",
     "cutting"
    ],
    "strokes": 11,
@@ -22651,7 +22650,7 @@
    "meanings": [
     "love",
     "affection",
-    "favourite"
+    "favorite"
    ],
    "strokes": 13,
    "jlptOld": 2,
@@ -23744,7 +23743,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [
       "ベイ"
@@ -25406,7 +25405,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [
       "ベイ"
@@ -29345,7 +29344,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [
       "ベイ"
@@ -31093,7 +31092,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [
       "ベイ"
@@ -39925,7 +39924,7 @@
   "勝": "the moon rises over those who toil: win",
   "告": "a cow brought before the mouth to tell the gods: tell",
   "反": "push back from the cliff again and again: anti-",
-  "判": "cut in half with a knife to judge fairly: judgement",
+  "判": "cut in half with a knife to judge fairly: judgment",
   "認": "my heart nods when speech lays a blade on it: acknowledge",
   "参": "a private big crowd, bristles on end: nonplussed",
   "利": "grain harvested with a knife brings profit: profit",

@@ -26,7 +26,7 @@ window.MEMORY_LINKS={
 '土':'a mound of earth on the ground: soil','大':'a person standing full-front, large: large','女':'a woman kneeling with folded arms: woman',
 '子':'a baby with a large head and open arms: child','小':'three little dots or grains: little','山':'three peaks of a mountain: mountain',
 '川':'three lines of flowing water: stream','左':'a left hand at work with a tool: left','年':'a person with grain, one harvest a year: year',
-'日':'the sun with a mark in its centre: day','月':'a crescent moon on its curve: month','木':'a tree, branches above and roots below: tree',
+'日':'the sun with a mark in its center: day','月':'a crescent moon on its curve: month','木':'a tree, branches above and roots below: tree',
 '本':'a stroke marking the roots of a tree, origin: book','来':'an ear of wheat, borrowed to mean come: come','母':'a woman with two added marks: mother',
 '水':'water flowing in midstream: water','火':'rising flames of a fire: fire','父':'a hand holding a stone axe: father',
 '生':'a sprout pushing up from the ground: life','白':'an acorn, one theory of the old sign: white','行':'a crossroads, later used for going: going',

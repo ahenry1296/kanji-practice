@@ -5,11 +5,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="漢字練習">
+<meta name="apple-mobile-web-app-title" content="Radical Kanji">
 <meta name="theme-color" content="#b5c99a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<title>漢字練習 Kanji Practice</title>
+<title>漢字練習 Radical Kanji</title>
 <style>
 /* CSS map: palette + fonts (:root) · page · top bar · stage/sheet rows · boxes · controls/progress · bottom card ·
    equation · popovers (info, picker) · guide marks · flash · celebration · floating labels · combine animation */
@@ -602,7 +602,7 @@ body:has(#v15ovr:not([hidden])) #v15.lend { padding-bottom: calc(var(--v15-bar-h
 <script>window.V15_DATA_SCRIPTS = ["reading-answer.js", "placement-model.js", "unit-test-model.js", "level-check-model.js", "practice-model.js", "reading-tests.js", "placement-pools.js", "practice-catalog.js", "practice-sets.js"];</script>
 <script>
 /* ============================================================================================
-   漢字練習 — Kanji Practice (single-page app, no build step)
+   漢字練習 — Radical Kanji (single-page app, no build step)
    ARCHITECTURE / DATA FLOW
    data.js  → window.KANJI_DATA = {levels:[{id,sets:[{id,title,words:[{w,r,m,jmdict}]}]}], kanji:{<k>:{…,paths,parts}}, chars:{<c>:[paths]}}
    loadSet(id)/loadLesson() → resetLesson() → D = lesson words → makeSteps(): per kanji P (parts alone) + K stages c–h, then W word boxes

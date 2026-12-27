@@ -699,7 +699,7 @@
      {
       "w": "映る",
       "r": "うつる",
-      "m": "to be reflected; to harmonize with (harmonise); to come out (photo)",
+      "m": "to be reflected; to harmonize with (harmonize); to come out (photo)",
       "jmdict": "1173710"
      },
      {
@@ -777,7 +777,7 @@
      {
       "w": "入院",
       "r": "にゅういん",
-      "m": "hospitalization; hospitalisation",
+      "m": "hospitalization",
       "jmdict": "1465720"
      },
      {
@@ -7749,7 +7749,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [
       "ベイ"
@@ -13612,7 +13612,7 @@
    ],
    "meanings": [
     "exertion",
-    "endeavour",
+    "endeavor",
     "encourage",
     "strive",
     "make effort",

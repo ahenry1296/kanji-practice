@@ -1,7 +1,7 @@
 {
   "name": "kanji-practice",
   "private": true,
-  "description": "Kanji Practice: static no-build PWA. The only dependencies are for the tests.",
+  "description": "Radical Kanji: static no-build PWA. The only dependencies are for the tests.",
   "scripts": {
     "test": "node --test 'tests/*.js'"
   },

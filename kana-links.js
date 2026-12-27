@@ -16,7 +16,7 @@ window.KANA_LINKS=Object.assign(window.KANA_LINKS||{},{
   'す': 'a bar crossed by a looped stroke, a swing on a branch: "su"',
   'せ': 'a bar on two posts, one bent, a sail on a mast: "se"',
   'そ': 'a zigzag swooping down and right, sewing thread: "so"',
-  'た': 'a cross next to two small strokes, like "ta" spelt in sticks',
+  'た': 'a cross next to two small strokes, like "ta" spelled in sticks',
   'ち': 'a bar over a bulging hook, a cheerleader\'s kick: "chi"',
   'つ': 'one wave curling back, like a tsunami: "tsu"',
   'て': 'a bar with a long curve down, a telescope on a hook: "te"',

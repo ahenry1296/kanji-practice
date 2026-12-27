@@ -201,7 +201,7 @@
      {
       "w": "斗",
       "r": "と",
-      "m": "to; traditional unit of volume, approx. 18 litres",
+      "m": "to; traditional unit of volume, approx. 18 liters",
       "jmdict": "1444530"
      },
      {
@@ -297,7 +297,7 @@
      {
       "w": "免許",
       "r": "めんきょ",
-      "m": "license; licence; permission",
+      "m": "license; permission",
       "jmdict": "1533130"
      },
      {
@@ -1173,13 +1173,13 @@
      {
       "w": "雪辱",
       "r": "せつじょく",
-      "m": "vindication of honour; vindication of honor; making up for loss",
+      "m": "vindication of honor; making up for loss",
       "jmdict": "1386640"
      },
      {
       "w": "桃色",
       "r": "ももいろ",
-      "m": "pink (colour, color); peach",
+      "m": "pink (color, color); peach",
       "jmdict": "1448330"
      }
     ]
@@ -1803,7 +1803,7 @@
      {
       "w": "派遣",
       "r": "はけん",
-      "m": "dispatch; despatch; deployment",
+      "m": "dispatch; deployment",
       "jmdict": "1471130"
      },
      {
@@ -1833,7 +1833,7 @@
      {
       "w": "栄誉",
       "r": "えいよ",
-      "m": "honour; honor",
+      "m": "honor",
       "jmdict": "1173970"
      },
      {
@@ -1881,7 +1881,7 @@
      {
       "w": "機嫌",
       "r": "きげん",
-      "m": "humour; humor; temper",
+      "m": "humor; temper",
       "jmdict": "1220930"
      }
     ]
@@ -2373,7 +2373,7 @@
      {
       "w": "月賦",
       "r": "げっぷ",
-      "m": "monthly installment (instalment); monthly payment",
+      "m": "monthly installment (installment); monthly payment",
       "jmdict": "1255800"
      },
      {
@@ -2559,7 +2559,7 @@
      {
       "w": "懲役",
       "r": "ちょうえき",
-      "m": "penal servitude; imprisonment with hard labor (hard labour)",
+      "m": "penal servitude; imprisonment with hard labor (hard labor)",
       "jmdict": "1428220"
      }
     ]
@@ -2643,13 +2643,13 @@
      {
       "w": "韻律",
       "r": "いんりつ",
-      "m": "metre (of a poem); meter; rhythm",
+      "m": "meter (of a poem); meter; rhythm",
       "jmdict": "1170990"
      },
      {
       "w": "艶",
       "r": "つや",
-      "m": "gloss; luster; lustre",
+      "m": "gloss; luster",
       "jmdict": "1177680"
      },
      {
@@ -3003,7 +3003,7 @@
      {
       "w": "鋳型",
       "r": "いがた",
-      "m": "mold; mould; template",
+      "m": "mold; template",
       "jmdict": "1426840"
      },
      {
@@ -3567,7 +3567,7 @@
      {
       "w": "絢文",
       "r": "けんぶん",
-      "m": "colorful pattern; colourful pattern",
+      "m": "colorful pattern",
       "jmdict": "1874120"
      }
     ]
@@ -3687,7 +3687,7 @@
      {
       "w": "刑務所",
       "r": "けいむしょ",
-      "m": "prison; jail; gaol",
+      "m": "prison; jail",
       "jmdict": "1249820"
      },
      {
@@ -3747,7 +3747,7 @@
      {
       "w": "受胎",
       "r": "じゅたい",
-      "m": "conception; fertilization; fertilisation",
+      "m": "conception; fertilization",
       "jmdict": "1329920"
      }
     ]
@@ -3777,7 +3777,7 @@
      {
       "w": "允許",
       "r": "いんきょ",
-      "m": "permission; licence; license",
+      "m": "permission; license",
       "jmdict": "1168040"
      },
      {
@@ -3945,7 +3945,7 @@
      {
       "w": "光沢",
       "r": "こうたく",
-      "m": "brilliance; polish; lustre",
+      "m": "brilliance; polish; luster",
       "jmdict": "1273050"
      },
      {
@@ -4221,7 +4221,7 @@
      {
       "w": "旨い",
       "r": "うまい",
-      "m": "skillful; skilful; skilled",
+      "m": "skillful; skilled",
       "jmdict": "1310460"
      },
      {
@@ -4437,7 +4437,7 @@
      {
       "w": "脚色",
       "r": "きゃくしょく",
-      "m": "dramatization (e.g. of a novel); dramatisation; adaptation (for the stage or screen)",
+      "m": "dramatization (e.g. of a novel); adaptation (for the stage or screen)",
       "jmdict": "1226830"
      },
      {
@@ -4671,7 +4671,7 @@
      {
       "w": "弁護",
       "r": "べんご",
-      "m": "defense; defence; pleading",
+      "m": "defense; pleading",
       "jmdict": "1512830"
      },
      {
@@ -4689,7 +4689,7 @@
      {
       "w": "批判",
       "r": "ひはん",
-      "m": "criticism; judgement; judgment",
+      "m": "criticism; judgment",
       "jmdict": "1483420"
      },
      {
@@ -4725,7 +4725,7 @@
      {
       "w": "抄本",
       "r": "しょうほん",
-      "m": "excerpt; abridgment; abridgement",
+      "m": "excerpt; abridgment",
       "jmdict": "1349540"
      },
      {
@@ -4893,7 +4893,7 @@
      {
       "w": "揮発",
       "r": "きはつ",
-      "m": "volatilization; volatilisation",
+      "m": "volatilization",
       "jmdict": "1220160"
      }
     ]
@@ -4953,7 +4953,7 @@
      {
       "w": "尽力",
       "r": "じんりょく",
-      "m": "efforts; exertion; endeavour",
+      "m": "efforts; exertion; endeavor",
       "jmdict": "1370100"
      },
      {
@@ -5301,7 +5301,7 @@
      {
       "w": "攻め",
       "r": "せめ",
-      "m": "attack; offence; offense",
+      "m": "attack; offense",
       "jmdict": "1279120"
      },
      {
@@ -5613,7 +5613,7 @@
      {
       "w": "色彩",
       "r": "しきさい",
-      "m": "colour; color; hue",
+      "m": "color; hue",
       "jmdict": "1357720"
      }
     ]
@@ -5811,7 +5811,7 @@
      {
       "w": "冴える",
       "r": "さえる",
-      "m": "to be clear (of a sight, sound, colour, etc.); to be bright; to be vivid",
+      "m": "to be clear (of a sight, sound, color, etc.); to be bright; to be vivid",
       "jmdict": "1297050"
      },
      {
@@ -6021,7 +6021,7 @@
      {
       "w": "近隣",
       "r": "きんりん",
-      "m": "neighbourhood; neighborhood; vicinity",
+      "m": "neighborhood; vicinity",
       "jmdict": "1242570"
      },
      {
@@ -6075,7 +6075,7 @@
      {
       "w": "組織",
       "r": "そしき",
-      "m": "organization; organisation; formation",
+      "m": "organization; formation",
       "jmdict": "1397630"
      }
     ]
@@ -6549,7 +6549,7 @@
      {
       "w": "下痢",
       "r": "げり",
-      "m": "diarrhea; diarrhoea",
+      "m": "diarrhea",
       "jmdict": "1186540"
      },
      {
@@ -7167,7 +7167,7 @@
      {
       "w": "剛健",
       "r": "ごうけん",
-      "m": "vigour; vigor; virility",
+      "m": "vigor; virility",
       "jmdict": "1284120"
      },
      {
@@ -7455,7 +7455,7 @@
      {
       "w": "褐色",
       "r": "かっしょく",
-      "m": "dark brown; colour of tanned skin",
+      "m": "dark brown; color of tanned skin",
       "jmdict": "1208800"
      },
      {
@@ -7617,7 +7617,7 @@
      {
       "w": "硫黄",
       "r": "いおう",
-      "m": "sulfur (S); sulphur",
+      "m": "sulfur (S); sulfur",
       "jmdict": "1552840"
      }
     ]
@@ -8181,7 +8181,7 @@
      {
       "w": "懐疑",
       "r": "かいぎ",
-      "m": "doubt; skepticism; scepticism",
+      "m": "doubt; skepticism",
       "jmdict": "1200530"
      },
      {
@@ -8283,7 +8283,7 @@
      {
       "w": "幽霊",
       "r": "ゆうれい",
-      "m": "ghost; specter; spectre",
+      "m": "ghost; specter",
       "jmdict": "1540590"
      },
      {
@@ -8433,7 +8433,7 @@
      {
       "w": "擁護",
       "r": "ようご",
-      "m": "protection; defence; support",
+      "m": "protection; defense; support",
       "jmdict": "1605850"
      },
      {
@@ -8691,7 +8691,7 @@
      {
       "w": "恩恵",
       "r": "おんけい",
-      "m": "grace; favor; favour",
+      "m": "grace; favor",
       "jmdict": "1183140"
      }
     ]
@@ -8727,7 +8727,7 @@
      {
       "w": "匡救",
       "r": "きょうきゅう",
-      "m": "delivering from sin; succor; succour",
+      "m": "delivering from sin; succor",
       "jmdict": "1618230"
      }
     ]
@@ -8787,7 +8787,7 @@
      {
       "w": "裁判",
       "r": "さいばん",
-      "m": "trial; judgement; judgment",
+      "m": "trial; judgment",
       "jmdict": "1296120"
      },
      {
@@ -16623,7 +16623,6 @@
    ],
    "meanings": [
     "dispatch",
-    "despatch",
     "send",
     "give",
     "donate",
@@ -16666,7 +16665,6 @@
      "kwSrc": "KANJIDIC2",
      "meanings": [
       "dispatch",
-      "despatch",
       "send",
       "give"
      ],
@@ -28165,7 +28163,7 @@
    "meanings": [
     "grip",
     "hold",
-    "mould sushi",
+    "mold sushi",
     "bribe"
    ],
    "strokes": 12,
@@ -32739,7 +32737,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [
       "ベイ"
@@ -43254,7 +43252,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [
       "ベイ"
@@ -44264,7 +44262,7 @@
     "つるぎ"
    ],
    "meanings": [
-    "sabre",
+    "saber",
     "sword",
     "blade",
     "clock hand"
@@ -46753,7 +46751,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [
       "ベイ"
@@ -50481,7 +50479,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [
       "ベイ"
@@ -54570,7 +54568,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [
       "ベイ"
@@ -68213,7 +68211,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [
       "ベイ"
@@ -73310,7 +73308,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [
       "ベイ"
@@ -79425,7 +79423,7 @@
    "kun": [],
    "kunDisplay": [],
    "meanings": [
-    "sulphur"
+    "sulfur"
    ],
    "strokes": 12,
    "jlptOld": 1,
@@ -79485,7 +79483,7 @@
      "on": []
     }
    ],
-   "keyword": "sulphur"
+   "keyword": "sulfur"
   },
   "赦": {
    "k": "赦",
@@ -96058,7 +96056,7 @@
    "meanings": [
     "fragrant",
     "balmy",
-    "favourable"
+    "favorable"
    ],
    "strokes": 20,
    "jlptOld": 1,
@@ -96395,7 +96393,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [
       "ベイ"
@@ -96829,7 +96827,7 @@
    "kunDisplay": [],
    "meanings": [
     "brown",
-    "woollen kimono"
+    "woolen kimono"
    ],
    "strokes": 13,
    "jlptOld": 1,
@@ -102144,7 +102142,7 @@
     "be clear",
     "serene",
     "cold",
-    "skilful"
+    "skillful"
    ],
    "strokes": 7,
    "jlptOld": 1,
@@ -108752,7 +108750,7 @@
    ],
    "meanings": [
     "type of deciduous tree",
-    "grey starling"
+    "gray starling"
    ],
    "strokes": 12,
    "jlptOld": 1,
@@ -108813,7 +108811,7 @@
      ]
     }
    ],
-   "keyword": "grey starling"
+   "keyword": "gray starling"
   },
   "椰": {
    "k": "椰",
@@ -111552,7 +111550,7 @@
      "kwSrc": "original keyword table",
      "meanings": [
       "come",
-      "plough",
+      "plow",
       "three-branch tree radical (no. 127)"
      ],
      "on": [
@@ -113910,7 +113908,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [
       "ベイ"
@@ -114181,7 +114179,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [
       "ベイ"

@@ -148,7 +148,7 @@
             ? esc(d.kanji).replace(esc(d.component), `<mark>${esc(d.component)}</mark>`) : `<mark>${esc(d.component)}</mark>`}</p>`;
       return `<h3>${esc(d.message || `Weak spot: ${d.component}`)}</h3>${pic}
 <p class="sc-note">${d.kanji ? `Seen when writing ${esc(d.kanji)}. ` : ''}A short practice of this part usually fixes it.</p>
-<button type="button" class="sc-primary" data-act="practise">Practise ${esc(d.component)}</button>`;
+<button type="button" class="sc-primary" data-act="practise">Practice ${esc(d.component)}</button>`;
     }, {
       practise: (b, { data: d }, emit) => { emit(EVENTS.practise, { component: d.component, kanji: d.kanji, stroke: d.stroke }); return false; },
     }),

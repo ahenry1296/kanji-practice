@@ -563,7 +563,7 @@ window.CONFUSABLES={
    ],
    "source": "kana",
    "group": "スヌ",
-   "note": "ヌ's second stroke starts further left, cutting across the middle; ス's starts right of centre as a short kick."
+   "note": "ヌ's second stroke starts further left, cutting across the middle; ス's starts right of center as a short kick."
   },
   {
    "chars": [
@@ -1473,7 +1473,7 @@ window.CONFUSABLES={
    ],
    "source": "kanji",
    "group": "午牛",
-   "note": "牛's centre line pokes up through the top; 午's starts lower, under the top bar."
+   "note": "牛's center line pokes up through the top; 午's starts lower, under the top bar."
   },
   {
    "chars": [
@@ -1498,7 +1498,7 @@ window.CONFUSABLES={
    ],
    "source": "kanji",
    "group": "天夫",
-   "note": "天's top line is long; 夫's top line is short and the centre line pokes through it."
+   "note": "天's top line is long; 夫's top line is short and the center line pokes through it."
   },
   {
    "chars": [
@@ -1523,7 +1523,7 @@ window.CONFUSABLES={
    ],
    "source": "kanji",
    "group": "失矢",
-   "note": "失's centre stroke pokes up above the top line; 矢's starts lower."
+   "note": "失's center stroke pokes up above the top line; 矢's starts lower."
   },
   {
    "chars": [
@@ -3431,7 +3431,7 @@ window.CONFUSABLES={
    ],
    "source": "mined",
    "group": "細紬",
-   "note": "細's inner line is short; 紬's centre line is long and pokes through (由)."
+   "note": "細's inner line is short; 紬's center line is long and pokes through (由)."
   },
   {
    "chars": [
@@ -3481,7 +3481,7 @@ window.CONFUSABLES={
    ],
    "source": "mined",
    "group": "申甲",
-   "note": "申's centre line is longer, poking out top and bottom; 甲's only goes down."
+   "note": "申's center line is longer, poking out top and bottom; 甲's only goes down."
   },
   {
    "chars": [

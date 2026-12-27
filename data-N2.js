@@ -165,7 +165,7 @@
      {
       "w": "中央",
       "r": "ちゅうおう",
-      "m": "centre; center; middle",
+      "m": "center; middle",
       "jmdict": "1423430"
      },
      {
@@ -195,7 +195,7 @@
      {
       "w": "出血",
       "r": "しゅっけつ",
-      "m": "bleeding; haemorrhage; hemorrhage",
+      "m": "bleeding; hemorrhage",
       "jmdict": "1338750"
      },
      {
@@ -303,7 +303,7 @@
      {
       "w": "専門",
       "r": "せんもん",
-      "m": "speciality; specialty; special subject of study",
+      "m": "specialty; special subject of study",
       "jmdict": "1389880"
      },
      {
@@ -555,7 +555,7 @@
      {
       "w": "勇気",
       "r": "ゆうき",
-      "m": "courage; bravery; valour",
+      "m": "courage; bravery; valor",
       "jmdict": "1539740"
      },
      {
@@ -711,7 +711,7 @@
      {
       "w": "再編",
       "r": "さいへん",
-      "m": "reorganization; reorganisation; reshuffle",
+      "m": "reorganization; reshuffle",
       "jmdict": "1293560"
      },
      {
@@ -1221,7 +1221,7 @@
      {
       "w": "国防",
       "r": "こくぼう",
-      "m": "national defence; national defense",
+      "m": "national defense",
       "jmdict": "1287030"
      }
     ]
@@ -1701,7 +1701,7 @@
      {
       "w": "消毒",
       "r": "しょうどく",
-      "m": "disinfection; sterilization; sterilisation",
+      "m": "disinfection; sterilization",
       "jmdict": "1350270"
      },
      {
@@ -1773,7 +1773,7 @@
      {
       "w": "光栄",
       "r": "こうえい",
-      "m": "honour; honor; glory",
+      "m": "honor; glory",
       "jmdict": "1272870"
      },
      {
@@ -2049,7 +2049,7 @@
      {
       "w": "耕す",
       "r": "たがやす",
-      "m": "to till; to plow; to plough",
+      "m": "to till; to plow",
       "jmdict": "1280950"
      }
     ]
@@ -2283,7 +2283,7 @@
      {
       "w": "敬う",
       "r": "うやまう",
-      "m": "to show respect for; to revere; to honour",
+      "m": "to show respect for; to revere; to honor",
       "jmdict": "1250700"
      },
      {
@@ -2367,7 +2367,7 @@
      {
       "w": "濃い",
       "r": "こい",
-      "m": "deep (colour); dark",
+      "m": "deep (color); dark",
       "jmdict": "1469890"
      },
      {
@@ -2409,7 +2409,7 @@
      {
       "w": "物腰",
       "r": "ものごし",
-      "m": "manner; demeanour; demeanor",
+      "m": "manner; demeanor",
       "jmdict": "1502510"
      }
     ]
@@ -2421,7 +2421,7 @@
      {
       "w": "蒸気",
       "r": "じょうき",
-      "m": "steam; vapour; vapor",
+      "m": "steam; vapor",
       "jmdict": "1356930"
      },
      {
@@ -2493,7 +2493,7 @@
      {
       "w": "演劇",
       "r": "えんげき",
-      "m": "drama; theatre; theater",
+      "m": "drama; theater",
       "jmdict": "1176860"
      },
      {
@@ -2613,7 +2613,7 @@
      {
       "w": "湯気",
       "r": "ゆげ",
-      "m": "steam; vapour; vapor",
+      "m": "steam; vapor",
       "jmdict": "1448600"
      },
      {
@@ -7640,7 +7640,7 @@
     "-がた"
    ],
    "meanings": [
-    "mould",
+    "mold",
     "type",
     "model"
    ],
@@ -7719,7 +7719,7 @@
      ]
     }
    ],
-   "keyword": "mould"
+   "keyword": "mold"
   },
   "況": {
    "k": "況",
@@ -8073,9 +8073,9 @@
     "きざはし"
    ],
    "meanings": [
-    "storey",
+    "story",
     "stair",
-    "counter for storeys of a building"
+    "counter for stories of a building"
    ],
    "strokes": 12,
    "jlptOld": 2,
@@ -8149,7 +8149,7 @@
      ]
     }
    ],
-   "keyword": "storey"
+   "keyword": "story"
   },
   "管": {
    "k": "管",
@@ -19106,7 +19106,7 @@
      "kwSrc": "original keyword table",
      "meanings": [
       "come",
-      "plough",
+      "plow",
       "three-branch tree radical (no. 127)"
      ],
      "on": [
@@ -21985,7 +21985,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [
       "ベイ"
@@ -29960,7 +29960,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [
       "ベイ"
@@ -31085,7 +31085,7 @@
      "kwSrc": "original keyword table",
      "meanings": [
       "come",
-      "plough",
+      "plow",
       "three-branch tree radical (no. 127)"
      ],
      "on": [
@@ -32067,7 +32067,7 @@
      "meanings": [
       "rice",
       "USA",
-      "metre"
+      "meter"
      ],
      "on": [
       "ベイ"

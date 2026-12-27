@@ -406,7 +406,7 @@ window.MEMORY_LINKS=Object.assign(window.MEMORY_LINKS||{},{
   '忙': 'my heart lies buried under a lid in a hidden box: busy',
   '性': 'the heart you are born with in life: gender',
   '情': 'the heart of life beats fast under the moon: emotion',
-  '判': 'cut in half with a knife to judge fairly: judgement',
+  '判': 'cut in half with a knife to judge fairly: judgment',
   '制': 'a cow and cloth cut by a knife to fixed rules: system',
   '割': 'harm done with a knife, split into shares: proportion',
   '列': 'bones laid out by decay, cut into rows by a knife: row',

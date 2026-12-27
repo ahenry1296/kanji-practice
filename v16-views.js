@@ -1134,7 +1134,7 @@
       return `<li><span class="v16ws-g" lang="ja" aria-hidden="true">${esc(example ? example.kanji : s.label)}</span>`
         + `<span class="v16ws-t"><b lang="ja">${esc(s.label)}</b><span>${m} of ${a} tries missed${example ? ` · e.g. <span lang="ja">${esc(example.kanji)}</span>` : ''}</span></span></li>`;
     }).join('');
-    return `<h3>Weak spots</h3><ul>${rows}</ul><button type="button" class="v16ws-go">Practise</button>`;
+    return `<h3>Weak spots</h3><ul>${rows}</ul><button type="button" class="v16ws-go">Practice</button>`;
   }
   function mountCard(el) {
     const old = el.querySelector('.v16ws-card');
@@ -1199,7 +1199,7 @@
     const host = r.ov.querySelector('.v16ws-box'), p = r.ov.querySelector('.v16ws-p');
     host.innerHTML = '';
     if (r.i >= r.boxes.length) {
-      p.textContent = r.boxes.length ? 'All done. This practice is not scored.' : 'Nothing to practise right now.';
+      p.textContent = r.boxes.length ? 'All done. This practice is not scored.' : 'Nothing to practice right now.';
       r.ov.querySelector('.v16ws-skip').hidden = true;
       r.ov.querySelector('.v16ws-x').focus();
       return;
@@ -1847,8 +1847,8 @@
     li.append(g);
     if (x.note) li.append(el('p', 'v16lp-note', x.note));
     if (!x.both) li.append(el('p', 'v16lp-new', `${x.b} is new to you.`));
-    const btn = el('button', 'v16lp-go', 'Practise both'); btn.type = 'button';
-    btn.setAttribute('aria-label', `Practise ${x.a} and ${x.b}`);
+    const btn = el('button', 'v16lp-go', 'Practice both'); btn.type = 'button';
+    btn.setAttribute('aria-label', `Practice ${x.a} and ${x.b}`);
     btn.addEventListener('click', () => practise(x.a, x.b));
     li.append(btn);
     return li;
